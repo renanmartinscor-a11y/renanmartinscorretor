@@ -62,12 +62,24 @@ function slidesFluxos(u, titulo) {
       <p class="aviso">Valores e condições podem mudar sem aviso prévio.</p></section>`;
   });
 }
+/* Vitrine de fotos: grade com até 9 fotos por slide; tocar abre a foto grande */
+const POR_GRADE = 9;
+function slidesFotos(fotos, S, titulo) {
+  const L = fotos.slice(1);
+  if (!L.length) return;
+  const n = Math.ceil(L.length / POR_GRADE);
+  for (let g = 0; g < n; g++) {
+    const parte = L.slice(g * POR_GRADE, (g + 1) * POR_GRADE);
+    S.push(`<section class="sl grade" ${g ? "" : 'data-sec="Fotos"'}><div class="k">${esc(titulo)}${n > 1 ? ` · ${g + 1}/${n}` : ""} <span class="dica">toque na foto para ampliar</span></div>
+      <div class="gr n${Math.min(parte.length, 9)}">${parte.map((f, k) => `<button type="button" class="gi" data-foto="${g * POR_GRADE + k + 1}" style="background-image:url('${esc(f)}')" aria-label="Ampliar foto"></button>`).join("")}</div></section>`);
+  }
+}
 function slidesEmpBase(i, S) {
   const e = i.e, x = i.x, fotos = x.fotos || [];
   if (x.resumo || (x.ficha || []).length)
     S.push(`<section class="sl" data-sec="Empreendimento"><div class="k">O empreendimento</div><h2>${esc(e.nome)}</h2>${x.resumo ? `<p>${esc(x.resumo)}</p>` : ""}
       ${(x.ficha || []).length ? `<table>${x.ficha.map(([a, b]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join("")}</table>` : ""}</section>`);
-  fotos.slice(1).forEach((f, k) => S.push(`<section class="sl foto" ${k ? "" : 'data-sec="Fotos"'} ${bg(f)}></section>`));
+  slidesFotos(fotos, S, "Fotos · " + e.nome);
   if ((x.lazer || []).length) S.push(`<section class="sl" data-sec="Lazer"><div class="k">Lazer</div><h2>Lazer completo</h2>${lista(x.lazer)}</section>`);
   if ((x.dif || []).length) S.push(`<section class="sl"><div class="k">Diferenciais</div><h2>Diferenciais</h2>${lista(x.dif)}</section>`);
 }
@@ -79,7 +91,7 @@ export function slides(i, unitId, perfil) {
       <p>${esc(v.local)}</p><p class="big">${esc(i.preco)}</p></div></section>`);
     if (v.info.length) S.push(`<section class="sl" data-sec="Ficha"><div class="k">O imóvel</div><h2>${esc(v.nome)}</h2><table>${v.info.map(([a, b]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join("")}</table>
       ${v.comodidades.length ? `<p style="margin-top:14px">${v.comodidades.map(esc).join(" · ")}</p>` : ""}</section>`);
-    v.fotos.slice(1).forEach((f, k) => S.push(`<section class="sl foto" ${k ? "" : 'data-sec="Fotos"'} ${bg(f)}></section>`));
+    slidesFotos(v.fotos, S, "Fotos · " + v.nome);
     if (v.descricao) S.push(`<section class="sl" data-sec="Descrição"><div class="k">Descrição</div><h2>${esc(v.nome)}</h2><p style="white-space:pre-line;font-size:clamp(15px,1.5vw,18px)">${esc(v.descricao)}</p></section>`);
     S.push(slideContato(perfil));
     return S;
@@ -91,7 +103,7 @@ export function slides(i, unitId, perfil) {
     S.push(`<section class="sl capa" data-sec="Início" ${bg(fotos[0] || "")}><span class="marca">Renan Martins · Corretor de Imóveis</span><div class="cx"><div class="k">${esc(e.nome)} · ${esc(e.incorp)}</div>
       <h1>Unidade ${esc(u.un)}</h1><p>${esc(u.quartos)}${u.area ? " · " + m2(u.area) + " m²" : ""}${faceMar(u) ? " · face mar" : ""}</p>
       <p class="big">${brl(u.valor)}${ent ? ` <span style="font-size:.5em;color:#fff">· ${esc(ent)}</span>` : ""}</p></div></section>`);
-    S.push(`<section class="sl" data-sec="Unidade"><div class="k">Ficha da unidade</div><h2>Unidade ${esc(u.un)}</h2><table>
+    S.push(`<section class="sl uni" data-sec="Unidade"><div class="k">Unidade ${esc(u.un)} · dados${u.planta ? " e planta" : ""}</div><div class="ucols${u.planta ? "" : " so"}"><div class="udados"><h2>Unidade ${esc(u.un)}</h2><table>
       <tr><td><b>Empreendimento</b></td><td>${esc(e.nome)} · ${esc(e.incorp)}</td></tr>
       <tr><td><b>Tipologia</b></td><td>${esc(u.quartos)}</td></tr>
       ${u.area ? `<tr><td><b>Área privativa</b></td><td>${m2(u.area)} m²</td></tr>` : ""}
@@ -100,9 +112,8 @@ export function slides(i, unitId, perfil) {
       <tr><td><b>Localização</b></td><td>${esc(e.endereco || e.bairro + ", " + e.cidade)}</td></tr>
       ${ent ? `<tr><td><b>Entrega</b></td><td>${esc(ent)}</td></tr>` : ""}
       <tr><td><b>Valor</b></td><td><b>${brl(u.valor)}</b></td></tr></table>
-      <p class="aviso">${esc(e.tabela)}${e.correcao ? " · " + esc(e.correcao) : ""} · Valores podem mudar sem aviso prévio.</p></section>`);
-    if (u.planta) S.push(`<section class="sl planta" data-sec="Planta"><div class="k">Planta · unidade ${esc(u.un)}</div>
-      <div class="pimg"><img src="${esc(u.planta.img)}" alt="Planta da unidade ${esc(u.un)}" loading="lazy"></div><p class="aviso">${esc(u.planta.legenda || "")} · imagem ilustrativa</p></section>`);
+      <p class="aviso">${esc(e.tabela)}${e.correcao ? " · " + esc(e.correcao) : ""} · Valores podem mudar sem aviso prévio.</p></div>
+      ${u.planta ? `<div class="uplanta"><button type="button" class="pimg" data-planta="${esc(u.planta.full || u.planta.img)}" aria-label="Ampliar planta"><img src="${esc(u.planta.img)}" alt="Planta da unidade ${esc(u.un)}" loading="lazy"></button><p class="aviso">Planta${u.planta.legenda ? " · " + esc(u.planta.legenda) : ""} · imagem ilustrativa · toque para ampliar</p></div>` : ""}</div></section>`);
     S.push(...slidesFluxos(u, `Pagamento · unidade ${u.un} (${brl(u.valor)})`));
     slidesEmpBase(i, S);
     S.push(slideContato(perfil));
@@ -166,6 +177,26 @@ const CSS = `#rmShow{position:fixed;inset:0;background:#13233F;color:#fff;z-inde
 #rmShow .nv{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.35);border:0;color:#fff;font-size:34px;width:52px;height:72px;cursor:pointer;border-radius:8px;z-index:2}
 #rmShow .nv.p{left:8px}#rmShow .nv.n{right:8px}
 #rmShow .brand img{height:30px;display:block}
+#rmShow .sl.grade.on,#rmShow .sl.uni.on{justify-content:flex-start}
+#rmShow .dica{text-transform:none;letter-spacing:0;color:#C9D3E3;font-size:12px;margin-left:8px;font-weight:400}
+#rmShow .gr{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:10px;margin-top:12px}
+#rmShow .gr.n1{grid-template-columns:1fr}#rmShow .gr.n2,#rmShow .gr.n4{grid-template-columns:repeat(2,1fr)}
+#rmShow .gi{border:0;padding:0;border-radius:12px;background:#0B1528 center/cover no-repeat;cursor:zoom-in;min-height:80px;transition:transform .15s,box-shadow .15s}
+#rmShow .gi:hover{transform:scale(1.02);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#rmShow .ucols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;flex:1;min-height:0;margin-top:6px}
+#rmShow .ucols.so{grid-template-columns:1fr}
+#rmShow .udados{overflow:auto;min-height:0}
+#rmShow .uplanta{display:flex;flex-direction:column;min-height:0}
+#rmShow .uplanta .pimg{flex:1;min-height:0;background:#fff;border:0;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:12px;cursor:zoom-in}
+#rmShow .uplanta .pimg img{max-width:100%;max-height:100%;object-fit:contain}
+#rmShow .zm{position:absolute;inset:0;background:rgba(5,10,20,.96);z-index:10;display:flex;align-items:center;justify-content:center}
+#rmShow .zm[hidden]{display:none}
+#rmShow .zm img{max-width:92%;max-height:86%;object-fit:contain;border-radius:8px}
+#rmShow .zm .zx{position:absolute;top:12px;right:14px;z-index:2}
+#rmShow .zm .zn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:13px;color:#C9D3E3}
+#rmShow .zm .zb{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);border:0;color:#fff;font-size:34px;width:52px;height:72px;cursor:pointer;border-radius:8px}
+#rmShow .zm .zp{left:8px}#rmShow .zm .zf{right:8px}
+@media(max-width:800px){#rmShow .gr{grid-template-columns:repeat(2,1fr);gap:8px}#rmShow .gr.n1{grid-template-columns:1fr}#rmShow .ucols{display:flex;flex-direction:column;gap:16px;overflow-y:auto}#rmShow .udados,#rmShow .uplanta{flex:none;overflow:visible}#rmShow .uplanta .pimg{height:52vh;flex:none}#rmShow .zm .zb{width:40px;height:56px;font-size:28px}}
 #rmShow .sl.planta .pimg{flex:1;min-height:0;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:12px;margin-top:10px}
 #rmShow .sl.planta .pimg img{max-width:100%;max-height:100%;object-fit:contain}
 #rmShow .sl.planta.on{justify-content:flex-start}
@@ -225,11 +256,18 @@ function montar(opts) {
     <button class="b mb" type="button" aria-haspopup="true" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     <button class="b g sh" type="button" aria-label="Compartilhar"><svg class="ic ish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span class="lb">Compartilhar</span></button><button class="b fs" type="button">Tela cheia</button>${opts.semFechar ? "" : '<button class="b x" type="button" aria-label="Fechar">Fechar ✕</button>'}</div>
     <div class="mbk"></div><div class="mnu" role="menu"><p class="mh">Ir para</p><div class="mg"></div></div>
-    <div class="stage"><button class="nv p" type="button" aria-label="Anterior">‹</button><button class="nv n" type="button" aria-label="Próximo">›</button></div>
+    <div class="stage"><button class="nv p" type="button" aria-label="Anterior">‹</button><button class="nv n" type="button" aria-label="Próximo">›</button>
+    <div class="zm" hidden><button class="b zx" type="button">Fechar ✕</button><button class="zb zp" type="button" aria-label="Foto anterior">‹</button><img alt=""><button class="zb zf" type="button" aria-label="Próxima foto">›</button><span class="zn"></span></div></div>
     <div class="bar"><button class="bp" type="button" aria-label="Anterior">‹</button><div class="pg"><i></i></div><button class="bn" type="button" aria-label="Próximo">›</button></div>`;
   document.body.appendChild(EL);
   const q = (s) => EL.querySelector(s);
   q(".p").onclick = () => ir(cur - 1); q(".n").onclick = () => ir(cur + 1);
+  q(".zx").onclick = zmFechar; q(".zp").onclick = () => zmIr(zmI - 1); q(".zf").onclick = () => zmIr(zmI + 1);
+  q(".zm").addEventListener("click", (ev) => { if (ev.target === q(".zm")) zmFechar(); });
+  q(".stage").addEventListener("click", (ev) => {
+    const f = ev.target.closest("[data-foto]"); if (f) { zmAbrir(ZF, +f.dataset.foto); return; }
+    const pl = ev.target.closest("[data-planta]"); if (pl) zmAbrir([pl.dataset.planta], 0);
+  });
   q(".bp").onclick = () => ir(cur - 1); q(".bn").onclick = () => ir(cur + 1);
   q(".mb").onclick = () => menu(!q(".mnu").classList.contains("open"));
   q(".mbk").onclick = () => menu(false);
@@ -244,6 +282,7 @@ function montar(opts) {
   };
   document.addEventListener("keydown", (ev) => {
     if (EL.hidden) return;
+    if (!q(".zm").hidden) { if (ev.key === "ArrowRight") zmIr(zmI + 1); else if (ev.key === "ArrowLeft") zmIr(zmI - 1); else if (ev.key === "Escape") zmFechar(); ev.preventDefault(); return; }
     if (ev.key === "ArrowRight" || ev.key === " ") { ev.preventDefault(); ir(cur + 1); }
     if (ev.key === "ArrowLeft") ir(cur - 1);
     if (ev.key === "Escape" && q(".mnu").classList.contains("open")) { menu(false); return; }
@@ -251,7 +290,7 @@ function montar(opts) {
   });
   let x0 = null;
   q(".stage").addEventListener("touchstart", (ev) => { x0 = ev.touches[0].clientX; }, { passive: true });
-  q(".stage").addEventListener("touchend", (ev) => { if (x0 == null) return; const dx = ev.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) ir(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+  q(".stage").addEventListener("touchend", (ev) => { if (x0 == null) return; const dx = ev.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) { if (!q(".zm").hidden) zmIr(zmI + (dx < 0 ? 1 : -1)); else ir(cur + (dx < 0 ? 1 : -1)); } x0 = null; });
   return EL;
 }
 function menu(on) {
@@ -260,8 +299,17 @@ function menu(on) {
   m.classList.toggle("open", on); b.classList.toggle("open", on);
   EL.querySelector(".mb").setAttribute("aria-expanded", on ? "true" : "false");
 }
+let ZF = [], ZL = [], zmI = 0;
+function zmAbrir(lista, i) { ZL = lista; EL.querySelector(".zm").hidden = false; zmIr(i); }
+function zmIr(i) {
+  if (!ZL.length) return; zmI = (i + ZL.length) % ZL.length;
+  const z = EL.querySelector(".zm"); z.querySelector("img").src = ZL[zmI];
+  z.querySelector(".zn").textContent = ZL.length > 1 ? `${zmI + 1} / ${ZL.length}` : "";
+  z.querySelectorAll(".zb").forEach((b) => (b.style.display = ZL.length > 1 ? "" : "none"));
+}
+function zmFechar() { if (EL) EL.querySelector(".zm").hidden = true; }
 function aviso(t) { const d = document.createElement("div"); d.className = "ok"; d.textContent = t; EL.querySelector(".stage").appendChild(d); setTimeout(() => d.remove(), 2600); }
-function ir(n) {
+function ir(n) { zmFechar();
   const S = [...EL.querySelectorAll(".sl")]; if (!S.length) return;
   cur = Math.max(0, Math.min(S.length - 1, n));
   S.forEach((s, k) => s.classList.toggle("on", k === cur));
@@ -278,6 +326,8 @@ export function abrir(i, unitId, perfil, opts = {}) {
   montar(opts);
   const u = unitId && i.e ? i.e._units.find((z) => z.id === unitId) : null;
   atual = { i, unitId: u ? unitId : null, perfil, perfilLink: opts.perfilLink || perfil, validar: opts.validar, titulo: u ? `${i.nome} · unidade ${u.un}` : i.nome };
+  zmFechar();
+  ZF = i.k === "v" ? i.v.fotos || [] : (i.x && i.x.fotos) || [];
   EL.querySelectorAll(".sl").forEach((s) => s.remove());
   EL.querySelector(".stage").insertAdjacentHTML("beforeend", slides(i, atual.unitId, perfil).join(""));
   EL.querySelector(".tt").textContent = atual.titulo;

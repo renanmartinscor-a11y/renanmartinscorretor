@@ -2,7 +2,7 @@ import { subscribeMember, getMemberState, login, verifyEmail, logout } from "/js
 import { wixRequest, WixApiError, setTokens } from "/js/wix/client.js";
 import { memberTokensForSession } from "/js/wix/auth.js";
 import { authOutcome, toLoginResult, registerErrorCode } from "/js/wix/auth-core.js";
-import * as AP from "/js/apres.js?v=2d7dac01";
+import * as AP from "/js/apres.js?v=ae68c1b8";
 
 const DONO = "renanmartinscor@gmail.com";
 const $ = (s, el = document) => el.querySelector(s);
