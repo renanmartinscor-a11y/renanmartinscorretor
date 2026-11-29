@@ -172,6 +172,7 @@ const CSS = `#rmShow{position:fixed;inset:0;background:#13233F;color:#fff;z-inde
 #rmShow .nv{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.35);border:0;color:#fff;font-size:34px;width:52px;height:72px;cursor:pointer;border-radius:8px;z-index:2}
 #rmShow .nv.p{left:8px}#rmShow .nv.n{right:8px}
 #rmShow .brand img{height:30px;display:block}
+#rmShow,#rmShow *{touch-action:manipulation}#rmShow button{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #rmShow .sl.grade.on,#rmShow .sl.uni.on{justify-content:flex-start}
 #rmShow .dica{text-transform:none;letter-spacing:0;color:#C9D3E3;font-size:12px;margin-left:8px;font-weight:400}
 #rmShow .gr{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));grid-auto-rows:170px;gap:10px;margin-top:12px;padding-right:4px;align-content:start}
