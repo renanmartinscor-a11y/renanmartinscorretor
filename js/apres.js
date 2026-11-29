@@ -285,8 +285,13 @@ function montar(opts) {
     if (ev.key === "Escape" && !document.fullscreenElement && !opts.semFechar) fechar();
   });
   let x0 = null;
-  q(".stage").addEventListener("touchstart", (ev) => { x0 = ev.touches[0].clientX; }, { passive: true });
-  q(".stage").addEventListener("touchend", (ev) => { if (x0 == null) return; const dx = ev.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) { if (!q(".zm").hidden) zmIr(zmI + (dx < 0 ? 1 : -1)); else ir(cur + (dx < 0 ? 1 : -1)); } x0 = null; });
+  let y0 = null, multi = false;
+  q(".stage").addEventListener("touchstart", (ev) => { multi = ev.touches.length > 1; x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+  q(".stage").addEventListener("touchmove", (ev) => { if (ev.touches.length > 1) multi = true; }, { passive: true });
+  q(".stage").addEventListener("touchend", (ev) => { if (x0 == null) return; const dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0;
+    /* só troca de slide com arrasto claramente horizontal; rolar para cima/baixo nunca troca */
+    if (multi || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) { x0 = null; return; }
+    if (Math.abs(dx) > 50) { if (!q(".zm").hidden) zmIr(zmI + (dx < 0 ? 1 : -1)); else ir(cur + (dx < 0 ? 1 : -1)); } x0 = null; });
   return EL;
 }
 function menu(on) {
