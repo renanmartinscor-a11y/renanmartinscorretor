@@ -62,17 +62,12 @@ function slidesFluxos(u, titulo) {
       <p class="aviso">Valores e condições podem mudar sem aviso prévio.</p></section>`;
   });
 }
-/* Vitrine de fotos: grade com até 9 fotos por slide; tocar abre a foto grande */
-const POR_GRADE = 9;
+/* Galeria de fotos: todas as fotos num slide só; tocar abre a foto grande */
 function slidesFotos(fotos, S, titulo) {
-  const L = fotos.slice(1);
-  if (!L.length) return;
-  const n = Math.ceil(L.length / POR_GRADE);
-  for (let g = 0; g < n; g++) {
-    const parte = L.slice(g * POR_GRADE, (g + 1) * POR_GRADE);
-    S.push(`<section class="sl grade" ${g ? "" : 'data-sec="Fotos"'}><div class="k">${esc(titulo)}${n > 1 ? ` · ${g + 1}/${n}` : ""} <span class="dica">toque na foto para ampliar</span></div>
-      <div class="gr n${Math.min(parte.length, 9)}">${parte.map((f, k) => `<button type="button" class="gi" data-foto="${g * POR_GRADE + k + 1}" style="background-image:url('${esc(f)}')" aria-label="Ampliar foto"></button>`).join("")}</div></section>`);
-  }
+  const L = fotos;
+  if (L.length < 2) return;
+  S.push(`<section class="sl grade" data-sec="Fotos"><div class="k">${esc(titulo)} · ${L.length} foto${L.length > 1 ? "s" : ""} <span class="dica">toque na foto para ampliar</span></div>
+    <div class="gr${L.length < 3 ? " n" + L.length : ""}">${L.map((f, k) => `<button type="button" class="gi" data-foto="${k}" style="background-image:url('${esc(f)}')" aria-label="Ampliar foto ${k + 1}"></button>`).join("")}</div></section>`);
 }
 function slidesEmpBase(i, S) {
   const e = i.e, x = i.x, fotos = x.fotos || [];
@@ -179,8 +174,8 @@ const CSS = `#rmShow{position:fixed;inset:0;background:#13233F;color:#fff;z-inde
 #rmShow .brand img{height:30px;display:block}
 #rmShow .sl.grade.on,#rmShow .sl.uni.on{justify-content:flex-start}
 #rmShow .dica{text-transform:none;letter-spacing:0;color:#C9D3E3;font-size:12px;margin-left:8px;font-weight:400}
-#rmShow .gr{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:10px;margin-top:12px}
-#rmShow .gr.n1{grid-template-columns:1fr}#rmShow .gr.n2,#rmShow .gr.n4{grid-template-columns:repeat(2,1fr)}
+#rmShow .gr{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));grid-auto-rows:170px;gap:10px;margin-top:12px;padding-right:4px;align-content:start}
+#rmShow .gr.n1,#rmShow .gr.n2{grid-auto-rows:minmax(240px,1fr)}
 #rmShow .gi{border:0;padding:0;border-radius:12px;background:#0B1528 center/cover no-repeat;cursor:zoom-in;min-height:80px;transition:transform .15s,box-shadow .15s}
 #rmShow .gi:hover{transform:scale(1.02);box-shadow:0 8px 24px rgba(0,0,0,.4)}
 #rmShow .ucols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;flex:1;min-height:0;margin-top:6px}
@@ -196,7 +191,7 @@ const CSS = `#rmShow{position:fixed;inset:0;background:#13233F;color:#fff;z-inde
 #rmShow .zm .zn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:13px;color:#C9D3E3}
 #rmShow .zm .zb{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);border:0;color:#fff;font-size:34px;width:52px;height:72px;cursor:pointer;border-radius:8px}
 #rmShow .zm .zp{left:8px}#rmShow .zm .zf{right:8px}
-@media(max-width:800px){#rmShow .gr{grid-template-columns:repeat(2,1fr);gap:8px}#rmShow .gr.n1{grid-template-columns:1fr}#rmShow .ucols{display:flex;flex-direction:column;gap:16px;overflow-y:auto}#rmShow .udados,#rmShow .uplanta{flex:none;overflow:visible}#rmShow .uplanta .pimg{height:52vh;flex:none}#rmShow .zm .zb{width:40px;height:56px;font-size:28px}}
+@media(max-width:800px){#rmShow .gr{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px;gap:8px}#rmShow .ucols{display:flex;flex-direction:column;gap:16px;overflow-y:auto}#rmShow .udados,#rmShow .uplanta{flex:none;overflow:visible}#rmShow .uplanta .pimg{height:52vh;flex:none}#rmShow .zm .zb{width:40px;height:56px;font-size:28px}}
 #rmShow .sl.planta .pimg{flex:1;min-height:0;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:12px;margin-top:10px}
 #rmShow .sl.planta .pimg img{max-width:100%;max-height:100%;object-fit:contain}
 #rmShow .sl.planta.on{justify-content:flex-start}
