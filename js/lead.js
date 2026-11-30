@@ -100,4 +100,6 @@
     }
     return wo.apply(window, arguments);
   };
+  // Contador de acessos (Área do dono)
+  try { import("/js/contador.js").then(function (m) { m.visita(); }).catch(function () {}); } catch (x) {}
 })();

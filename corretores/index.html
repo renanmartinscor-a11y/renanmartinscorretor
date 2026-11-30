@@ -57,8 +57,9 @@ td.v,th.v{text-align:right;white-space:nowrap}
 .acard .tx{padding:10px 12px}.acard b{font-family:Marcellus,serif;font-weight:400;font-size:17px;color:var(--n);display:block}
 .acard small{color:var(--m)}
 .dono-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,var(--n),#22406B);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:18px}
+.ctop{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;font-size:14px}.ctop b{display:block;margin-bottom:6px}@media(max-width:700px){.ctop{grid-template-columns:1fr}}
 .dono-top h2{color:#fff}.dono-top .note{color:#C9D3E3}.kk{color:var(--g2);text-transform:uppercase;letter-spacing:.14em;font-size:12px}
-.kpis{display:flex;gap:10px}.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 16px;text-align:center;min-width:84px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 16px;text-align:center;min-width:84px}
 .kpi b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:28px;color:var(--g2)}.kpi span{font-size:12px;color:#C9D3E3}
 .dcard{border-radius:16px}.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.dh h3{margin:0;color:var(--n);font-size:20px}
 .ped{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--l);border-radius:12px;margin-top:10px;flex-wrap:wrap}
@@ -213,7 +214,14 @@ td.v,th.v{text-align:right;white-space:nowrap}
     <div class="hid" data-p="leads">
       <div class="dono-top">
         <div><span class="kk">Área do dono</span><h2 style="margin:2px 0 0">Olá, Renan</h2><p class="note" style="margin:4px 0 0">Só você vê esta área.</p></div>
-        <div class="kpis"><div class="kpi"><b id="kPend">–</b><span>corretores</span></div><div class="kpi"><b id="kLeads">–</b><span>leads</span></div><div class="kpi"><b id="kPess">–</b><span>pessoas</span></div></div>
+        <div class="kpis"><div class="kpi"><b id="kPend">–</b><span>corretores</span></div><div class="kpi"><b id="kLeads">–</b><span>leads</span></div><div class="kpi"><b id="kPess">–</b><span>pessoas</span></div><div class="kpi"><b id="kAces">–</b><span>visitas</span></div><div class="kpi"><b id="kComp">–</b><span>compartilh.</span></div></div>
+      </div>
+
+      <div class="card dcard">
+        <div class="dh"><h3>Acessos e compartilhamentos</h3><button class="btn o s" id="cAtual">Atualizar</button></div>
+        <div class="tw"><table id="cTab"></table></div>
+        <div id="cTop"></div>
+        <p id="cInfo" class="note" style="margin-bottom:0"></p>
       </div>
 
       <div class="card dcard">
@@ -244,6 +252,6 @@ td.v,th.v{text-align:right;white-space:nowrap}
   </div>
 </div>
 <script src="https://www.google.com/recaptcha/enterprise.js?render=explicit&hl=pt-BR" async defer></script>
-<script type="module" src="/corretores/app.js?v=c8ac2fe2"></script>
+<script type="module" src="/corretores/app.js?v=2ad1c2d2"></script>
 </body>
 </html>

@@ -144,6 +144,14 @@ export function linkCompartilhar(i, unitId, perfil) {
   return location.origin + "/apresentacao/?" + q.toString();
 }
 export async function compartilhar(url, titulo) {
+  const r = await compartilharLink(url, titulo);
+  if (r !== "cancelado") try {
+    const q = new URL(url).searchParams;
+    import("/js/contador.js").then((m) => m.registrar("compartilhamento", { ref: q.get("i") + (q.get("u") ? " · " + q.get("u") : ""), corretor: q.get("n") || "" })).catch(() => {});
+  } catch (e) {}
+  return r;
+}
+async function compartilharLink(url, titulo) {
   if (navigator.share) { try { await navigator.share({ title: titulo, text: titulo, url }); return "ok"; } catch (e) { if (e && e.name === "AbortError") return "cancelado"; } }
   try { await navigator.clipboard.writeText(url); return "copiado"; } catch (e) {}
   window.prompt("Copie o link da apresentação:", url); return "manual";

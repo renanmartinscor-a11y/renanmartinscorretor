@@ -18,7 +18,7 @@ body{margin:0;background:#13233F;color:#fff;font-family:Inter,system-ui,sans-ser
 <body>
 <div class="box" id="box"><img src="/logo/logo-rm.png" alt="Renan Martins"><p id="st">Carregando a apresentação…</p></div>
 <script type="module">
-import * as AP from "/js/apres.js?v=a7b7fa31";
+import * as AP from "/js/apres.js?v=81ab8968";
 const q = new URLSearchParams(location.search);
 const perfil = { nome: q.get("n") || "", creci: q.get("c") || "", wpp: q.get("w") || "" };
 if (!perfil.wpp) Object.assign(perfil, AP.DONO); // link sem os dados de quem enviou: nunca fica sem contato
@@ -30,6 +30,7 @@ try {
   document.title = (u ? `${i.nome} · unidade ${u.un}` : i.nome) + " · Apresentação";
   if (q.get("u") && !u) document.getElementById("st").textContent = "Esta unidade não está mais disponível. Veja a apresentação do empreendimento.";
   AP.abrir(i, u ? u.id : null, perfil, { semFechar: true });
+  import("/js/contador.js").then((m) => { m.visita(); m.registrar("abertura", { ref: i.id + (u ? " · " + u.id : ""), corretor: q.get("n") || "Renan Martins" }); }).catch(() => {});
 } catch (e) {
   document.getElementById("st").innerHTML = 'Este imóvel não está mais disponível. <a href="/">Veja os imóveis no site</a>.';
 }

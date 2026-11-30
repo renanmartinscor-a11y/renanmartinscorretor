@@ -2,7 +2,7 @@ import { subscribeMember, getMemberState, login, verifyEmail, logout } from "/js
 import { wixRequest, WixApiError, setTokens } from "/js/wix/client.js";
 import { memberTokensForSession } from "/js/wix/auth.js";
 import { authOutcome, toLoginResult, registerErrorCode } from "/js/wix/auth-core.js";
-import * as AP from "/js/apres.js?v=a7b7fa31";
+import * as AP from "/js/apres.js?v=81ab8968";
 
 const DONO = "renanmartinscor@gmail.com";
 const $ = (s, el = document) => el.querySelector(s);
@@ -108,6 +108,7 @@ function render(st) {
   if (on) {
     $("#tabLeads").classList.toggle("hid", emailDo(st.member) !== DONO);
     if (emailDo(st.member) === DONO && PED === null) setTimeout(carregarPedidos, 800);
+    if (emailDo(st.member) === DONO) try { localStorage.setItem("rm_dono", "1"); } catch (e) {} // seus próprios acessos não entram no contador
     if (!perfilCarregado) { perfilCarregado = true; carregarPerfil(st.member); }
     if (!iniciado) { iniciado = true; iniciar(); abrirAba("apres"); }
   }
@@ -125,7 +126,7 @@ function abrirAba(t) {
   const b = $(`#tabs button[data-t="${t}"]`); $("#secAt").textContent = b ? "· " + b.textContent : "";
   $$("[data-p]").forEach((p) => p.classList.toggle("hid", p.dataset.p !== t));
   if (t === "materiais") carregarMateriais();
-  if (t === "leads") { carregarLeads(); carregarPedidos(); }
+  if (t === "leads") { carregarLeads(); carregarPedidos(); carregarContador(); }
 }
 
 async function iniciar() {
@@ -410,6 +411,42 @@ function toast(t) { const d = document.createElement("div"); d.className = "toas
 
 /* ---------------- leads (só o dono) ---------------- */
 let LEADS = null;
+/* ---------- Contador de acessos e compartilhamentos (coleção ContadorSite) ---------- */
+let CONT = null;
+async function contar(tipo, desde) {
+  const filter = { title: { $eq: tipo } }; if (desde) filter._createdDate = { $gte: { $date: desde.toISOString() } };
+  const r = await wixRequest("/wix-data/v2/items/query", { body: { dataCollectionId: "ContadorSite", query: { filter, paging: { limit: 1 } }, returnTotalCount: true } });
+  return (r.pagingMetadata && r.pagingMetadata.total) || 0;
+}
+async function pessoas(desde) {
+  const filter = { title: { $eq: "visita" } }; if (desde) filter._createdDate = { $gte: { $date: desde.toISOString() } };
+  const r = await wixRequest("/wix-data/v2/items/query-distinct-values", { body: { dataCollectionId: "ContadorSite", fieldName: "visitante", filter, paging: { limit: 1 }, returnTotalCount: true } });
+  return (r.pagingMetadata && r.pagingMetadata.total) || 0;
+}
+async function carregarContador(forcar) {
+  if (CONT && !forcar) return;
+  $("#cInfo").textContent = "Carregando…";
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const P = [["Hoje", hoje], ["7 dias", new Date(Date.now() - 7 * 864e5)], ["30 dias", new Date(Date.now() - 30 * 864e5)], ["Total", null]];
+  try {
+    const linhas = await Promise.all(P.map(async ([nome, d]) => [nome, ...(await Promise.all([pessoas(d), contar("visita", d), contar("compartilhamento", d), contar("abertura", d)]))]));
+    CONT = linhas;
+    $("#kAces").textContent = linhas[3][1]; $("#kComp").textContent = linhas[3][3];
+    $("#cTab").innerHTML = "<thead><tr><th>Período</th><th>Pessoas</th><th>Visitas</th><th>Compartilhamentos</th><th>Links abertos</th></tr></thead><tbody>" +
+      linhas.map((l) => `<tr><td><b>${l[0]}</b></td>${l.slice(1).map((n) => `<td>${n.toLocaleString("pt-BR")}</td>`).join("")}</tr>`).join("") + "</tbody>";
+    // quem mais compartilhou e o que mais foi compartilhado (últimos 30 dias)
+    const r = await wixRequest("/wix-data/v2/items/query", { body: { dataCollectionId: "ContadorSite", query: { filter: { title: { $eq: "compartilhamento" }, _createdDate: { $gte: { $date: P[2][1].toISOString() } } }, paging: { limit: 500 } } } });
+    const its = (r.dataItems || []).map((x) => x.data || {}), por = (k) => Object.entries(its.reduce((a, x) => { const v = (x[k] || "—").split(" · ")[0]; a[v] = (a[v] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const nomeEmp = (id) => { const e = (DADOS && DADOS.emps || []).find((x) => x.id === id); return e ? e.nome : id; };
+    $("#cTop").innerHTML = its.length ? `<div class="ctop"><div><b>Quem mais compartilhou (30 dias)</b>${por("corretor").map(([n, c]) => `<div>${esc(n)} <span class="note">· ${c}</span></div>`).join("")}</div>
+      <div><b>Imóveis mais compartilhados (30 dias)</b>${por("ref").map(([n, c]) => `<div>${esc(nomeEmp(n))} <span class="note">· ${c}</span></div>`).join("")}</div></div>` : "";
+    $("#cInfo").textContent = "Pessoas = navegadores diferentes. Uma visita conta uma vez por sessão. Seus próprios acessos (como dono) não entram.";
+  } catch (e) {
+    $("#cInfo").textContent = 'Não consegui carregar o contador agora. Tente "Atualizar".';
+  }
+}
+$("#cAtual").addEventListener("click", () => carregarContador(true));
+
 async function carregarLeads(forcar) {
   if (LEADS && !forcar) return mostrarLeads();
   $("#lInfo").textContent = "Carregando…";
