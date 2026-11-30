@@ -39,7 +39,8 @@ function entregaTxt(e) {
   if (e.entrega && /^\d{4}-\d{2}/.test(e.entrega)) {
     const d = new Date(), [ay, am] = e.entrega.split("-").map(Number);
     const n = (ay - d.getFullYear()) * 12 + (am - (d.getMonth() + 1));
-    return n > 0 ? `Entrega ${mesAno(e.entrega)} · faltam ${n} meses` : `Entrega ${mesAno(e.entrega)}`;
+    const nt = e.id === "ouro-preto" ? " (1ª torre; 2ª em 12/2028)" : "";
+    return n > 0 ? `Entrega ${mesAno(e.entrega)}${nt} · faltam ${n} meses` : `Entrega ${mesAno(e.entrega)}${nt}`;
   }
   return e.pronto ? "Pronto para morar" : "";
 }
