@@ -518,6 +518,9 @@ const PESSOA = {
   const units = UNITS.map((u) => { let pl = null; try { pl = plantaDe(u); } catch (e) {}
     return { id: u.emp + "-" + u.key, emp: u.emp, un: u.un, quartos: u.quartos, area: u.area, vaga: u.vaga || "",
     pos: u.pos || "", valor: u.valor, mar: u.mar || null, fluxos: u.fluxos, planta: pl ? { img: pl[0].t, full: pl[0].f, legenda: pl[1] } : null }; });
+  /* Tabelas só para a Área do Corretor/apresentação (não aparecem no site público) */
+  try { const op = require("./ouro-preto-tabela.js"); const e = emps.find((x) => x.id === "ouro-preto");
+    if (e) { Object.assign(e, op.emp); units.push(...op.units); } } catch (err) { console.log("Tabela Ouro Preto não lida:", err.message); }
   fs.mkdirSync(path.join(ROOT, "data"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "data", "corretores.json"), JSON.stringify({ gerado: new Date().toISOString(), emps, units }));
   // Apresentação rápida (só o que já está no site)

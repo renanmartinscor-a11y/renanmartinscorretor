@@ -39,7 +39,7 @@ function entregaTxt(e) {
   if (e.entrega && /^\d{4}-\d{2}/.test(e.entrega)) {
     const d = new Date(), [ay, am] = e.entrega.split("-").map(Number);
     const n = (ay - d.getFullYear()) * 12 + (am - (d.getMonth() + 1));
-    const nt = e.id === "ouro-preto" ? " (1ª torre; 2ª em 12/2028)" : "";
+    const nt = e.id === "ouro-preto" ? " (Bloco 1; Bloco 2 em 12/2028)" : "";
     return n > 0 ? `Entrega ${mesAno(e.entrega)}${nt} · faltam ${n} meses` : `Entrega ${mesAno(e.entrega)}${nt}`;
   }
   return e.pronto ? "Pronto para morar" : "";
@@ -98,6 +98,7 @@ export function slides(i, unitId, perfil) {
   const e = i.e, x = i.x, fotos = x.fotos || [], ent = entregaTxt(e);
   const u = unitId ? e._units.find((z) => z.id === unitId) : null;
   if (u) {
+    const ent = u.entrega ? entregaTxt({ entrega: u.entrega }) : entregaTxt(e);
     /* apresentação da unidade */
     S.push(`<section class="sl capa" data-sec="Início" ${bg(fotos[0] || "")}><span class="marca">Renan Martins · Corretor de Imóveis</span><div class="cx"><div class="k">${esc(e.nome)} · ${esc(e.incorp)}</div>
       <h1>Unidade ${esc(u.un)}</h1><p>${esc(u.quartos)}${u.area ? " · " + m2(u.area) + " m²" : ""}${faceMar(u) ? " · face mar" : ""}</p>
