@@ -75,6 +75,9 @@ function slidesEmpBase(i, S) {
     S.push(`<section class="sl" data-sec="Empreendimento"><div class="k">O empreendimento</div><h2>${esc(e.nome)}</h2>${x.resumo ? `<p>${esc(x.resumo)}</p>` : ""}
       ${(x.ficha || []).length ? `<table>${x.ficha.map(([a, b]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join("")}</table>` : ""}</section>`);
   slidesFotos(fotos, S, "Fotos · " + e.nome);
+  if ((x.plantas || []).length) S.push(`<section class="sl grade" data-sec="Plantas"><div class="k">Plantas · ${esc(e.nome)} <span class="dica">toque na planta para ampliar</span></div>
+    <div class="gr pls">${x.plantas.map(([u, l], k) => `<button type="button" class="gp" data-pl="${k}" aria-label="Ampliar ${esc(l)}"><img src="${esc(u)}" alt="${esc(l)}" loading="lazy"><span>${esc(l)}</span></button>`).join("")}</div>
+    <p class="aviso">Plantas humanizadas ilustrativas fornecidas pela construtora; móveis e acabamentos são sugestões de decoração.</p></section>`);
   if ((x.lazer || []).length) S.push(`<section class="sl" data-sec="Lazer"><div class="k">Lazer</div><h2>Lazer completo</h2>${lista(x.lazer)}</section>`);
   if ((x.dif || []).length) S.push(`<section class="sl"><div class="k">Diferenciais</div><h2>Diferenciais</h2>${lista(x.dif)}</section>`);
 }
@@ -187,6 +190,9 @@ const CSS = `#rmShow{position:fixed;inset:0;background:#13233F;color:#fff;z-inde
 #rmShow .uplanta .pimg img{max-width:100%;max-height:100%;object-fit:contain}
 #rmShow .zm{position:absolute;inset:0;background:rgba(5,10,20,.96);z-index:10;display:flex;align-items:center;justify-content:center}
 #rmShow .zm[hidden]{display:none}
+#rmShow .gr.pls{grid-auto-rows:auto;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+#rmShow .gp{border:0;padding:8px;border-radius:12px;background:#fff;cursor:zoom-in;display:flex;flex-direction:column;gap:6px;text-align:left}
+#rmShow .gp img{width:100%;height:170px;object-fit:contain}#rmShow .gp span{font-size:12.5px;color:#13233F;font-weight:600}
 #rmShow .zm img{max-width:92%;max-height:86%;object-fit:contain;border-radius:8px}
 #rmShow .zm .zx{position:absolute;top:12px;right:14px;z-index:2}
 #rmShow .zm .zn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:13px;color:#C9D3E3}
@@ -262,6 +268,7 @@ function montar(opts) {
   q(".zm").addEventListener("click", (ev) => { if (ev.target === q(".zm")) zmFechar(); });
   q(".stage").addEventListener("click", (ev) => {
     const f = ev.target.closest("[data-foto]"); if (f) { zmAbrir(ZF, +f.dataset.foto); return; }
+    const pq = ev.target.closest("[data-pl]"); if (pq) { zmAbrir(ZP, +pq.dataset.pl); return; }
     const pl = ev.target.closest("[data-planta]"); if (pl) zmAbrir([pl.dataset.planta], 0);
   });
   q(".bp").onclick = () => ir(cur - 1); q(".bn").onclick = () => ir(cur + 1);
@@ -300,7 +307,7 @@ function menu(on) {
   m.classList.toggle("open", on); b.classList.toggle("open", on);
   EL.querySelector(".mb").setAttribute("aria-expanded", on ? "true" : "false");
 }
-let ZF = [], ZL = [], zmI = 0;
+let ZF = [], ZP = [], ZL = [], zmI = 0;
 function zmAbrir(lista, i) { ZL = lista; EL.querySelector(".zm").hidden = false; zmIr(i); }
 function zmIr(i) {
   if (!ZL.length) return; zmI = (i + ZL.length) % ZL.length;
@@ -328,6 +335,7 @@ export function abrir(i, unitId, perfil, opts = {}) {
   const u = unitId && i.e ? i.e._units.find((z) => z.id === unitId) : null;
   atual = { i, unitId: u ? unitId : null, perfil, perfilLink: opts.perfilLink || perfil, validar: opts.validar, titulo: u ? `${i.nome} · unidade ${u.un}` : i.nome };
   zmFechar();
+  ZP = (i.k === "e" && i.x && i.x.plantas || []).map((p) => p[0]);
   ZF = i.k === "v" ? i.v.fotos || [] : (i.x && i.x.fotos) || [];
   EL.querySelectorAll(".sl").forEach((s) => s.remove());
   EL.querySelector(".stage").insertAdjacentHTML("beforeend", slides(i, atual.unitId, perfil).join(""));

@@ -13,6 +13,13 @@ const WA = "5547992011013";
 {
   let h0 = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const MARK = "EMPS.forEach(e=>{e.imgs=IMGS[e.id]||[];});";
+  const MARK_EMP0 = "const EMP = Object.fromEntries(EMPS.map(e=>[e.id,e]));";
+  /* já injetado antes: remove a versão antiga para reinjetar a atual */
+  { const a1 = h0.indexOf("/* extra-emps-1 */"), b1 = a1 >= 0 ? h0.indexOf(MARK_EMP0, a1) : -1;
+    if (a1 >= 0 && b1 > a1) h0 = h0.slice(0, a1) + h0.slice(b1);
+    const a2 = h0.indexOf("/* extra-emps */"), b2 = a2 >= 0 ? h0.indexOf(MARK, a2) : -1;
+    if (a2 >= 0 && b2 > a2) h0 = h0.slice(0, a2) + h0.slice(b2);
+    h0 = h0.replace("Object.assign(MAPQ,MAPQ_EXTRA);", ""); }
   if (!h0.includes("/* extra-emps */") && h0.includes(MARK)) {
     const extra = fs.readFileSync(path.join(ROOT, "tools", "extra-emps.js"), "utf8");
     const [parte1, parte2] = extra.split("//--IMGS--");
@@ -515,7 +522,8 @@ const PESSOA = {
   fs.writeFileSync(path.join(ROOT, "data", "corretores.json"), JSON.stringify({ gerado: new Date().toISOString(), emps, units }));
   // Apresentação rápida (só o que já está no site)
   const apEmps = EMPS.map((e) => ({ id: e.id, resumo: e.resumo || "", ficha: e.ficha || [], lazer: e.lazer || [], dif: e.dif || [],
-    condicoes: e.condicoes || [], fotos: (e.imgs || []).map((i) => img(i, 1600, 1000)) }));
+    condicoes: e.condicoes || [], plantas: e.plantas || [],
+    fotos: (e.imgs || []).filter((i) => !(e.plantas || []).some((p) => p[0] === i)).map((i) => img(i, 1600, 1000)) }));
   const apVenda = VENDA.map((g) => {
     const c = g.it.campos || {};
     const info = ["Tipo de Imóvel", "Estágio do Imóvel", "Quartos", "Banheiros", "Vagas", "Área Privada", "Área Útil", "Área Total", "Terreno"]
