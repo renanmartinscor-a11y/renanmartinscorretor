@@ -2,14 +2,14 @@
    Só para a Área do Corretor e a apresentação: o descritivo da construtora pede para não divulgar valor no site público.
    Unidades VENDIDAS ficam fora. Numeração: 1º dígito = bloco, 2º = pavimento (1 = térreo), 3º = final. Face L (leste) = face mar. */
 const W = "https://static.wixstatic.com/media/ad50e8_";
-const PL = (id, leg) => ({ img: W + id + "~mv2.png/v1/fit/w_1600,h_1200,q_85,enc_auto/planta.jpg", full: W + id + "~mv2.png", legenda: leg });
+const PL = (id, leg, modelo) => ({ modelo: modelo || "", img: W + id + "~mv2.png/v1/fit/w_1600,h_1200,q_85,enc_auto/planta.jpg", full: W + id + "~mv2.png", legenda: leg });
 const PLANTA = {
-  1: PL("fa4468fd7a394d07aef729291c2daed9", "Planta humanizada · apto final 01 (2 quartos)"),
-  2: PL("44ca59575e024e21b7c74fe0810d914d", "Planta humanizada · apto final 02 (3 quartos, 1 suíte)"),
-  3: PL("0282df5717bd46639b1e3d4b5a58e674", "Planta humanizada · aptos finais 03 e 04 (2 quartos)"),
-  4: PL("0282df5717bd46639b1e3d4b5a58e674", "Planta humanizada · aptos finais 03 e 04 (2 quartos)"),
-  5: PL("f31f94e7d1de4f9da9ecd3b1ff96dbc0", "Planta humanizada · apto final 05 (3 quartos, 1 suíte)"),
-  6: PL("b945ee6941eb4b70843019d08aabc69c", "Planta humanizada · apto final 06 (2 quartos)"),
+  1: PL("91ffbcb0c225471f9bfa59762baf44fc", "Planta humanizada · apto final 01 (2 quartos)"),
+  2: PL("44ca59575e024e21b7c74fe0810d914d", "Planta humanizada · apto final 02 (3 quartos, 1 suíte)", "ouro-preto-02"),
+  3: PL("fa4468fd7a394d07aef729291c2daed9", "Planta humanizada · aptos finais 03 e 04 (2 quartos)"),
+  4: PL("fa4468fd7a394d07aef729291c2daed9", "Planta humanizada · aptos finais 03 e 04 (2 quartos)"),
+  5: PL("0282df5717bd46639b1e3d4b5a58e674", "Planta humanizada · apto final 05 (3 quartos, 1 suíte)", "ouro-preto-02"),
+  6: PL("f31f94e7d1de4f9da9ecd3b1ff96dbc0", "Planta humanizada · apto final 06 (2 quartos)"),
 };
 const FACE = { N: "face norte", S: "face sul", L: "face leste", O: "face oeste" };
 // [unidade, face, vaga, descritivo, privativa, garden, total, valor, entrada, parcela, balão, saldo]

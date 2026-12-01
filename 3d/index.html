@@ -26,7 +26,7 @@ html,body{margin:0;height:100%;background:#0B1528;font-family:"Plus Jakarta Sans
 <div class="dica" id="dica">Arraste para girar · pinça ou roda do mouse para zoom</div>
 <div class="bar"><button id="bVoo" class="on" type="button">🏠 Vista de cima</button><button id="bAndar" type="button">🚶 Andar por dentro</button></div>
 <div id="st">Carregando a maquete…</div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"/3d/lib/three.module.js","three/addons/":"/3d/lib/"}}</script>
 <script>function rmErr(m){var s=document.getElementById("st");if(s){s.textContent="Não foi possível abrir a maquete neste aparelho.";s.title=String(m||"");}}addEventListener("error",function(e){rmErr(e.message);});addEventListener("unhandledrejection",function(e){rmErr(e.reason&&(e.reason.message||e.reason));});</script>
 <script type="module">
 import * as THREE from "three";
@@ -54,7 +54,7 @@ sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -12
 sol.target.position.set(W / 2, 0, D / 2); cena.add(sol, sol.target);
 
 // piso com a planta humanizada
-const tex = await new THREE.TextureLoader().loadAsync(M.img).catch(() => null);
+const tex = await new THREE.TextureLoader().loadAsync(M.img).catch((e) => { console.warn("textura", e); return null; }); window.__tex = !!tex;
 const geo = new THREE.PlaneGeometry(W, D); geo.rotateX(-Math.PI / 2); geo.translate(W / 2, 0, D / 2);
 if (tex) {
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = ren.capabilities.getMaxAnisotropy();
@@ -71,12 +71,13 @@ chao.position.set(W / 2, -0.01, D / 2); chao.receiveShadow = true; cena.add(chao
 const mPar = new THREE.MeshStandardMaterial({ color: "#F4F1EA", roughness: .85 });
 const mTopo = new THREE.MeshStandardMaterial({ color: "#2B2622", roughness: .8 });
 const mVid = new THREE.MeshStandardMaterial({ color: "#9FD3DA", transparent: true, opacity: .32, roughness: .1, metalness: .1 });
+const PAREDES = new THREE.Group(); cena.add(PAREDES);
 function bloco(x1, z1, x2, z2, esp, y0, y1, mat) {
   const len = Math.hypot(x2 - x1, z2 - z1) + esp, h = y1 - y0;
   const g = new THREE.BoxGeometry(len, h, esp);
   const mats = mat === mPar ? [mPar, mPar, mTopo, mPar, mPar, mPar] : mat;
   const b = new THREE.Mesh(g, mats); b.position.set((x1 + x2) / 2, y0 + h / 2, (z1 + z2) / 2);
-  b.rotation.y = -Math.atan2(z2 - z1, x2 - x1); b.castShadow = b.receiveShadow = true; cena.add(b); return b;
+  b.rotation.y = -Math.atan2(z2 - z1, x2 - x1); b.castShadow = b.receiveShadow = true; PAREDES.add(b); return b;
 }
 for (const [a, b, c, d, t] of M.paredes) {
   const [x1, z1] = P(a, b), [x2, z2] = P(c, d), esp = t === "i" ? 0.12 : 0.18;
@@ -84,20 +85,31 @@ for (const [a, b, c, d, t] of M.paredes) {
   else bloco(x1, z1, x2, z2, esp, 0, H, mPar);
 }
 
+// colisão simples: anda até 0,35 m antes da primeira parede no caminho
+const SOLIDOS = []; cena.traverse((o) => { if (o.isMesh && o !== piso && o !== chao) SOLIDOS.push(o); });
+const rc = new THREE.Raycaster();
+function livre(dest) {
+  dest.x = Math.max(.3, Math.min(W - .3, dest.x)); dest.z = Math.max(.3, Math.min(D - .3, dest.z));
+  const o = cam.position.clone(); o.y = 1.0; const d = new THREE.Vector3(dest.x - o.x, 0, dest.z - o.z), dist = d.length();
+  if (dist < .01) return null; d.normalize(); rc.set(o, d); rc.far = dist + .35;
+  const h = rc.intersectObjects(SOLIDOS)[0];
+  const ok = h ? Math.max(0, h.distance - .35) : dist;
+  return ok < .05 ? null : new THREE.Vector3(o.x + d.x * ok, 1.6, o.z + d.z * ok);
+}
 // câmeras e controles
 const orb = new OrbitControls(cam, cv); orb.target.set(W / 2, 0, D / 2); orb.enableDamping = true;
 orb.maxPolarAngle = Math.PI * 0.47; orb.minDistance = 3; orb.maxDistance = 30;
-cam.position.set(W / 2, 11, D / 2 + 9);
+cam.position.set(W / 2, 13, D / 2 + 7); PAREDES.scale.y = 0.45; // de cima: paredes baixas para ver os ambientes
 let modo = "voo", yaw = 0, pitch = 0, alvo = null;
 const dica = document.getElementById("dica");
 function setModo(m) {
   modo = m; document.getElementById("bVoo").classList.toggle("on", m === "voo"); document.getElementById("bAndar").classList.toggle("on", m === "andar");
-  orb.enabled = m === "voo";
+  orb.enabled = m === "voo"; PAREDES.scale.y = m === "voo" ? 0.45 : 1;
   if (m === "andar") {
     const [x, z] = P(...M.inicio); cam.position.set(x, 1.6, z); yaw = -Math.PI / 2; pitch = 0; alvo = null; cam.fov = 70;
     dica.textContent = "Arraste para olhar em volta · toque no chão para andar até lá";
   } else {
-    cam.fov = 50; cam.position.set(W / 2, 11, D / 2 + 9); orb.target.set(W / 2, 0, D / 2);
+    cam.fov = 50; cam.position.set(W / 2, 13, D / 2 + 7); orb.target.set(W / 2, 0, D / 2);
     dica.textContent = "Arraste para girar · pinça ou roda do mouse para zoom";
   }
   cam.updateProjectionMatrix();
@@ -119,13 +131,13 @@ cv.addEventListener("pointerup", (e) => {
   if (moveu > 8) return;
   const r = cv.getBoundingClientRect();
   ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), cam);
-  const hit = ray.intersectObject(piso)[0];
-  if (hit) alvo = new THREE.Vector3(Math.max(.3, Math.min(W - .3, hit.point.x)), 1.6, Math.max(.3, Math.min(D - .3, hit.point.z)));
+  const hit = ray.intersectObjects(SOLIDOS.concat([piso]))[0];
+  if (hit) alvo = livre(new THREE.Vector3(hit.point.x, 1.6, hit.point.z));
 });
 addEventListener("keydown", (e) => {
   if (modo !== "andar") return; const f = 0.35, dir = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), lado = new THREE.Vector3(-dir.z, 0, dir.x);
   const k = e.key.toLowerCase(); const v = k === "w" || k === "arrowup" ? dir : k === "s" || k === "arrowdown" ? dir.negate() : k === "a" || k === "arrowleft" ? lado.negate() : k === "d" || k === "arrowright" ? lado : null;
-  if (v) { alvo = cam.position.clone().addScaledVector(v, f); alvo.x = Math.max(.3, Math.min(W - .3, alvo.x)); alvo.z = Math.max(.3, Math.min(D - .3, alvo.z)); }
+  if (v) alvo = livre(cam.position.clone().addScaledVector(v, f));
 });
 
 function tam() { const w = innerWidth, h = innerHeight; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
