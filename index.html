@@ -1467,7 +1467,8 @@ function card(e){const c=cover(e,800,600);const mv=minVal(e.id);const n=UNITS.fi
  return `<a class="card reveal" href="#emp-${e.id}"><div class="ph">${c?`<i style="background-image:url('${c}')"></i>`:`<i style="background:linear-gradient(135deg,#ECE7DE,#E2DACB)"></i>`}<span class="tag">${pill(e)}</span></div><div class="bd"><span class="cap" style="font-size:10px">${e.incorp} · ${e.bairro}</span><h3>${e.nome}</h3><p class="meta">${e.resumo}</p><div class="row num"><div><span class="meta">${mv?'A partir de':'Valores'}</span><br><b>${mv?brl0(mv):'Sob consulta'}</b></div><div style="text-align:right"><span class="meta">${n?n+' disponíveis':'Entrega'}</span><br><span>${prazo(e)}</span></div></div></div></a>`;}
 
 /* ===================== INÍCIO ===================== */
-function renderHome(){
+function renderHome(){/* hero-barrasoul */
+ if(EMP.barrasoul&&EMP.barrasoul.imgs&&EMP.barrasoul.imgs[0]&&!HERO.some(x=>/Barra Soul/.test(x[1])))HERO.splice(Math.floor(HERO.length/2),0,[EMP.barrasoul.imgs[0],'Barra Soul Home Resort & Spa · Rottas']);
  const f=EMP.infinity;
  $('#featured').innerHTML=`<a class="feature reveal" href="#emp-infinity"><div class="ph" style="background-image:url('${im(f.imgs[0],1400,1000)}')"></div><div class="tx"><span class="cap">${f.incorp} · ${f.status}</span><h2>${f.nome}</h2><p class="lead">${f.resumo}</p><div class="kv num" style="background:transparent"><dt>Tipologia</dt><dd>3 suítes · 2 vagas</dd><dt>Entrega</dt><dd>${fmtYM(f.entrega)} · faltam ${mesesAte(f.entrega)} meses</dd><dt>Tabela</dt><dd>${f.tabela}</dd></div><div><span class="cap" style="font-size:10px">A partir de</span><div class="price num" style="margin-top:6px">${brl0(minVal('infinity'))}</div></div><span class="btn line" style="align-self:flex-start">Ver unidades e fluxo</span></div></a>`;
  $('#featuredCards').innerHTML=['babitonga','bossa','viamare'].map(id=>card(EMP[id])).join('');

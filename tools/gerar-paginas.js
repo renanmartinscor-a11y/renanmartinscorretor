@@ -544,6 +544,12 @@ for (const f of ["index.html", "guia-itapoa.html"]) {
   let h = fs.readFileSync(p, "utf8");
   h = h.split('href="/logo/icon-512.png"').join('href="/logo/icon-512.png?v=2"').split('href="favicon.png"').join('href="/favicon.png?v=2"');
   if (f === "index.html" && !h.includes('href="/corretores/"')) h = h.replace(/<\/footer>(?![\s\S]*<\/footer>)/, '<p style="text-align:center;font-size:12px;opacity:.7;margin:8px 0 0"><a href="/corretores/" rel="nofollow" style="color:inherit">Área do Corretor</a></p></footer>');
+  // Carrossel de fotos do topo: Barra Soul no meio da rotação
+  if (f === "index.html" && !h.includes("/* hero-barrasoul */")) {
+    const A1 = "function renderHome(){";
+    if (h.includes(A1)) h = h.replace(A1, `function renderHome(){/* hero-barrasoul */
+ if(EMP.barrasoul&&EMP.barrasoul.imgs&&EMP.barrasoul.imgs[0]&&!HERO.some(x=>/Barra Soul/.test(x[1])))HERO.splice(Math.floor(HERO.length/2),0,[EMP.barrasoul.imgs[0],'Barra Soul Home Resort & Spa · Rottas']);`);
+  }
   // Menu do cabeçalho sempre recolhido num botão "☰ Menu" (cabeçalho limpo também no computador)
   if (f === "index.html" && !h.includes("/* menu-recolhido */")) {
     h = h.replace(/<\/head>/, `<style>/* menu-recolhido */
