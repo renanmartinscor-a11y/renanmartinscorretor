@@ -535,6 +535,39 @@ const PESSOA = {
       descricao: g.it.descricao || "", info, comodidades: g.it.comodidades || [], fotos: g.it.fotos || [], url: g.url.replace(SITE, "") };
   });
   fs.writeFileSync(path.join(ROOT, "data", "apresentacao.json"), JSON.stringify({ gerado: new Date().toISOString(), emps: apEmps, venda: apVenda }));
+
+  /* Link compartilhado (/apresentacao/<id>/): uma página por imóvel, com a foto principal dele na prévia do WhatsApp */
+  const tplF = path.join(ROOT, "apresentacao", "index.html");
+  if (fs.existsSync(tplF)) {
+    const tpl = fs.readFileSync(tplF, "utf8");
+    const meta = (pg, prop) => { const m = pg.match(new RegExp('<meta property="' + prop + '" content="([^"]*)"')); return m ? m[1] : ""; };
+    const ogImg = (u) => u.replace(/\/v1\/(fill|fit)\/w_\d+,h_\d+[^/]*\//, "/v1/fill/w_1200,h_630,al_c,q_80,enc_auto/");
+    const alvos = EMPS.map((e) => ({ id: e.id, nome: e.nome, pg: "/imoveis/" + slug(e) + "/" }))
+      .concat(VENDA.map((g) => ({ id: "v-" + g.it.id, nome: g.nome, pg: g.url.replace(SITE, "") })));
+    const feitos = new Set();
+    for (const a of alvos) {
+      const f = path.join(ROOT, a.pg, "index.html");
+      if (!fs.existsSync(f) || !/^[a-z0-9-]+$/i.test(a.id)) continue;
+      const pg = fs.readFileSync(f, "utf8");
+      const im = meta(pg, "og:image");
+      let ds = meta(pg, "og:description"); if (ds.length > 190) ds = ds.slice(0, 187).replace(/\s\S*$/, "") + "…";
+      if (/R\$/.test(ds)) ds += " Valores podem mudar sem aviso prévio.";
+      const url = SITE + "/apresentacao/" + a.id + "/";
+      const out = tpl
+        .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(a.nome)} · Renan Martins Corretor">`)
+        .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${ds || "Fotos, ficha e valores do imóvel. Valores podem mudar sem aviso prévio."}">`)
+        .replace(/<meta property="og:image" content="[^"]*">/, im ? `<meta property="og:image" content="${ogImg(im)}">\n<meta property="og:url" content="${url}">\n<meta property="og:type" content="website">\n<meta name="twitter:card" content="summary_large_image">` : "$&")
+        .replace(/<title>[^<]*<\/title>/, `<title>${esc(a.nome)} · Apresentação · Renan Martins Corretor</title>`);
+      const d = path.join(ROOT, "apresentacao", a.id);
+      fs.mkdirSync(d, { recursive: true });
+      fs.writeFileSync(path.join(d, "index.html"), out);
+      feitos.add(a.id);
+    }
+    for (const n of fs.readdirSync(path.join(ROOT, "apresentacao"))) {
+      const d = path.join(ROOT, "apresentacao", n);
+      if (fs.statSync(d).isDirectory() && !feitos.has(n)) fs.rmSync(d, { recursive: true, force: true });
+    }
+  }
 }
 
 // ---------- 6d. Formulário de primeiro contato em todas as páginas ----------

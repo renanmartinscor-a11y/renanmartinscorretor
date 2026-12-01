@@ -146,13 +146,15 @@ export function linkCompartilhar(i, unitId, perfil) {
   if (unitId) q.set("u", unitId);
   const p = perfil || {};
   if (p.nome) q.set("n", p.nome); if (p.creci) q.set("c", p.creci); if (p.wpp) q.set("w", p.wpp);
-  return location.origin + "/apresentacao/?" + q.toString();
+  q.delete("i");
+  const r = q.toString();
+  return location.origin + "/apresentacao/" + encodeURIComponent(i.id) + "/" + (r ? "?" + r : "");
 }
 export async function compartilhar(url, titulo) {
   const r = await compartilharLink(url, titulo);
   if (r !== "cancelado") try {
     const q = new URL(url).searchParams;
-    import("/js/contador.js").then((m) => m.registrar("compartilhamento", { ref: q.get("i") + (q.get("u") ? " · " + q.get("u") : ""), corretor: q.get("n") || "" })).catch(() => {});
+    import("/js/contador.js").then((m) => m.registrar("compartilhamento", { ref: (q.get("i") || (new URL(url).pathname.match(/\/apresentacao\/([^/]+)/) || [])[1]) + (q.get("u") ? " · " + q.get("u") : ""), corretor: q.get("n") || "" })).catch(() => {});
   } catch (e) {}
   return r;
 }
