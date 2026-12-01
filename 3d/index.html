@@ -26,9 +26,11 @@ html,body{margin:0;height:100%;background:#0B1528;font-family:"Plus Jakarta Sans
 <div class="dica" id="dica">Arraste para girar · pinça ou roda do mouse para zoom</div>
 <div class="bar"><button id="bVoo" class="on" type="button">🏠 Vista de cima</button><button id="bAndar" type="button">🚶 Andar por dentro</button></div>
 <div id="st">Carregando a maquete…</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>addEventListener("error",function(){var s=document.getElementById("st");if(s)s.textContent="Não foi possível abrir a maquete neste aparelho.";});addEventListener("unhandledrejection",function(){var s=document.getElementById("st");if(s)s.textContent="Não foi possível abrir a maquete neste aparelho.";});</script>
 <script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { MODELOS } from "/3d/modelos.js";
 
 const M = MODELOS[new URLSearchParams(location.search).get("m")];
