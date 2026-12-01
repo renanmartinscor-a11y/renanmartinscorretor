@@ -616,7 +616,7 @@ header.top nav.menu a.menu-corretor{margin-top:6px;border-top:1px solid rgba(255
 @media (min-width:1061px){.top .cta{display:inline-flex!important}}
 @media (max-width:640px){header.top nav.menu{top:68px;right:8px;width:calc(100vw - 16px)}}
 </style>
-</head>
+<style>/* plantas-3d */.b3d{display:inline-block;margin:6px 6px 0 0;background:#C29A4E;color:#13233F!important;font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px;text-decoration:none}.planta figcaption .b3d{margin-left:10px}.pl3d{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}</style></head>
 <body>
 
 <header class="top" id="top">
@@ -1342,7 +1342,8 @@ function plantaDe(u){const k=+u.key,f=k%100,p=Math.floor(k/100);let c=null;
  else if(u.emp==='infinity'){if(k===101)c='inf_101';else if(k===201)c='inf_201';else c=f===1?'inf_01':f===2?'inf_02':null;}
  return c?PLANTAS[c]:null;}
 function plantaHTML(u){const p=plantaDe(u);if(!p)return `<div class="planta none"><p class="cap" style="font-size:10px">Planta da unidade</p><p class="tbc" style="margin:8px 0 0">A planta desta unidade ainda não está disponível no site. Peça ao Renan pelo WhatsApp.</p></div>`;
- return `<figure class="planta"><a href="${p[0].f}" target="_blank" rel="noopener" title="Abrir planta em tamanho grande"><img src="${p[0].t}" alt="${p[1]} — unidade ${u.un}" loading="lazy"></a><figcaption><span>${p[1]}</span><a href="${p[0].f}" target="_blank" rel="noopener">Ampliar ↗</a></figcaption></figure>`;}
+ return `<figure class="planta"><a href="${p[0].f}" target="_blank" rel="noopener" title="Abrir planta em tamanho grande"><img src="${p[0].t}" alt="${p[1]} — unidade ${u.un}" loading="lazy"></a><figcaption><span>${p[1]}</span><a href="${p[0].f}" target="_blank" rel="noopener">Ampliar ↗</a><a class="b3d" href="${link3D(p[0].f,u.area,(EMP[u.emp]?EMP[u.emp].nome+' · ':'')+'unidade '+u.un)}" target="_blank" rel="noopener">🧊 Ver em 3D</a></figcaption></figure>`;}
+/* plantas-3d */function link3D(url,a,t){const m=String(url).match(/ad50e8_[0-9a-f]{32}~mv2\.\w+/);return m?'/3d/?p='+encodeURIComponent(m[0])+(a?'&a='+a:'')+'&t='+encodeURIComponent(t||''):'#';}
 function fichaHTML(u){const e=u.e;const m=e.pronto?null:mesesAte(e.entrega);const tbc='<span class="tbc">a confirmar</span>';
  const fs=u.faces;const sol=fs.length?fs.map(k=>`<p>${SOL[k]}</p>`).join(''):'<p class="tbc">A face solar desta unidade ainda não consta na tabela. Peça a planta de implantação ao Renan.</p>';
  return `<p class="cap">${e.nome} · ${e.incorp}</p><h2 style="margin:10px 0 4px">Unidade ${u.un}</h2><span class="pill ok">Disponível</span>
@@ -1538,6 +1539,7 @@ function renderEmpDetail(id){const e=EMP[id];if(!e){location.hash='empreendiment
   espSel='all';h+=espHTML(id);
   h+=`<div class="sechead sec" style="padding-top:70px"><div><p class="cap rule">Tabela vigente</p><h2>Unidades disponíveis</h2></div></div><div class="tablewrap"><table class="num"><thead><tr><th>Unidade</th><th>Tipologia</th><th class="r">Área priv.</th><th>Andar / posição</th><th>Face</th><th>Mar</th><th class="r">Valor</th><th class="r">R$/m²</th>${f0.map(x=>`<th class="r">${x[0].replace(/ \(.*\)/,'')}${x[1]>1?' ('+x[1]+'x)':''}</th>`).join('')}<th></th></tr></thead><tbody>`+us.map(u=>`<tr><td><b>${u.un}</b></td><td>${u.quartos}</td><td class="r">${u.area.toLocaleString('pt-BR')} m²</td><td>${u.andarTxt||u.pos}${u.posTorre?' · '+u.posTorre.replace(' (Tipo 01)','').replace(' (Tipo 02)',''):''}</td><td>${u.face||'—'}</td><td>${u.mar==='fm'?'Face mar':u.mar==='nfm'?'—':'—'}</td><td class="r" style="color:var(--gold-l)">${brl(u.valor)}</td><td class="r">${brl0(u.m2)}</td>${u.fluxos[0].linhas.map(x=>`<td class="r">${brl(x[2])}</td>`).join('')}<td style="white-space:nowrap"><button type="button" class="btn line sm" data-ficha="${u.id}">Ficha</button> <a class="btn line sm" href="#unidade-${u.id}">Fluxo</a></td></tr>`).join('')+`</tbody></table></div><p class="notice">${e.aviso||'Valores podem mudar sem aviso prévio.'} A tabela mostra a primeira condição; as demais aparecem no fluxo de cada unidade.</p>`;
  } else h+=`<div class="box" style="margin-top:44px"><h3>Valores sob consulta</h3><p class="lead" style="margin-top:8px">Peça a tabela atualizada e as unidades disponíveis.</p><a class="btn" style="margin-top:18px" target="_blank" rel="noopener" href="${wa('Olá Renan, quero a tabela atualizada do '+e.nome+'.')}">Pedir tabela pelo WhatsApp</a></div>`;
+ if((e.plantas||[]).length)h+=`<div class="box" style="margin-top:28px"><h3>Plantas em 3D</h3><p class="lead" style="margin-top:6px">Maquete ilustrativa: gire, veja de cima e ande por dentro com o joystick.</p><div class="pl3d">${e.plantas.filter(p=>!/Pavimento|Implanta/i.test(p[1])).map(p=>`<a class="b3d" href="${link3D(p[0],0,e.nome+' · '+p[1])}" target="_blank" rel="noopener">🧊 ${p[1]}</a>`).join('')}</div></div>`;
  $('#empDetail').innerHTML=h;
  $('#empDetail').querySelectorAll('[data-lb]').forEach(b=>b.onclick=()=>openLB(e.imgs,+b.dataset.lb));
  initCar($('#empDetail .car'),e.imgs);

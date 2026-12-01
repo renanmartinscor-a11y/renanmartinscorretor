@@ -544,6 +544,14 @@ for (const f of ["index.html", "guia-itapoa.html"]) {
   let h = fs.readFileSync(p, "utf8");
   h = h.split('href="/logo/icon-512.png"').join('href="/logo/icon-512.png?v=2"').split('href="favicon.png"').join('href="/favicon.png?v=2"');
   if (f === "index.html" && !h.includes('href="/corretores/"')) h = h.replace(/<\/footer>(?![\s\S]*<\/footer>)/, '<p style="text-align:center;font-size:12px;opacity:.7;margin:8px 0 0"><a href="/corretores/" rel="nofollow" style="color:inherit">Área do Corretor</a></p></footer>');
+  // Maquete 3D: botão em cada planta de unidade e, nos empreendimentos com plantas próprias, uma caixa "Plantas em 3D"
+  if (f === "index.html" && !h.includes("/* plantas-3d */")) {
+    const B1 = '<a href="${p[0].f}" target="_blank" rel="noopener">Ampliar ↗</a></figcaption></figure>`;}';
+    if (h.includes(B1)) h = h.replace(B1, '<a href="${p[0].f}" target="_blank" rel="noopener">Ampliar ↗</a><a class="b3d" href="${link3D(p[0].f,u.area,(EMP[u.emp]?EMP[u.emp].nome+\' · \':\'\')+\'unidade \'+u.un)}" target="_blank" rel="noopener">🧊 Ver em 3D</a></figcaption></figure>`;}\n/* plantas-3d */function link3D(url,a,t){const m=String(url).match(/ad50e8_[0-9a-f]{32}~mv2\\.\\w+/);return m?\'/3d/?p=\'+encodeURIComponent(m[0])+(a?\'&a=\'+a:\'\')+\'&t=\'+encodeURIComponent(t||\'\'):\'#\';}');
+    const B2 = "$('#empDetail').innerHTML=h;";
+    if (h.includes(B2)) h = h.replace(B2, "if((e.plantas||[]).length)h+=`<div class=\"box\" style=\"margin-top:28px\"><h3>Plantas em 3D</h3><p class=\"lead\" style=\"margin-top:6px\">Maquete ilustrativa: gire, veja de cima e ande por dentro com o joystick.</p><div class=\"pl3d\">${e.plantas.filter(p=>!/Pavimento|Implanta/i.test(p[1])).map(p=>`<a class=\"b3d\" href=\"${link3D(p[0],0,e.nome+' · '+p[1])}\" target=\"_blank\" rel=\"noopener\">🧊 ${p[1]}</a>`).join('')}</div></div>`;\n " + B2);
+    h = h.replace(/<\/head>/, '<style>/* plantas-3d */.b3d{display:inline-block;margin:6px 6px 0 0;background:#C29A4E;color:#13233F!important;font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px;text-decoration:none}.planta figcaption .b3d{margin-left:10px}.pl3d{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}</style></head>');
+  }
   // Carrossel de fotos do topo: Barra Soul no meio da rotação
   if (f === "index.html" && !h.includes("/* hero-barrasoul */")) {
     const A1 = "function renderHome(){";

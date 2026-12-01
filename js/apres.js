@@ -34,6 +34,11 @@ export async function carregar() {
 /* ---------------- slides ---------------- */
 const bg = (u) => `style="background-image:url('${esc(u)}')"`;
 const lista = (a) => `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+/* link da maquete 3D automática para qualquer planta do site */
+export function link3D(url, area, titulo) {
+  const m = String(url || "").match(/ad50e8_[0-9a-f]{32}~mv2\.\w+/);
+  return m ? `/3d/?p=${encodeURIComponent(m[0])}${area ? "&a=" + area : ""}&t=${encodeURIComponent(titulo || "")}` : "#";
+}
 const faceMar = (u) => !!(u.mar || /leste/i.test(u.pos || ""));
 function entregaTxt(e) {
   if (e.entrega && /^\d{4}-\d{2}/.test(e.entrega)) {
@@ -77,7 +82,7 @@ function slidesEmpBase(i, S) {
       ${(x.ficha || []).length ? `<table>${x.ficha.map(([a, b]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join("")}</table>` : ""}</section>`);
   slidesFotos(fotos, S, "Fotos · " + e.nome);
   if ((x.plantas || []).length) S.push(`<section class="sl grade" data-sec="Plantas"><div class="k">Plantas · ${esc(e.nome)} <span class="dica">toque na planta para ampliar</span></div>
-    <div class="gr pls">${x.plantas.map(([u, l, m3], k) => `<div class="gpw"><button type="button" class="gp" data-pl="${k}" aria-label="Ampliar ${esc(l)}"><img src="${esc(u)}" alt="${esc(l)}" loading="lazy"><span>${esc(l)}</span></button>${m3 ? `<a class="b3d" href="/3d/?m=${encodeURIComponent(m3)}" target="_blank" rel="noopener">🧊 Ver em 3D</a>` : ""}</div>`).join("")}</div>
+    <div class="gr pls">${x.plantas.map(([u, l], k) => `<div class="gpw"><button type="button" class="gp" data-pl="${k}" aria-label="Ampliar ${esc(l)}"><img src="${esc(u)}" alt="${esc(l)}" loading="lazy"><span>${esc(l)}</span></button>${/Pavimento|Implanta/i.test(l) ? "" : `<a class="b3d" href="${esc(link3D(u, 0, e.nome + " · " + l))}" target="_blank" rel="noopener">🧊 Ver em 3D</a>`}</div>`).join("")}</div>
     <p class="aviso">Plantas humanizadas ilustrativas fornecidas pela construtora; móveis e acabamentos são sugestões de decoração.</p></section>`);
   if ((x.lazer || []).length) S.push(`<section class="sl" data-sec="Lazer"><div class="k">Lazer</div><h2>Lazer completo</h2>${lista(x.lazer)}</section>`);
   if ((x.dif || []).length) S.push(`<section class="sl"><div class="k">Diferenciais</div><h2>Diferenciais</h2>${lista(x.dif)}</section>`);
@@ -113,7 +118,7 @@ export function slides(i, unitId, perfil) {
       ${ent ? `<tr><td><b>Entrega</b></td><td>${esc(ent)}</td></tr>` : ""}
       <tr><td><b>Valor</b></td><td><b>${brl(u.valor)}</b></td></tr></table>
       <p class="aviso">${esc(e.tabela)}${e.correcao ? " · " + esc(e.correcao) : ""} · Valores podem mudar sem aviso prévio.</p></div>
-      ${u.planta ? `<div class="uplanta"><button type="button" class="pimg" data-planta="${esc(u.planta.full || u.planta.img)}" aria-label="Ampliar planta"><img src="${esc(u.planta.img)}" alt="Planta da unidade ${esc(u.un)}" loading="lazy"></button><p class="aviso">Planta${u.planta.legenda ? " · " + esc(u.planta.legenda) : ""} · imagem ilustrativa · toque para ampliar</p>${u.planta.modelo ? `<a class="b3d" href="/3d/?m=${encodeURIComponent(u.planta.modelo)}" target="_blank" rel="noopener">🧊 Ver maquete 3D e andar por dentro</a>` : ""}</div>` : ""}</div></section>`);
+      ${u.planta ? `<div class="uplanta"><button type="button" class="pimg" data-planta="${esc(u.planta.full || u.planta.img)}" aria-label="Ampliar planta"><img src="${esc(u.planta.img)}" alt="Planta da unidade ${esc(u.un)}" loading="lazy"></button><p class="aviso">Planta${u.planta.legenda ? " · " + esc(u.planta.legenda) : ""} · imagem ilustrativa · toque para ampliar</p><a class="b3d" href="${esc(link3D(u.planta.full || u.planta.img, u.area, e.nome + " · unidade " + u.un))}" target="_blank" rel="noopener">🧊 Ver maquete 3D e andar por dentro</a></div>` : ""}</div></section>`);
     S.push(...slidesFluxos(u, `Pagamento · unidade ${u.un} (${brl(u.valor)})`));
     slidesEmpBase(i, S);
     S.push(slideContato(perfil));
