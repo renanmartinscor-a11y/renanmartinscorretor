@@ -27,7 +27,7 @@ html,body{margin:0;height:100%;background:#0B1528;font-family:"Plus Jakarta Sans
 <div class="bar"><button id="bVoo" class="on" type="button">🏠 Vista de cima</button><button id="bAndar" type="button">🚶 Andar por dentro</button></div>
 <div id="st">Carregando a maquete…</div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script>addEventListener("error",function(){var s=document.getElementById("st");if(s)s.textContent="Não foi possível abrir a maquete neste aparelho.";});addEventListener("unhandledrejection",function(){var s=document.getElementById("st");if(s)s.textContent="Não foi possível abrir a maquete neste aparelho.";});</script>
+<script>function rmErr(m){var s=document.getElementById("st");if(s){s.textContent="Não foi possível abrir a maquete neste aparelho.";s.title=String(m||"");}}addEventListener("error",function(e){rmErr(e.message);});addEventListener("unhandledrejection",function(e){rmErr(e.reason&&(e.reason.message||e.reason));});</script>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
