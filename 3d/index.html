@@ -98,6 +98,19 @@ const manter = comps.filter((c) => { const w = c.x1 - c.x0 + 1, h = c.y1 - c.y0 
   return (L >= base * 0.06 && (e <= L * 0.35 || fill < 0.45)) || (c.n >= comps[0].n * 0.25 && fill < 0.6); });
 if (!manter.length || manter[0].n < 150) { st.textContent = "Esta planta não tem paredes que eu consiga reconhecer."; throw new Error("sem paredes"); }
 for (const c of manter) for (const j of c.cel) parede[j] = 1;
+// endireita as paredes: fica só o que faz parte de um trecho reto comprido (na horizontal ou na vertical);
+// tira pontas, sombras e móveis grudados na parede
+{ const L = Math.max(8, Math.round(esp0 * 3.5)), reta = new Uint8Array(GW * GH);
+  for (let y = 0; y < GH; y++) { let s0 = -1; for (let x = 0; x <= GW; x++) { const on = x < GW && parede[y * GW + x]; if (on && s0 < 0) s0 = x; if (!on && s0 >= 0) { if (x - s0 >= L) for (let k = s0; k < x; k++) reta[y * GW + k] = 1; s0 = -1; } } }
+  for (let x = 0; x < GW; x++) { let s0 = -1; for (let y = 0; y <= GH; y++) { const on = y < GH && parede[y * GW + x]; if (on && s0 < 0) s0 = y; if (!on && s0 >= 0) { if (y - s0 >= L) for (let k = s0; k < y; k++) reta[k * GW + x] = 1; s0 = -1; } } }
+  // manchas grossas demais para serem parede (colchas, tapetes, armários escuros) saem inteiras
+  { const T = Math.max(3, Math.ceil(esp0 * 0.9) + 1), dd = new Int16Array(GW * GH).fill(-1), fl = [];
+    for (let i = 0; i < GW * GH; i++) if (!reta[i]) { dd[i] = 0; fl.push(i); }
+    for (let h = 0; h < fl.length; h++) { const j = fl[h], x = j % GW; for (const k of [j - 1, j + 1, j - GW, j + GW]) if (k >= 0 && k < GW * GH && Math.abs((k % GW) - x) <= 1 && dd[k] < 0) { dd[k] = dd[j] + 1; fl.push(k); } }
+    const nucleo = new Uint8Array(GW * GH); for (let i = 0; i < GW * GH; i++) nucleo[i] = dd[i] > T ? 1 : 0;
+    const tira = dilata(nucleo, T + 1); for (let i = 0; i < GW * GH; i++) if (tira[i]) reta[i] = 0; }
+  // um trecho reto precisa ter espessura de parede: some com linhas finas soltas (contornos de móveis)
+  const fina = erode(reta, 1), ok = dilata(fina, 1); for (let i = 0; i < GW * GH; i++) parede[i] = reta[i] && (esp0 < 4 || ok[i]) ? 1 : 0; }
 const maior = { x0: Math.min(...manter.map((c) => c.x0)), y0: Math.min(...manter.map((c) => c.y0)), x1: Math.max(...manter.map((c) => c.x1)), y1: Math.max(...manter.map((c) => c.y1)) };
 // janelas: vidro encostado em parede vira janela
 const janela = new Uint8Array(GW * GH);
@@ -186,7 +199,20 @@ function caixa(r, y0, y1, mat) {
   const m = new THREE.Mesh(g, mat === mPar ? [mPar, mPar, mTopo, mPar, mPar, mPar] : mat);
   m.position.set((a - X0) * S + w / 2, y0 + (y1 - y0) / 2, (b - Y0) * S + p / 2); m.castShadow = m.receiveShadow = true; PAREDES.add(m);
 }
-for (const r of RP) caixa(r, 0, H, mPar);
+// paredes como uma malha só, com faces apenas onde a parede encontra o vazio (sem faces sobrepostas que piscam)
+{ const pos = [], nor = [], posT = [], norT = [];
+  const ehP = (x, y) => x >= X0 && y >= Y0 && x <= X1 && y <= Y1 && parede[y * GW + x];
+  const quad = (P, N, a, b, c, d, n) => { P.push(...a, ...b, ...c, ...a, ...c, ...d); for (let k = 0; k < 6; k++) N.push(...n); };
+  for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) { if (!ehP(x, y)) continue;
+    const x0 = (x - X0) * S, x1 = x0 + S, z0 = (y - Y0) * S, z1 = z0 + S;
+    quad(posT, norT, [x0, H, z0], [x0, H, z1], [x1, H, z1], [x1, H, z0], [0, 1, 0]);
+    if (!ehP(x, y - 1)) quad(pos, nor, [x1, 0, z0], [x0, 0, z0], [x0, H, z0], [x1, H, z0], [0, 0, -1]);
+    if (!ehP(x, y + 1)) quad(pos, nor, [x0, 0, z1], [x1, 0, z1], [x1, H, z1], [x0, H, z1], [0, 0, 1]);
+    if (!ehP(x - 1, y)) quad(pos, nor, [x0, 0, z0], [x0, 0, z1], [x0, H, z1], [x0, H, z0], [-1, 0, 0]);
+    if (!ehP(x + 1, y)) quad(pos, nor, [x1, 0, z1], [x1, 0, z0], [x1, H, z0], [x1, H, z1], [1, 0, 0]); }
+  const mk = (P, N, mat) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3));
+    const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; PAREDES.add(m); };
+  mk(pos, nor, mPar); mk(posT, norT, mTopo); }
 for (const r of RJ) { caixa(r, 0, 1.0, mPar); caixa(r, 2.2, H, mPar); caixa(r, 1.0, 2.2, mVid); }
 
 /* ---------- 4. controles ---------- */
@@ -214,7 +240,7 @@ joy.addEventListener("pointerup", solta); joy.addEventListener("pointercancel", 
 const olhando = new Map();
 cv.addEventListener("pointerdown", (e) => { if (modo === "andar") { olhando.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId); } });
 cv.addEventListener("pointermove", (e) => { const p = olhando.get(e.pointerId); if (!p || modo !== "andar") return;
-  yaw += (e.clientX - p[0]) * 0.0045; pitch = Math.max(-1.1, Math.min(1.1, pitch - (e.clientY - p[1]) * 0.0035)); olhando.set(e.pointerId, [e.clientX, e.clientY]); });
+  yaw -= (e.clientX - p[0]) * 0.0045; pitch = Math.max(-1.1, Math.min(1.1, pitch - (e.clientY - p[1]) * 0.0035)); olhando.set(e.pointerId, [e.clientX, e.clientY]); });
 const fim = (e) => olhando.delete(e.pointerId); cv.addEventListener("pointerup", fim); cv.addEventListener("pointercancel", fim);
 const teclas = {}; addEventListener("keydown", (e) => (teclas[e.key.toLowerCase()] = 1)); addEventListener("keyup", (e) => (teclas[e.key.toLowerCase()] = 0));
 
@@ -234,7 +260,7 @@ ren.setAnimationLoop((t) => {
     const v = 1.5 * dt, fx = -Math.sin(yaw), fz = -Math.cos(yaw), lx = Math.cos(yaw), lz = -Math.sin(yaw);
     const dx = (fx * f + lx * l) * v, dz = (fz * f + lz * l) * v;
     if (dx || dz) { const p = cam.position; if (livre(p.x + dx, p.z + dz)) { p.x += dx; p.z += dz; } else if (livre(p.x + dx, p.z)) p.x += dx; else if (livre(p.x, p.z + dz)) p.z += dz; }
-    cam.rotation.order = "YXZ"; cam.rotation.set(-pitch, yaw, 0);
+    cam.rotation.order = "YXZ"; cam.rotation.set(pitch, yaw, 0);
   }
   ren.render(cena, cam);
 });
