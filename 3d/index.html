@@ -2,152 +2,210 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Maquete 3D · Renan Martins Corretor</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.png?v=2">
 <style>
-html,body{margin:0;height:100%;background:#0B1528;font-family:"Plus Jakarta Sans",Arial,sans-serif;color:#fff;overflow:hidden;touch-action:none}
-#c{position:fixed;inset:0;display:block}
-.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(#0B1528ee,#0B152800);z-index:2}
-.top img{height:30px}.top b{font-weight:600;font-size:14px;line-height:1.25}.top small{display:block;color:#D9B56E;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.bar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;z-index:2;flex-wrap:wrap;justify-content:center}
-.bar button{border:0;border-radius:999px;padding:11px 18px;font:600 14px inherit;font-family:inherit;cursor:pointer;background:#ffffff22;color:#fff;backdrop-filter:blur(6px)}
+html,body{margin:0;height:100%;background:#0B1528;font-family:"Plus Jakarta Sans",Arial,sans-serif;color:#fff;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#c,#dbg{position:fixed;inset:0;display:block;width:100%;height:100%}
+.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(#0B1528ee,#0B152800);z-index:3;pointer-events:none}
+.top a{pointer-events:auto}.top img{height:30px}.top b{font-weight:600;font-size:14px;line-height:1.25}.top small{display:block;color:#D9B56E;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.bar{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:3;flex-direction:column;align-items:flex-end}
+.bar button{border:0;border-radius:999px;padding:11px 16px;font:600 14px Arial,sans-serif;cursor:pointer;background:#ffffff2a;color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .bar button.on{background:#C29A4E;color:#13233F}
-.dica{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0B1528cc;padding:8px 14px;border-radius:10px;font-size:13px;color:#C9D3E3;z-index:2;text-align:center;max-width:92vw}
-.aviso{position:fixed;right:10px;top:58px;font-size:11px;color:#C9D3E3;background:#0B1528aa;padding:5px 9px;border-radius:8px;z-index:2;max-width:60vw;text-align:right}
-#st{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#C9D3E3;z-index:3;background:#0B1528}
+.dica{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#0B1528cc;padding:8px 14px;border-radius:10px;font-size:13px;color:#E8EEF6;z-index:3;text-align:center;max-width:92vw;transition:opacity .6s}
+.aviso{position:fixed;left:10px;bottom:6px;font-size:10.5px;color:#C9D3E3;z-index:2;opacity:.8}
+#st{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#C9D3E3;z-index:4;background:#0B1528;text-align:center;padding:20px}
+#joy{position:fixed;left:24px;bottom:calc(34px + env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff55;z-index:3;display:none;touch-action:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#C29A4E;box-shadow:0 4px 14px #0006}
+#joy span{position:absolute;left:0;right:0;top:-22px;text-align:center;font-size:11px;color:#E8EEF6;letter-spacing:.08em;text-transform:uppercase}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div class="top"><a href="/"><img src="/logo/logo-rm.png" alt="Renan Martins"></a><div><small>Maquete 3D ilustrativa</small><b id="tt"></b></div></div>
-<div class="aviso">Maquete aproximada feita sobre a planta humanizada · medidas e acabamentos ilustrativos</div>
+<div class="top"><a href="/"><img src="/logo/logo-rm.png" alt="Renan Martins"></a><div><small>Maquete 3D ilustrativa</small><b id="tt">Planta</b></div></div>
 <div class="dica" id="dica">Arraste para girar · pinça ou roda do mouse para zoom</div>
-<div class="bar"><button id="bVoo" class="on" type="button">🏠 Vista de cima</button><button id="bAndar" type="button">🚶 Andar por dentro</button></div>
-<div id="st">Carregando a maquete…</div>
+<div id="joy"><span>Andar</span><i></i></div>
+<div class="bar"><button id="bAndar" type="button">🚶 Andar por dentro</button><button id="bVoo" class="on" type="button">🏠 Vista de cima</button></div>
+<div class="aviso">Maquete gerada a partir da planta humanizada · medidas, móveis e acabamentos ilustrativos</div>
+<div id="st">Montando a maquete…</div>
 <script type="importmap">{"imports":{"three":"/3d/lib/three.module.js","three/addons/":"/3d/lib/"}}</script>
-<script>function rmErr(m){var s=document.getElementById("st");if(s){s.textContent="Não foi possível abrir a maquete neste aparelho.";s.title=String(m||"");}}addEventListener("error",function(e){rmErr(e.message);});addEventListener("unhandledrejection",function(e){rmErr(e.reason&&(e.reason.message||e.reason));});</script>
+<script>function rmErr(m){var s=document.getElementById("st");if(s){s.textContent="Não foi possível abrir a maquete 3D neste aparelho. Tente em outro navegador.";s.title=String(m||"");}}addEventListener("error",function(e){rmErr(e.message);});addEventListener("unhandledrejection",function(e){rmErr(e.reason&&(e.reason.message||e.reason));});</script>
 <script type="module">
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { MODELOS } from "/3d/modelos.js";
-
-const M = MODELOS[new URLSearchParams(location.search).get("m")];
+/* Maquete 3D automática: lê a planta humanizada (paredes escuras, janelas em azul), levanta as paredes
+   e coloca a própria planta no piso. Funciona para qualquer planta do site, sem traçar à mão. */
+const q = new URLSearchParams(location.search);
 const st = document.getElementById("st");
-if (!M) { st.textContent = "Maquete não encontrada."; throw new Error("modelo"); }
-document.getElementById("tt").textContent = M.titulo; document.title = M.titulo + " · Maquete 3D";
+const media = (q.get("p") || "").match(/^ad50e8_[0-9a-f]{32}~mv2\.(png|jpe?g|webp)$/i);
+if (!media) { st.textContent = "Planta não encontrada."; throw new Error("p"); }
+const titulo = (q.get("t") || "Planta").slice(0, 120), AREA = parseFloat(q.get("a")) || 0;
+document.getElementById("tt").textContent = titulo; document.title = titulo + " · Maquete 3D";
+const URL_IMG = `https://static.wixstatic.com/media/${media[0]}/v1/fit/w_1400,h_1400/planta.png`;
 
-const [X0, Y0, X1, Y1] = M.caixa;
-const S = Math.sqrt(M.m2 / ((X1 - X0) * (Y1 - Y0)));     // metros por pixel
-const P = (x, y) => [(x - X0) * S, (y - Y0) * S];
-const W = (X1 - X0) * S, D = (Y1 - Y0) * S, H = 2.6;
+/* ---------- 1. ler a planta ---------- */
+const img = await new Promise((ok, erro) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = erro; i.src = URL_IMG; });
+const IW = img.naturalWidth, IH = img.naturalHeight;
+const cv0 = document.createElement("canvas"); cv0.width = IW; cv0.height = IH;
+const cx0 = cv0.getContext("2d", { willReadFrequently: true }); cx0.drawImage(img, 0, 0);
+const px = cx0.getImageData(0, 0, IW, IH).data;
+const C = Math.max(2, Math.round(IW / 500));                 // tamanho da célula da grade (px)
+const GW = Math.floor(IW / C), GH = Math.floor(IH / C);
+const escuro = new Uint8Array(GW * GH), vidro = new Uint8Array(GW * GH), fundo = new Uint8Array(GW * GH);
+for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+  let d = 0, v = 0, n = 0, f = 0;
+  for (let y = gy * C; y < gy * C + C; y++) for (let x = gx * C; x < gx * C + C; x++) {
+    const k = (y * IW + x) * 4, r = px[k], g = px[k + 1], b = px[k + 2], a = px[k + 3]; n++;
+    if (a < 100) { f++; continue; }
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    if (mx < 80 && mx - mn < 40) d++;
+    else if (g > 140 && b > 140 && g - r > 35 && b - r > 25) v++;
+  }
+  const i = gy * GW + gx; escuro[i] = d * 2 >= n ? 1 : 0; vidro[i] = v * 3 >= n ? 1 : 0; fundo[i] = f * 2 >= n ? 1 : 0;
+}
+// componentes conectados das partes escuras: ficam só as que parecem parede (compridas)
+const comp = new Int32Array(GW * GH).fill(-1), comps = [];
+for (let i = 0; i < GW * GH; i++) if (escuro[i] && comp[i] < 0) {
+  const pilha = [i], c = { n: 0, x0: 1e9, y0: 1e9, x1: -1, y1: -1, cel: [] }; comp[i] = comps.length;
+  while (pilha.length) { const j = pilha.pop(), x = j % GW, y = (j / GW) | 0; c.n++; c.cel.push(j);
+    if (x < c.x0) c.x0 = x; if (x > c.x1) c.x1 = x; if (y < c.y0) c.y0 = y; if (y > c.y1) c.y1 = y;
+    for (const k of [j - 1, j + 1, j - GW, j + GW]) if (k >= 0 && k < GW * GH && escuro[k] && comp[k] < 0 && Math.abs((k % GW) - x) <= 1) { comp[k] = comp[i]; pilha.push(k); } }
+  comps.push(c);
+}
+comps.sort((a, b) => b.n - a.n);
+const maior = comps[0]; if (!maior || maior.n < 200) { st.textContent = "Esta planta não tem paredes que eu consiga reconhecer."; throw new Error("sem paredes"); }
+const lim = Math.max(maior.x1 - maior.x0, maior.y1 - maior.y0);
+const parede = new Uint8Array(GW * GH);
+for (const c of comps) {
+  const w = c.x1 - c.x0 + 1, h = c.y1 - c.y0 + 1;
+  const dentro = c.x0 >= maior.x0 - 5 && c.x1 <= maior.x1 + 5 && c.y0 >= maior.y0 - 5 && c.y1 <= maior.y1 + 5;
+  const comprido = Math.max(w, h) >= lim * 0.12 && Math.min(w, h) <= Math.max(w, h) * 0.6 || c === maior || c.n > maior.n * 0.15;
+  if (dentro && comprido) for (const j of c.cel) parede[j] = 1;
+}
+// janelas: vidro encostado em parede vira janela
+const janela = new Uint8Array(GW * GH);
+for (let y = maior.y0; y <= maior.y1; y++) for (let x = maior.x0; x <= maior.x1; x++) { const i = y * GW + x; if (vidro[i] && !parede[i]) janela[i] = 1; }
 
+/* ---------- 2. escala ---------- */
+// espessura típica das paredes (em células) → 15 cm
+const runs = {}; for (let y = maior.y0; y <= maior.y1; y += 2) { let r = 0; for (let x = maior.x0; x <= maior.x1 + 1; x++) { if (parede[y * GW + x]) r++; else { if (r >= 2 && r <= 20) runs[r] = (runs[r] || 0) + 1; r = 0; } } }
+const esp = +Object.entries(runs).sort((a, b) => b[1] - a[1])[0]?.[0] || 6;
+let S = 0.15 / esp;                                             // metros por célula
+if (AREA > 15) { const bb = (maior.x1 - maior.x0) * (maior.y1 - maior.y0) * S * S, Sa = S * Math.sqrt(AREA * 1.25 / bb); if (Sa / S > 0.7 && Sa / S < 1.4) S = Sa; }
+const H = 2.6, X0 = maior.x0 - 2, Y0 = maior.y0 - 2, X1 = maior.x1 + 3, Y1 = maior.y1 + 3;
+const W = (X1 - X0) * S, D = (Y1 - Y0) * S;
+const cel = (x, z) => { const gx = Math.floor(x / S + X0), gy = Math.floor(z / S + Y0); return gx < 0 || gy < 0 || gx >= GW || gy >= GH ? -1 : gy * GW + gx; };
+
+// retângulos (corridas por linha, juntadas na vertical)
+function retangulos(m) {
+  const out = [], abertos = new Map();
+  for (let y = Y0; y <= Y1 + 1; y++) {
+    const linha = []; if (y <= Y1) { let s = -1; for (let x = X0; x <= X1 + 1; x++) { const on = x <= X1 && m[y * GW + x]; if (on && s < 0) s = x; if (!on && s >= 0) { linha.push(s + "," + x); s = -1; } } }
+    const novo = new Map(); for (const k of linha) { if (abertos.has(k)) { novo.set(k, abertos.get(k)); abertos.delete(k); } else novo.set(k, y); }
+    for (const [k, y0] of abertos) { const [a, b] = k.split(",").map(Number); out.push([a, y0, b, y]); }
+    abertos.clear(); for (const [k, v] of novo) abertos.set(k, v);
+  }
+  return out;
+}
+const RP = retangulos(parede), RJ = retangulos(janela);
+
+// ponto de partida: o lugar mais longe das paredes (dentro do apartamento)
+const dist = new Int16Array(GW * GH).fill(-1), fila = [];
+for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) { const i = y * GW + x; if (parede[i] || janela[i] || x === X0 || x === X1 || y === Y0 || y === Y1) { dist[i] = 0; fila.push(i); } }
+for (let h = 0; h < fila.length; h++) { const j = fila[h], x = j % GW; for (const k of [j - 1, j + 1, j - GW, j + GW]) { const kx = k % GW; if (k >= 0 && k < GW * GH && Math.abs(kx - x) <= 1 && kx >= X0 && kx <= X1 && dist[k] < 0) { dist[k] = dist[j] + 1; fila.push(k); } } }
+let ini = fila[0], best = -1; for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) { const i = y * GW + x; if (dist[i] > best) { best = dist[i]; ini = i; } }
+const INI = [((ini % GW) - X0 + .5) * S, (((ini / GW) | 0) - Y0 + .5) * S];
+
+/* ---------- modo conferência (sem 3D): desenha o que foi reconhecido ---------- */
+if (q.get("dbg")) {
+  const dc = document.getElementById("c"); dc.width = IW; dc.height = IH; dc.style.objectFit = "contain";
+  const g = dc.getContext("2d"); g.drawImage(img, 0, 0); g.globalAlpha = .55;
+  g.fillStyle = "#ff0000"; for (const [a, b, c, d] of RP) g.fillRect(a * C, b * C, (c - a) * C, (d - b) * C);
+  g.fillStyle = "#0044ff"; for (const [a, b, c, d] of RJ) g.fillRect(a * C, b * C, (c - a) * C, (d - b) * C);
+  g.globalAlpha = 1; g.fillStyle = "#00c000"; g.beginPath(); g.arc((ini % GW) * C, ((ini / GW) | 0) * C, 10, 0, 7); g.fill();
+  g.strokeStyle = "#ff00ff"; g.lineWidth = 3; g.strokeRect(X0 * C, Y0 * C, (X1 - X0) * C, (Y1 - Y0) * C);
+  st.textContent = `conferência · ${W.toFixed(1)} × ${D.toFixed(1)} m · parede ${esp} células · ${RP.length} blocos`; st.style.cssText = "position:fixed;left:0;right:0;bottom:0;top:auto;padding:8px;background:#000c;font-size:13px";
+  throw new Error("dbg");
+}
+
+/* ---------- 3. cena 3D ---------- */
+const THREE = await import("three");
+const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
 const cv = document.getElementById("c");
 const ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
 ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.shadowMap.enabled = true; ren.outputColorSpace = THREE.SRGBColorSpace;
 const cena = new THREE.Scene(); cena.background = new THREE.Color("#DCE6F0");
 const cam = new THREE.PerspectiveCamera(50, 1, 0.05, 200);
-cena.add(new THREE.HemisphereLight("#ffffff", "#B9A88A", 1.6));
-const sol = new THREE.DirectionalLight("#ffffff", 1.6); sol.position.set(W * 0.3, 14, D * 1.6); sol.castShadow = true;
-sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 });
+cena.add(new THREE.HemisphereLight("#ffffff", "#B9A88A", 1.7));
+const sol = new THREE.DirectionalLight("#ffffff", 1.5); sol.position.set(W * 0.3, 14, D * 1.6); sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14 });
 sol.target.position.set(W / 2, 0, D / 2); cena.add(sol, sol.target);
 
-// piso com a planta humanizada
-const tex = await new THREE.TextureLoader().loadAsync(M.img).catch((e) => { console.warn("textura", e); return null; }); window.__tex = !!tex;
+const tex = new THREE.CanvasTexture(cv0); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = ren.capabilities.getMaxAnisotropy();
 const geo = new THREE.PlaneGeometry(W, D); geo.rotateX(-Math.PI / 2); geo.translate(W / 2, 0, D / 2);
-if (tex) {
-  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = ren.capabilities.getMaxAnisotropy();
-  const u0 = (X0 - M.off[0]) / M.imgW, u1 = (X1 - M.off[0]) / M.imgW, v0 = 1 - (Y0 - M.off[1]) / M.imgH, v1 = 1 - (Y1 - M.off[1]) / M.imgH;
-  const uv = geo.attributes.uv; // PlaneGeometry: (0,1) (1,1) (0,0) (1,0) antes da rotação
-  uv.setXY(0, u0, v0); uv.setXY(1, u1, v0); uv.setXY(2, u0, v1); uv.setXY(3, u1, v1);
-}
-const piso = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, color: tex ? "#ffffff" : "#E8E2D6", roughness: .9 }));
-piso.receiveShadow = true; cena.add(piso);
-const chao = new THREE.Mesh(new THREE.PlaneGeometry(80, 80).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#C9D1B7", roughness: 1 }));
-chao.position.set(W / 2, -0.01, D / 2); chao.receiveShadow = true; cena.add(chao);
+const u0 = X0 * C / IW, u1 = X1 * C / IW, v0 = 1 - Y0 * C / IH, v1 = 1 - Y1 * C / IH, uv = geo.attributes.uv;
+uv.setXY(0, u0, v0); uv.setXY(1, u1, v0); uv.setXY(2, u0, v1); uv.setXY(3, u1, v1);
+const piso = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: .9 })); piso.receiveShadow = true; cena.add(piso);
+const chao = new THREE.Mesh(new THREE.PlaneGeometry(90, 90).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#C9D1B7", roughness: 1 }));
+chao.position.set(W / 2, -0.02, D / 2); chao.receiveShadow = true; cena.add(chao);
 
-// paredes
-const mPar = new THREE.MeshStandardMaterial({ color: "#F4F1EA", roughness: .85 });
-const mTopo = new THREE.MeshStandardMaterial({ color: "#2B2622", roughness: .8 });
-const mVid = new THREE.MeshStandardMaterial({ color: "#9FD3DA", transparent: true, opacity: .32, roughness: .1, metalness: .1 });
+const mPar = new THREE.MeshStandardMaterial({ color: "#F4F1EA", roughness: .85 }), mTopo = new THREE.MeshStandardMaterial({ color: "#2B2622", roughness: .8 });
+const mVid = new THREE.MeshStandardMaterial({ color: "#9FD3DA", transparent: true, opacity: .3, roughness: .1 });
 const PAREDES = new THREE.Group(); cena.add(PAREDES);
-function bloco(x1, z1, x2, z2, esp, y0, y1, mat) {
-  const len = Math.hypot(x2 - x1, z2 - z1) + esp, h = y1 - y0;
-  const g = new THREE.BoxGeometry(len, h, esp);
-  const mats = mat === mPar ? [mPar, mPar, mTopo, mPar, mPar, mPar] : mat;
-  const b = new THREE.Mesh(g, mats); b.position.set((x1 + x2) / 2, y0 + h / 2, (z1 + z2) / 2);
-  b.rotation.y = -Math.atan2(z2 - z1, x2 - x1); b.castShadow = b.receiveShadow = true; PAREDES.add(b); return b;
+function caixa(r, y0, y1, mat) {
+  const [a, b, c, d] = r, w = (c - a) * S, p = (d - b) * S, g = new THREE.BoxGeometry(w, y1 - y0, p);
+  const m = new THREE.Mesh(g, mat === mPar ? [mPar, mPar, mTopo, mPar, mPar, mPar] : mat);
+  m.position.set((a - X0) * S + w / 2, y0 + (y1 - y0) / 2, (b - Y0) * S + p / 2); m.castShadow = m.receiveShadow = true; PAREDES.add(m);
 }
-for (const [a, b, c, d, t] of M.paredes) {
-  const [x1, z1] = P(a, b), [x2, z2] = P(c, d), esp = t === "i" ? 0.12 : 0.18;
-  if (t === "w") { bloco(x1, z1, x2, z2, 0.18, 0, 1.1, mPar); bloco(x1, z1, x2, z2, 0.18, 2.2, H, mPar); bloco(x1, z1, x2, z2, 0.04, 1.1, 2.2, mVid); }
-  else bloco(x1, z1, x2, z2, esp, 0, H, mPar);
-}
+for (const r of RP) caixa(r, 0, H, mPar);
+for (const r of RJ) { caixa(r, 0, 1.0, mPar); caixa(r, 2.2, H, mPar); caixa(r, 1.0, 2.2, mVid); }
 
-// colisão simples: anda até 0,35 m antes da primeira parede no caminho
-const SOLIDOS = []; cena.traverse((o) => { if (o.isMesh && o !== piso && o !== chao) SOLIDOS.push(o); });
-const rc = new THREE.Raycaster();
-function livre(dest) {
-  dest.x = Math.max(.3, Math.min(W - .3, dest.x)); dest.z = Math.max(.3, Math.min(D - .3, dest.z));
-  const o = cam.position.clone(); o.y = 1.0; const d = new THREE.Vector3(dest.x - o.x, 0, dest.z - o.z), dist = d.length();
-  if (dist < .01) return null; d.normalize(); rc.set(o, d); rc.far = dist + .35;
-  const h = rc.intersectObjects(SOLIDOS)[0];
-  const ok = h ? Math.max(0, h.distance - .35) : dist;
-  return ok < .05 ? null : new THREE.Vector3(o.x + d.x * ok, 1.6, o.z + d.z * ok);
-}
-// câmeras e controles
-const orb = new OrbitControls(cam, cv); orb.target.set(W / 2, 0, D / 2); orb.enableDamping = true;
-orb.maxPolarAngle = Math.PI * 0.47; orb.minDistance = 3; orb.maxDistance = 30;
-cam.position.set(W / 2, 13, D / 2 + 7); PAREDES.scale.y = 0.45; // de cima: paredes baixas para ver os ambientes
-let modo = "voo", yaw = 0, pitch = 0, alvo = null;
-const dica = document.getElementById("dica");
+/* ---------- 4. controles ---------- */
+const orb = new OrbitControls(cam, cv); orb.enableDamping = true; orb.maxPolarAngle = Math.PI * .47; orb.minDistance = 2; orb.maxDistance = 40;
+const vooPos = () => { cam.position.set(W / 2, Math.max(W, D) * .95, D / 2 + Math.max(W, D) * .5); orb.target.set(W / 2, 0, D / 2); };
+let modo = "voo", yaw = 0, pitch = 0; const dica = document.getElementById("dica"), joy = document.getElementById("joy"), bola = joy.querySelector("i");
 function setModo(m) {
   modo = m; document.getElementById("bVoo").classList.toggle("on", m === "voo"); document.getElementById("bAndar").classList.toggle("on", m === "andar");
-  orb.enabled = m === "voo"; PAREDES.scale.y = m === "voo" ? 0.45 : 1;
-  if (m === "andar") {
-    const [x, z] = P(...M.inicio); cam.position.set(x, 1.6, z); yaw = -Math.PI / 2; pitch = 0; alvo = null; cam.fov = 70;
-    dica.textContent = "Arraste para olhar em volta · toque no chão para andar até lá";
-  } else {
-    cam.fov = 50; cam.position.set(W / 2, 13, D / 2 + 7); orb.target.set(W / 2, 0, D / 2);
-    dica.textContent = "Arraste para girar · pinça ou roda do mouse para zoom";
-  }
+  orb.enabled = m === "voo"; PAREDES.scale.y = m === "voo" ? .45 : 1; joy.style.display = m === "andar" ? "block" : "none";
+  if (m === "andar") { cam.position.set(INI[0], 1.6, INI[1]); yaw = 0; pitch = 0; cam.fov = 72;
+    dica.textContent = "Use o círculo para andar · arraste a tela para olhar em volta"; }
+  else { cam.fov = 50; vooPos(); dica.textContent = "Arraste para girar · pinça ou roda do mouse para zoom"; }
+  dica.style.opacity = 1; clearTimeout(setModo.t); setModo.t = setTimeout(() => (dica.style.opacity = 0), 5000);
   cam.updateProjectionMatrix();
 }
-document.getElementById("bVoo").onclick = () => setModo("voo");
-document.getElementById("bAndar").onclick = () => setModo("andar");
+document.getElementById("bVoo").onclick = () => setModo("voo"); document.getElementById("bAndar").onclick = () => setModo("andar");
 
-// modo andar: arrastar = olhar; toque curto no piso = caminhar
-let px = null, py = null, moveu = 0;
-cv.addEventListener("pointerdown", (e) => { if (modo !== "andar") return; px = e.clientX; py = e.clientY; moveu = 0; cv.setPointerCapture(e.pointerId); });
-cv.addEventListener("pointermove", (e) => {
-  if (modo !== "andar" || px === null) return;
-  const dx = e.clientX - px, dy = e.clientY - py; moveu += Math.abs(dx) + Math.abs(dy); px = e.clientX; py = e.clientY;
-  yaw += dx * 0.005; pitch = Math.max(-1.1, Math.min(1.1, pitch + dy * 0.004));
-});
-const ray = new THREE.Raycaster();
-cv.addEventListener("pointerup", (e) => {
-  if (modo !== "andar") return; px = null;
-  if (moveu > 8) return;
-  const r = cv.getBoundingClientRect();
-  ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), cam);
-  const hit = ray.intersectObjects(SOLIDOS.concat([piso]))[0];
-  if (hit) alvo = livre(new THREE.Vector3(hit.point.x, 1.6, hit.point.z));
-});
-addEventListener("keydown", (e) => {
-  if (modo !== "andar") return; const f = 0.35, dir = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), lado = new THREE.Vector3(-dir.z, 0, dir.x);
-  const k = e.key.toLowerCase(); const v = k === "w" || k === "arrowup" ? dir : k === "s" || k === "arrowdown" ? dir.negate() : k === "a" || k === "arrowleft" ? lado.negate() : k === "d" || k === "arrowright" ? lado : null;
-  if (v) alvo = livre(cam.position.clone().addScaledVector(v, f));
-});
+// joystick (andar) · toque fora dele (olhar)
+let jx = 0, jy = 0, jid = null;
+function joyMove(e) { const r = joy.getBoundingClientRect(), R = r.width / 2; let dx = e.clientX - (r.left + R), dy = e.clientY - (r.top + R); const l = Math.hypot(dx, dy); if (l > R) { dx *= R / l; dy *= R / l; } jx = dx / R; jy = dy / R; bola.style.transform = `translate(${dx}px,${dy}px)`; }
+joy.addEventListener("pointerdown", (e) => { jid = e.pointerId; joy.setPointerCapture(e.pointerId); joyMove(e); e.stopPropagation(); });
+joy.addEventListener("pointermove", (e) => { if (e.pointerId === jid) joyMove(e); });
+const solta = (e) => { if (e.pointerId !== jid) return; jid = null; jx = jy = 0; bola.style.transform = ""; };
+joy.addEventListener("pointerup", solta); joy.addEventListener("pointercancel", solta);
+const olhando = new Map();
+cv.addEventListener("pointerdown", (e) => { if (modo === "andar") { olhando.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId); } });
+cv.addEventListener("pointermove", (e) => { const p = olhando.get(e.pointerId); if (!p || modo !== "andar") return;
+  yaw += (e.clientX - p[0]) * 0.0045; pitch = Math.max(-1.1, Math.min(1.1, pitch + (e.clientY - p[1]) * 0.0035)); olhando.set(e.pointerId, [e.clientX, e.clientY]); });
+const fim = (e) => olhando.delete(e.pointerId); cv.addEventListener("pointerup", fim); cv.addEventListener("pointercancel", fim);
+const teclas = {}; addEventListener("keydown", (e) => (teclas[e.key.toLowerCase()] = 1)); addEventListener("keyup", (e) => (teclas[e.key.toLowerCase()] = 0));
+
+// colisão: não atravessa paredes nem janelas (raio de 25 cm)
+const livre = (x, z) => { for (const [dx, dz] of [[0, 0], [.25, 0], [-.25, 0], [0, .25], [0, -.25], [.18, .18], [-.18, .18], [.18, -.18], [-.18, -.18]]) { const i = cel(x + dx, z + dz); if (i < 0 || parede[i] || janela[i]) return false; } return true; };
 
 function tam() { const w = innerWidth, h = innerHeight; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
-addEventListener("resize", tam); tam();
-st.remove();
-ren.setAnimationLoop(() => {
+addEventListener("resize", tam); tam(); setModo("voo"); st.remove();
+let t0 = performance.now();
+ren.setAnimationLoop((t) => {
+  const dt = Math.min(.05, (t - t0) / 1000); t0 = t;
   if (modo === "voo") orb.update();
   else {
-    if (alvo) { cam.position.lerp(alvo, 0.08); if (cam.position.distanceTo(alvo) < 0.02) alvo = null; }
-    cam.rotation.set(0, 0, 0); cam.rotation.order = "YXZ"; cam.rotation.y = yaw; cam.rotation.x = -pitch;
+    let f = -jy, l = jx;
+    if (teclas.w || teclas.arrowup) f = 1; if (teclas.s || teclas.arrowdown) f = -1; if (teclas.a) l = -1; if (teclas.d) l = 1;
+    if (teclas.arrowleft) yaw += 1.8 * dt; if (teclas.arrowright) yaw -= 1.8 * dt;
+    const v = 1.5 * dt, fx = -Math.sin(yaw), fz = -Math.cos(yaw), lx = Math.cos(yaw), lz = -Math.sin(yaw);
+    const dx = (fx * f + lx * l) * v, dz = (fz * f + lz * l) * v;
+    if (dx || dz) { const p = cam.position; if (livre(p.x + dx, p.z + dz)) { p.x += dx; p.z += dz; } else if (livre(p.x + dx, p.z)) p.x += dx; else if (livre(p.x, p.z + dz)) p.z += dz; }
+    cam.rotation.order = "YXZ"; cam.rotation.set(-pitch, yaw, 0);
   }
   ren.render(cena, cam);
 });

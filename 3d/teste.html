@@ -1,4 +1,0 @@
-<!doctype html><meta charset="utf-8"><body><p id="r">testando…</p><script>
-const u="https://static.wixstatic.com/media/ad50e8_44ca59575e024e21b7c74fe0810d914d~mv2.png/v1/fit/w_400,h_400/p.png";
-const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{try{const c=document.createElement("canvas");c.width=im.width;c.height=im.height;const x=c.getContext("2d");x.drawImage(im,0,0);const d=x.getImageData(0,0,10,10).data;document.getElementById("r").textContent="CORS OK "+im.width+"x"+im.height+" px0="+d[0];}catch(e){document.getElementById("r").textContent="CANVAS ERRO "+e.message;}};im.onerror=()=>document.getElementById("r").textContent="LOAD ERRO";im.src=u;
-</script>
