@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizado": "2026-11-30T13:58:29.949Z",
+ "atualizado": "2026-12-01T11:50:01.214Z",
  "fonte": "https://cleversonimoveis.com.br",
  "imoveis": [
   {
@@ -2232,24 +2232,26 @@
     "Construtora": "Vamaj",
     "Data de Entrega": "Dezembro/2026",
     "Área Útil": "88 m²",
-    "Última atualização do imóvel": "30/11/2026 10:15:17",
+    "Última atualização do imóvel": "30/11/2026 11:05:50",
     "Endereço": "Rua 940 Progresso , N°: 140 , Villagio Pérola Residence , Villagio Pérola Residence",
     "Bairro": "Itapema do Norte",
     "Cidade": "Itapoá",
     "Estado": "Santa Catarina, Brasil"
    },
    "fotosOrigem": [
+    "https://img.apresenta.me/M7UtVktPLcjSMzE2SDRKTTKySDFIMovPSSzITM7LLCrQtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
+    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpqQVZeibGBolGqUlGFikGSWbxOYkFmcl5mUUF_hamJpbmZkb66XmZKTmZpUm2mWqWBuamtskA.jpeg",
+    "https://img.apresenta.me/M7EtVktPLcjSMzE2SDRKTTKySDFIMovPSSzITM7LLCrQtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
+    "https://img.apresenta.me/M7YtVktPLcjSMzE2SDRKTTKySDFIMovPSSzITM7LLCrQtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
+    "https://img.apresenta.me/BcFJCsAgDADA3_RYJXU95C3FDYmIDS3F73emkGywhu4NSC-0JuMwp07YMoaqs7tmEi6LH1HBmugdqr64Tv4yMUTtLZUf.jpeg",
+    "https://img.apresenta.me/M7QtVktPLcjSMzE2SDRKTTKySDFIMovPSSzITM7LLCrQtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
+    "https://img.apresenta.me/M7AtVktPLcjSMzE2SDRKTTKySDFIMovPSSzITM7LLCrQtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
     "https://img.apresenta.me/M7UtVksvyNIzMDNKMUuzMDNPMUgyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl6BmZGKWZpFmbmKQZJZvHFqemJuZn6FqYmluZmRvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
-    "https://img.apresenta.me/M7EtVksvyNIzMDNKMUuzMDNPMUgyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7YtVksvyNIzMDNKMUuzMDNPMUgyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/S7YtKFczNbHNL1czsi1WSy-I0jMwM0oxS7MwM08xSDKLL05NT8zN1LcwNbE0NzPST8-LTMnJLE2yzVSzNDA3tU0GAA.jpg",
-    "https://img.apresenta.me/M7QtVksvyNIzMDNKMUuzMDNPMUgyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7AtVksvyNIzMDNKMUuzMDNPMUgyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
     "https://img.apresenta.me/M7UtVksvyNJLNjdPtUyzMDNPMUgyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
     "https://img.apresenta.me/M7UtVksvyNIzMUuzTE6zMDNPMUgyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
     "https://img.apresenta.me/M7UtVksvyNJLM04xSk2zMDNPMUgyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7UtVktPLcjSMzNPskhNszAzTzFIMosvTk1PzM3UtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg"
+    "https://img.apresenta.me/M7UtVktPLcjSMzNPskhNszAzTzFIMosvTk1PzM3UtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
+    "https://img.apresenta.me/M7UtVktPLcjSs0gzNTRNTTKySDFIMosvTk1PzM3UtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg"
    ],
    "fotos": [
     "/fotos/villagio-perola/01.jpg",
@@ -2262,7 +2264,9 @@
     "/fotos/villagio-perola/08.jpg",
     "/fotos/villagio-perola/09.jpg",
     "/fotos/villagio-perola/10.jpg",
-    "/fotos/villagio-perola/11.jpg"
+    "/fotos/villagio-perola/11.jpg",
+    "/fotos/villagio-perola/12.jpg",
+    "/fotos/villagio-perola/13.jpg"
    ],
    "capa": "/fotos/villagio-perola/capa.jpg"
   },
