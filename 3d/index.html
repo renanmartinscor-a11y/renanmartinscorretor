@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maquete 3D · Renan Martins Corretor</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png?v=2">
+<style>
+html,body{margin:0;height:100%;background:#0B1528;font-family:"Plus Jakarta Sans",Arial,sans-serif;color:#fff;overflow:hidden;touch-action:none}
+#c{position:fixed;inset:0;display:block}
+.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(#0B1528ee,#0B152800);z-index:2}
+.top img{height:30px}.top b{font-weight:600;font-size:14px;line-height:1.25}.top small{display:block;color:#D9B56E;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.bar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;z-index:2;flex-wrap:wrap;justify-content:center}
+.bar button{border:0;border-radius:999px;padding:11px 18px;font:600 14px inherit;font-family:inherit;cursor:pointer;background:#ffffff22;color:#fff;backdrop-filter:blur(6px)}
+.bar button.on{background:#C29A4E;color:#13233F}
+.dica{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0B1528cc;padding:8px 14px;border-radius:10px;font-size:13px;color:#C9D3E3;z-index:2;text-align:center;max-width:92vw}
+.aviso{position:fixed;right:10px;top:58px;font-size:11px;color:#C9D3E3;background:#0B1528aa;padding:5px 9px;border-radius:8px;z-index:2;max-width:60vw;text-align:right}
+#st{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#C9D3E3;z-index:3;background:#0B1528}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="top"><a href="/"><img src="/logo/logo-rm.png" alt="Renan Martins"></a><div><small>Maquete 3D ilustrativa</small><b id="tt"></b></div></div>
+<div class="aviso">Maquete aproximada feita sobre a planta humanizada · medidas e acabamentos ilustrativos</div>
+<div class="dica" id="dica">Arraste para girar · pinça ou roda do mouse para zoom</div>
+<div class="bar"><button id="bVoo" class="on" type="button">🏠 Vista de cima</button><button id="bAndar" type="button">🚶 Andar por dentro</button></div>
+<div id="st">Carregando a maquete…</div>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
+import { MODELOS } from "/3d/modelos.js";
+
+const M = MODELOS[new URLSearchParams(location.search).get("m")];
+const st = document.getElementById("st");
+if (!M) { st.textContent = "Maquete não encontrada."; throw new Error("modelo"); }
+document.getElementById("tt").textContent = M.titulo; document.title = M.titulo + " · Maquete 3D";
+
+const [X0, Y0, X1, Y1] = M.caixa;
+const S = Math.sqrt(M.m2 / ((X1 - X0) * (Y1 - Y0)));     // metros por pixel
+const P = (x, y) => [(x - X0) * S, (y - Y0) * S];
+const W = (X1 - X0) * S, D = (Y1 - Y0) * S, H = 2.6;
+
+const cv = document.getElementById("c");
+const ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.shadowMap.enabled = true; ren.outputColorSpace = THREE.SRGBColorSpace;
+const cena = new THREE.Scene(); cena.background = new THREE.Color("#DCE6F0");
+const cam = new THREE.PerspectiveCamera(50, 1, 0.05, 200);
+cena.add(new THREE.HemisphereLight("#ffffff", "#B9A88A", 1.6));
+const sol = new THREE.DirectionalLight("#ffffff", 1.6); sol.position.set(W * 0.3, 14, D * 1.6); sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 });
+sol.target.position.set(W / 2, 0, D / 2); cena.add(sol, sol.target);
+
+// piso com a planta humanizada
+const tex = await new THREE.TextureLoader().loadAsync(M.img).catch(() => null);
+const geo = new THREE.PlaneGeometry(W, D); geo.rotateX(-Math.PI / 2); geo.translate(W / 2, 0, D / 2);
+if (tex) {
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = ren.capabilities.getMaxAnisotropy();
+  const u0 = (X0 - M.off[0]) / M.imgW, u1 = (X1 - M.off[0]) / M.imgW, v0 = 1 - (Y0 - M.off[1]) / M.imgH, v1 = 1 - (Y1 - M.off[1]) / M.imgH;
+  const uv = geo.attributes.uv; // PlaneGeometry: (0,1) (1,1) (0,0) (1,0) antes da rotação
+  uv.setXY(0, u0, v0); uv.setXY(1, u1, v0); uv.setXY(2, u0, v1); uv.setXY(3, u1, v1);
+}
+const piso = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, color: tex ? "#ffffff" : "#E8E2D6", roughness: .9 }));
+piso.receiveShadow = true; cena.add(piso);
+const chao = new THREE.Mesh(new THREE.PlaneGeometry(80, 80).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#C9D1B7", roughness: 1 }));
+chao.position.set(W / 2, -0.01, D / 2); chao.receiveShadow = true; cena.add(chao);
+
+// paredes
+const mPar = new THREE.MeshStandardMaterial({ color: "#F4F1EA", roughness: .85 });
+const mTopo = new THREE.MeshStandardMaterial({ color: "#2B2622", roughness: .8 });
+const mVid = new THREE.MeshStandardMaterial({ color: "#9FD3DA", transparent: true, opacity: .32, roughness: .1, metalness: .1 });
+function bloco(x1, z1, x2, z2, esp, y0, y1, mat) {
+  const len = Math.hypot(x2 - x1, z2 - z1) + esp, h = y1 - y0;
+  const g = new THREE.BoxGeometry(len, h, esp);
+  const mats = mat === mPar ? [mPar, mPar, mTopo, mPar, mPar, mPar] : mat;
+  const b = new THREE.Mesh(g, mats); b.position.set((x1 + x2) / 2, y0 + h / 2, (z1 + z2) / 2);
+  b.rotation.y = -Math.atan2(z2 - z1, x2 - x1); b.castShadow = b.receiveShadow = true; cena.add(b); return b;
+}
+for (const [a, b, c, d, t] of M.paredes) {
+  const [x1, z1] = P(a, b), [x2, z2] = P(c, d), esp = t === "i" ? 0.12 : 0.18;
+  if (t === "w") { bloco(x1, z1, x2, z2, 0.18, 0, 1.1, mPar); bloco(x1, z1, x2, z2, 0.18, 2.2, H, mPar); bloco(x1, z1, x2, z2, 0.04, 1.1, 2.2, mVid); }
+  else bloco(x1, z1, x2, z2, esp, 0, H, mPar);
+}
+
+// câmeras e controles
+const orb = new OrbitControls(cam, cv); orb.target.set(W / 2, 0, D / 2); orb.enableDamping = true;
+orb.maxPolarAngle = Math.PI * 0.47; orb.minDistance = 3; orb.maxDistance = 30;
+cam.position.set(W / 2, 11, D / 2 + 9);
+let modo = "voo", yaw = 0, pitch = 0, alvo = null;
+const dica = document.getElementById("dica");
+function setModo(m) {
+  modo = m; document.getElementById("bVoo").classList.toggle("on", m === "voo"); document.getElementById("bAndar").classList.toggle("on", m === "andar");
+  orb.enabled = m === "voo";
+  if (m === "andar") {
+    const [x, z] = P(...M.inicio); cam.position.set(x, 1.6, z); yaw = -Math.PI / 2; pitch = 0; alvo = null; cam.fov = 70;
+    dica.textContent = "Arraste para olhar em volta · toque no chão para andar até lá";
+  } else {
+    cam.fov = 50; cam.position.set(W / 2, 11, D / 2 + 9); orb.target.set(W / 2, 0, D / 2);
+    dica.textContent = "Arraste para girar · pinça ou roda do mouse para zoom";
+  }
+  cam.updateProjectionMatrix();
+}
+document.getElementById("bVoo").onclick = () => setModo("voo");
+document.getElementById("bAndar").onclick = () => setModo("andar");
+
+// modo andar: arrastar = olhar; toque curto no piso = caminhar
+let px = null, py = null, moveu = 0;
+cv.addEventListener("pointerdown", (e) => { if (modo !== "andar") return; px = e.clientX; py = e.clientY; moveu = 0; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", (e) => {
+  if (modo !== "andar" || px === null) return;
+  const dx = e.clientX - px, dy = e.clientY - py; moveu += Math.abs(dx) + Math.abs(dy); px = e.clientX; py = e.clientY;
+  yaw += dx * 0.005; pitch = Math.max(-1.1, Math.min(1.1, pitch + dy * 0.004));
+});
+const ray = new THREE.Raycaster();
+cv.addEventListener("pointerup", (e) => {
+  if (modo !== "andar") return; px = null;
+  if (moveu > 8) return;
+  const r = cv.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), cam);
+  const hit = ray.intersectObject(piso)[0];
+  if (hit) alvo = new THREE.Vector3(Math.max(.3, Math.min(W - .3, hit.point.x)), 1.6, Math.max(.3, Math.min(D - .3, hit.point.z)));
+});
+addEventListener("keydown", (e) => {
+  if (modo !== "andar") return; const f = 0.35, dir = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), lado = new THREE.Vector3(-dir.z, 0, dir.x);
+  const k = e.key.toLowerCase(); const v = k === "w" || k === "arrowup" ? dir : k === "s" || k === "arrowdown" ? dir.negate() : k === "a" || k === "arrowleft" ? lado.negate() : k === "d" || k === "arrowright" ? lado : null;
+  if (v) { alvo = cam.position.clone().addScaledVector(v, f); alvo.x = Math.max(.3, Math.min(W - .3, alvo.x)); alvo.z = Math.max(.3, Math.min(D - .3, alvo.z)); }
+});
+
+function tam() { const w = innerWidth, h = innerHeight; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+addEventListener("resize", tam); tam();
+st.remove();
+ren.setAnimationLoop(() => {
+  if (modo === "voo") orb.update();
+  else {
+    if (alvo) { cam.position.lerp(alvo, 0.08); if (cam.position.distanceTo(alvo) < 0.02) alvo = null; }
+    cam.rotation.set(0, 0, 0); cam.rotation.order = "YXZ"; cam.rotation.y = yaw; cam.rotation.x = -pitch;
+  }
+  ren.render(cena, cam);
+});
+</script>
+</body>
+</html>
