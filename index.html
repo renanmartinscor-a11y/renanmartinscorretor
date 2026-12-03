@@ -874,11 +874,11 @@ const EMPS = [
   lazer:['Piscina adulto e infantil','Prainha','Deck piscina','Quadra de areia','Quadra poliesportiva','Academia','Fitness externo / crossfit','Espaço gourmet','2 salões de festas','Quiosque duplo','Sala de jogos','Brinquedoteca','Playground','Pet place','Mercado autônomo','Bicicletário','Praça central','Porte-cochère'],
   dif:['Espera para ar-condicionado na sala e dormitórios','Churrasqueira a carvão','Reuso de água da chuva','Sensores de presença nas áreas comuns','Mall com 4 lojas no térreo'],
   condicoes:['Financiamento: entrada 7% + 40 parcelas (13%) + 7 balões (10%) + financiamento 70%','Direto com a construtora: entrada 15% + 40 parcelas (40%) + 7 balões (30%) + chaves 15%']},
- {id:'bossa', nome:'Bossa Itapoá', incorp:'Zanardi', cidade:'Itapoá', bairro:'Itapoá', endereco:'Localização a confirmar com o corretor', status:'Lançamento', entrega:'2030-10', tabela:'Tabela Zero de lançamento · 28/11/2026', correcao:'Parcelas corrigidas pelo INCC/FGV; após as chaves, IGPM + 0,8%.', aviso:'A tabela pode sofrer alterações sem aviso prévio.', cor:['#2B5C66','#A4834F'],
-  resumo:'Lançamento em Tabela Zero com unidades de 1, 2 e 3 quartos, opções frente mar e gardens.',
+ {id:'bossa', nome:'Bossa Itapoá', incorp:'Zanardi', cidade:'Itapoá', bairro:'Itapoá', endereco:'Localização a confirmar com o corretor', status:'Lançamento', entrega:'2030-10', tabela:'Tabela de lançamento · 02/12/2026', correcao:'Parcelas corrigidas pelo INCC/FGV; após as chaves, IGPM + 0,8%.', aviso:'A tabela pode sofrer alterações sem aviso prévio.', cor:['#2B5C66','#A4834F'],
+  resumo:'Lançamento com unidades de 1, 2 e 3 quartos, opções frente mar e gardens.',
   ficha:[['Tipologias','1, 2 e 3 quartos'],['Áreas privativas','27,71 a 128,15 m²'],['Posições','Frente mar Norte/Leste e Leste/Sul, faces Norte, Oeste e Sul'],['Gardens','Unidades 202 a 205']],
   lazer:[], dif:['Unidades frente mar','Gardens no 2º pavimento','Coberturas com 2 vagas'],
-  condicoes:['Entrada 10% + 42 mensais (20%) + 6 balões semestrais (25%) + saldo/financiamento (45%)','Entrada 10% + 60 parcelas direto com a construtora']},
+  condicoes:['Entrada 10% + 40 mensais (20%) + 6 balões semestrais (25%) + saldo/financiamento (45%)','Entrada 10% + 58 parcelas direto com a construtora']},
  {id:'infinity', nome:'Infinity', incorp:'Inovace Empreendimentos', cidade:'Itapoá', bairro:'Itapoá', endereco:'Localização a confirmar com o corretor', status:'Pré-lançamento', entrega:'2030-11', tabela:'Tabela Black November · válida até 30/11/2026', correcao:'Parcelas corrigidas pelo INCC/FGV; após as chaves, IGPM + 1,0%.', aviso:'A tabela pode sofrer alterações sem aviso prévio.', cor:['#0F1F27','#A4834F'],
   resumo:'Apartamentos de alto padrão, todos com 3 suítes e 2 vagas, e coberturas no 13º andar.',
   ficha:[['Tipologia','3 suítes · 2 vagas (todas as unidades)'],['Áreas internas','126,74 m² (final 01) e 128,95 m² (final 02)'],['Áreas privativas totais','152,85 a 164,40 m²'],['Coberturas','1101 e 1102, no 13º andar'],['Vagas avulsas','Vagas 15 e 34 · 12,50 m² · R$ 85.000,00 cada']],
@@ -1003,45 +1003,40 @@ const RAW_BAB = `101|114,34/68,39|150|551.373,83|38.596,17 1.791,96 7.876,77 385
 1805|92,68/51,59|20|505.624,66|35.393,73 1.643,28 7.223,21 353.937,26|75.843,70 5.056,25 21.669,63
 1807|92,59/51,53|16|516.015,40|36.121,08 1.677,05 7.371,65 361.210,78|77.402,31 5.160,15 22.114,95`;
 
-/* ---- Bossa (Tabela Zero 28/11/2026) ---- */
-const RAW_BOSSA = `202|3|128,15|Garden 54,36|119, 120|Frente Mar Norte/Leste|1.249.000|124.900|5.947,62|52.041,67|562.050|18.735
-203|1|31,94|Garden 2,70|35|Face Norte|439.000|43.900|2.090,48|18.291,67|197.550|6.585
-204|1|31,94|Garden 2,70|34|Face Norte|439.000|43.900|2.090,48|18.291,67|197.550|6.585
-205|2|69,31|Garden 7,00|219|Face Norte/Oeste|779.000|77.900|3.709,52|32.458,33|350.550|11.685
-302|3|73,79||210|Frente Mar Norte/Leste|859.000|85.900|4.090,48|35.791,67|386.550|12.885
-305|2|58,96||204|Face Norte/Oeste|669.000|66.900|3.185,71|27.875,00|301.050|10.035
-306|2|57,84||207|Face Oeste/Sul|639.000|63.900|3.042,86|26.625,00|287.550|9.585
-401|2|60,16||206|Frente Mar Leste/Sul|689.000|68.900|3.280,95|28.708,33|310.050|10.335
-406|2|57,84||202|Face Oeste/Sul|659.000|65.900|3.138,10|27.458,33|296.550|9.885
-501|2|60,16||220|Frente Mar Leste/Sul|699.000|69.900|3.328,57|29.125,00|314.550|10.485
-502|3|73,79||224|Frente Mar Norte/Leste|889.000|88.900|4.233,33|37.041,67|400.050|13.335
-506|2|57,84||216|Face Oeste/Sul|669.000|66.900|3.185,71|27.875,00|301.050|10.035
-601|2|60,16||215|Frente Mar Leste/Sul|709.000|70.900|3.376,19|29.541,67|319.050|10.635
-607|1|27,71||101|Face Sul|409.000|40.900|1.947,62|17.041,67|184.050|6.135
-706|2|57,84||116|Face Oeste/Sul|689.000|68.900|3.280,95|28.708,33|310.050|10.335
-801|2|60,16||104|Frente Mar Leste/Sul|729.000|72.900|3.471,43|30.375,00|328.050|10.935
-803|1|29,24||105|Face Norte|459.000|45.900|2.185,71|19.125,00|206.550|6.885
-804|1|29,24||106|Face Norte|459.000|45.900|2.185,71|19.125,00|206.550|6.885
-805|2|58,96||107|Face Norte/Oeste|719.000|71.900|3.423,81|29.958,33|323.550|10.785
-806|2|57,84||108|Face Oeste/Sul|699.000|69.900|3.328,57|29.125,00|314.550|10.485
-903|1|29,24||134|Face Norte|469.000|46.900|2.233,33|19.541,67|211.050|7.035
-904|1|29,24||133|Face Norte|469.000|46.900|2.233,33|19.541,67|211.050|7.035
-906|2|57,84||131|Face Oeste/Sul|709.000|70.900|3.376,19|29.541,67|319.050|10.635
-907|1|27,71||130|Face Sul|439.000|43.900|2.090,48|18.291,67|197.550|6.585
-1002|3|73,79||125, 126|Frente Mar Norte/Leste|974.000|97.400|4.638,10|40.583,33|438.300|14.610
-1006|2|57,84||29|Face Oeste/Sul|719.000|71.900|3.423,81|29.958,33|323.550|10.785
-1007|1|27,71||10|Face Sul|449.000|44.900|2.138,10|18.708,33|202.050|6.735
-1106|2|57,84||11|Face Oeste/Sul|729.000|72.900|3.471,43|30.375,00|328.050|10.935
-1107|1|27,71||12|Face Sul|459.000|45.900|2.185,71|19.125,00|206.550|6.885
-1201|2|60,16||13|Frente Mar Leste/Sul|769.000|76.900|3.661,90|32.041,67|346.050|11.535
-1203|1|29,24||14|Face Norte|499.000|49.900|2.376,19|20.791,67|224.550|7.485
-1204|1|29,24||09|Face Norte|499.000|49.900|2.376,19|20.791,67|224.550|7.485
-1206|2|57,84||07|Face Oeste/Sul|739.000|73.900|3.519,05|30.791,67|332.550|11.085
-1207|1|27,71||06|Face Sul|469.000|46.900|2.233,33|19.541,67|211.050|7.035
-1302|3|73,79||22, 23|Frente Mar Norte/Leste|1.019.000|101.900|4.852,38|42.458,33|458.550|15.285
-1303|2|59,67||04|Face Norte|779.000|77.900|3.709,52|32.458,33|350.550|11.685
-1306|1|31,58||01|Face Sul|489.000|48.900|2.328,57|20.375,00|220.050|7.335
-1406|1|31,58||18|Face Sul|499.000|49.900|2.376,19|20.791,67|224.550|7.485`;
+/* ---- Bossa (Tabela de lançamento 02/12/2026) ---- */
+const RAW_BOSSA = `202|3|128,15|Garden 54,36|119, 120|Frente Mar Norte/Leste|1.299.000|129.900|6.495,00|54.125,00|584.550|20.156,90
+203|1|31,94|Garden 2,70|35|Face Norte|459.000|45.900|2.295,00|19.125,00|206.550|7.122,41
+204|1|31,94|Garden 2,70|34|Face Norte|459.000|45.900|2.295,00|19.125,00|206.550|7.122,41
+205|2|69,31|Garden 7,00|219|Face Norte/Oeste|819.000|81.900|4.095,00|34.125,00|368.550|12.708,62
+302|3|73,79||210|Frente Mar Norte/Leste|899.000|89.900|4.495,00|37.458,33|404.550|13.950,00
+305|2|58,96||204|Face Norte/Oeste|739.000|73.900|3.695,00|30.791,67|332.550|11.467,24
+306|2|57,84||207|Face Oeste/Sul|679.000|67.900|3.395,00|28.291,67|305.550|10.536,21
+401|2|60,16||206|Frente Mar Leste/Sul|739.000|73.900|3.695,00|30.791,67|332.550|11.467,24
+501|2|60,16||220|Frente Mar Leste/Sul|749.000|74.900|3.745,00|31.208,33|337.050|11.622,41
+502|3|73,79||224|Frente Mar Norte/Leste|929.000|92.900|4.645,00|38.708,33|418.050|14.415,52
+506|2|57,84||216|Face Oeste/Sul|719.000|71.900|3.595,00|29.958,33|323.550|11.156,90
+601|2|60,16||215|Frente Mar Leste/Sul|759.000|75.900|3.795,00|31.625,00|341.550|11.777,59
+607|1|27,71||101|Face Sul|429.000|42.900|2.145,00|17.875,00|193.050|6.656,90
+706|2|57,84||116|Face Oeste/Sul|739.000|73.900|3.695,00|30.791,67|332.550|11.467,24
+804|1|29,24||106|Face Norte|479.000|47.900|2.395,00|19.958,33|215.550|7.432,76
+806|2|57,84||108|Face Oeste/Sul|749.000|74.900|3.745,00|31.208,33|337.050|11.622,41
+902|3|73,79||123, 124|Frente Mar Norte/Leste|999.000|99.900|4.995,00|41.625,00|449.550|15.501,72
+903|1|29,24||134|Face Norte|489.000|48.900|2.445,00|20.375,00|220.050|7.587,93
+904|1|29,24||133|Face Norte|489.000|48.900|2.445,00|20.375,00|220.050|7.587,93
+906|2|57,84||131|Face Oeste/Sul|759.000|75.900|3.795,00|31.625,00|341.550|11.777,59
+907|1|27,71||130|Face Sul|459.000|45.900|2.295,00|19.125,00|206.550|7.122,41
+1006|2|57,84||29|Face Oeste/Sul|769.000|76.900|3.845,00|32.041,67|346.050|11.932,76
+1007|1|27,71||10|Face Sul|469.000|46.900|2.345,00|19.541,67|211.050|7.277,59
+1106|2|57,84||11|Face Oeste/Sul|779.000|77.900|3.895,00|32.458,33|350.550|12.087,93
+1107|1|27,71||12|Face Sul|479.000|47.900|2.395,00|19.958,33|215.550|7.432,76
+1203|1|29,24||14|Face Norte|519.000|51.900|2.595,00|21.625,00|233.550|8.053,45
+1204|1|29,24||09|Face Norte|519.000|51.900|2.595,00|21.625,00|233.550|8.053,45
+1206|2|57,84||07|Face Oeste/Sul|789.000|78.900|3.945,00|32.875,00|355.050|12.243,10
+1207|1|27,71||06|Face Sul|489.000|48.900|2.445,00|20.375,00|220.050|7.587,93
+1302|3|73,79||22, 23|Frente Mar Norte/Leste|1.069.000|106.900|5.345,00|44.541,67|481.050|16.587,93
+1303|2|59,67||04|Face Norte|819.000|81.900|4.095,00|34.125,00|368.550|12.708,62
+1306|1|31,58||01|Face Sul|509.000|50.900|2.545,00|21.208,33|229.050|7.898,28
+1406|1|31,58||18|Face Sul|519.000|51.900|2.595,00|21.625,00|233.550|8.053,45`;
 
 /* ---- Infinity (Black November, até 30/11/2026): un|área|valor|entrada(6x parcela ou total)|36x|balão|financ.|60x|especial ---- */
 const RAW_INF = `101|152,85|1.740.994,20|29.016,57|12.090,24|43.524,86|870.497,10|26.114,91|
@@ -1088,8 +1083,8 @@ RAW_BAB.split('\n').forEach(l=>{const p=l.split('|');const [tot,priv]=p[1].split
          {nome:'Direto com a construtora',linhas:[['Entrada (15%)',1,B[0],C.ent],['Parcelas mensais (40%)',40,B[1],C.parc],['Balões (30%)',7,B[2],C.bal],['Chaves (15%)',1,B[0],C.ch]]}]});});
 RAW_BOSSA.split('\n').forEach(l=>{const p=l.split('|');const v=n(p[6]);
  UNITS.push({emp:'bossa',un:p[0],key:p[0],q:+p[1],quartos:p[1]+(p[1]==='1'?' quarto':' quartos')+(p[3]?' · '+p[3]+' m²':''),area:n(p[2]),vaga:(p[4].includes(',')?'Vagas ':'Vaga ')+p[4],pos:p[5],destaque:/Frente Mar|Garden/.test(p[5]+p[3]),valor:v,
- fluxos:[{nome:'Tabela Zero',linhas:[['Entrada (10%)',1,n(p[7]),C.ent],['Mensais (20%)',42,n(p[8]),C.parc],['Balões semestrais (25%)',6,n(p[9]),C.bal],['Saldo / financiamento (45%)',1,n(p[10]),C.fin]]},
-         {nome:'Entrada + 60x direto',linhas:[['Entrada (10%)',1,n(p[7]),C.ent],['Parcelas mensais direto',60,n(p[11]),C.parc]]}]});});
+ fluxos:[{nome:'Tabela de lançamento',linhas:[['Entrada (10%)',1,n(p[7]),C.ent],['Mensais (20%)',40,n(p[8]),C.parc],['Balões semestrais (25%)',6,n(p[9]),C.bal],['Saldo / financiamento (45%)',1,n(p[10]),C.fin]]},
+         {nome:'Entrada + 58x direto',linhas:[['Entrada (10%)',1,n(p[7]),C.ent],['Parcelas mensais direto',58,n(p[11]),C.parc]]}]});});
 RAW_INF.split('\n').forEach(l=>{const p=l.split('|');const v=n(p[2]);const esp=p[8]==='x';const u=+p[0];const fin=u%100;const and=INF_ANDAR[Math.floor(u/100)];
  const ent = esp?[['Entrada',1,n(p[3]),C.ent]]:[['Entrada (10%) em 6x',6,n(p[3]),C.ent]];
  UNITS.push({emp:'infinity',un:p[0],key:p[0],q:3,quartos:'3 suítes · 2 vagas',area:n(p[1]),vaga:'2 vagas',pos:(and?and+'º andar · ':'')+'final 0'+fin+(esp?' · condição diferenciada':''),destaque:esp||u<300,valor:v,
