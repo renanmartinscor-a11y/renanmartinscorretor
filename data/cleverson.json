@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizado": "2026-12-02T09:09:04.521Z",
+ "atualizado": "2026-12-03T05:55:53.639Z",
  "fonte": "https://cleversonimoveis.com.br",
  "imoveis": [
   {
@@ -3753,6 +3753,83 @@
     "/fotos/ilha-da-paz/07.jpg"
    ],
    "capa": "/fotos/ilha-da-paz/capa.jpg"
+  },
+  {
+   "slug": "sobrado-novo-com-moveis-planejados",
+   "id": "sobrado-novo-com-moveis-planejados",
+   "nome": "Sobrado Novo com móveis planejados",
+   "descricao": "SOBRADO COMPLETO A 370 METROS DO MAR – ITAPOÁ/SC\nModernidade, conforto e lazer em um só lugar! Este sobrado está pronto para morar, com ambientes mobiliados, decoração funcional e acabamentos de qualidade, oferecendo praticidade e comodidade em todos os espaços.\nCom uma excelente distribuição interna, o imóvel conta com área gourmet integrada, piscina aquecida com spa e ambientes preparados para proporcionar momentos especiais com a família e amigos.\nCONHEÇA OS AMBIENTES\nPISO INFERIOR\n\n\nLiving com sala de estar e jantar;\n\n\nCozinha equipada e conectada ao espaço gourmet;\n\n\nBanheiro social;\n\n\nLavabo;\n\n\nLavanderia independente;\n\n\nGaragem com capacidade para 03 veículos;\n\n\nPiscina privativa aquecida com spa, medindo 6,10 x 3,00 metros.\n\n\nPISO SUPERIOR\n\n\n03 dormitórios, sendo 01 suíte;\n\n\nBanheiro social.\n\n\nDIFERENCIAIS\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAmbientes climatizados nos dormitórios e no espaço gourmet;\n\n\n\n\n\n\nMarcenaria planejada nos dormitórios, cozinha e espaço gourmet;\n\n\n\n\n\n\nSuperfícies em granito na cozinha e no ambiente gourmet;\n\n\n\n\n\n\nBanheiros com tampos em porcelanato de alto padrão;\n\n\n\n\n\n\nRevestimento em porcelanato retificado em toda a residência;\n\n\n\n\n\n\nSala equipada com painel sob medida, sofá e TV;\n\n\n\n\n\n\nConjunto de jantar com mesa e seis assentos;\n\n\n\n\n\n\nDormitórios mobiliados com camas e colchões Ecoflex de molas;\n\n\n\n\n\n\nMetais e materiais de acabamento selecionados;\n\n\n\n\n\n\nRede elétrica trifásica e infraestrutura de cabeamento subterrâneo;\n\n\n\n\n\n\nMonitoramento eletrônico com câmeras e alarme.\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\nLOCALIZAÇÃO\nNo Balneário Cambiju, em uma região que combina tranquilidade e fácil acesso aos principais pontos de Itapoá.\n\n\n370 metros da praia;\n\n",
+   "preco": 1200000,
+   "quartos": 1,
+   "banheiros": 2,
+   "endereco": "Rua 567 Maria Lopes de Souza 348",
+   "cidade": "Itapoá",
+   "bairro": "Cambiju",
+   "geo": {
+    "lat": -26.0523294,
+    "lng": -48.6143074
+   },
+   "comodidades": [
+    "Garagem"
+   ],
+   "publicado": "2026-11-26T15:37:28-03:00",
+   "campos": {
+    "Referência": "200",
+    "Tipo de Imóvel": "Residencial » Sobrado",
+    "Estágio do Imóvel": "Pronto",
+    "Quartos": "3 (sendo 1 suíte)",
+    "Banheiros": "2",
+    "Vagas": "3",
+    "Ano de Construção": "2026",
+    "Área Útil": "162 m²",
+    "Terreno": "180 m²",
+    "Última atualização do imóvel": "02/12/2026 10:44:34",
+    "Endereço": "Rua 567 Maria Lopes de Souza , N°: 348 , olhando de frente lado esquerdo",
+    "Bairro": "Cambiju",
+    "Cidade": "Itapoá",
+    "Estado": "Santa Catarina, Brasil"
+   },
+   "fotosOrigem": [
+    "https://img.apresenta.me/M7UtVksvyNIzTTNOMzK2sDBMM0gyi89JLMhMzsssKtA3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl6pmnGaUbGFhaGaQZJZvE5iQWZyXmZRQX6poamRuZmRvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
+    "https://img.apresenta.me/M7EtVksvyNIzTTNOMzK2sDBMM0gyi89JLMhMzsssKtA3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7YtVksvyNIzTTNOMzK2sDBMM0gyi89JLMhMzsssKtA3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/BcFRCoAgDADQ2_wzdTa1j50l0lAWYqMIr997hXUCrXxPQH6h6bVQ9RV9Sq7aHPZ_qJQhjxpyhDGgaUPOLl9mgc1G4vID.jpg",
+    "https://img.apresenta.me/M7QtVksvyNIzTTNOMzK2sDBMM0gyi89JLMhMzsssKtA3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7AtVksvyNIzTTNOMzK2sDBMM0gyi89JLMhMzsssKtA3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzN0w2MzG2sDBMM0gyiy9OTU-MzdQ3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNKzSDM3MDO2sDBMM0gyiy9OTU-MzdQ3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIztDBINTO2sDBMM0gyiy9OTU-MzdQ3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzME4ztjC2sDBMM0gyiy9OTU-MzdQ3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzNDNPtTC2sDBMM0gyiy9OTU-MzdQ3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLM0tMTjS2sDBMM0gyiy9OTU-MzdQ3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzMDWxTDa2sDBMM0gyiy9OTU-MzdQ3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzskg2SDG2sDBMM0gyiy9OTU-MzdQ3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLtTQ1SzG2sDBMM0gyiy9OTU-MzdQ3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzS00xSDW2sDBMM0gyiy9OTU-MzdQ3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzSjIxMTCxsDBMM0gyiy9OTU-MzdQ3NTQ1Mjcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg"
+   ],
+   "fotos": [
+    "/fotos/sobrado-novo-com-moveis-planejados/01.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/02.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/03.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/04.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/05.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/06.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/07.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/08.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/09.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/10.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/11.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/12.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/13.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/14.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/15.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/16.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/17.jpg",
+    "/fotos/sobrado-novo-com-moveis-planejados/18.jpg"
+   ],
+   "capa": "/fotos/sobrado-novo-com-moveis-planejados/capa.jpg"
   },
   {
    "slug": "bangalo-beach-club-3-quartos",
