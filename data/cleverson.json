@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizado": "2026-12-05T02:06:55.437Z",
+ "atualizado": "2026-12-05T22:24:19.951Z",
  "fonte": "https://cleversonimoveis.com.br",
  "imoveis": [
   {
@@ -1028,6 +1028,58 @@
     "/fotos/casa-geminada/20.jpg"
    ],
    "capa": "/fotos/casa-geminada/capa.jpg"
+  },
+  {
+   "slug": "terreno-princesa-do-mar",
+   "id": "terreno-princesa-do-mar",
+   "nome": "TERRENO PRINCESA DO MAR",
+   "descricao": "Terreno à venda no Balneário Princesa do Mar, a apenas 290 metros do mar.\nLocalizado na Rua Frei Valentim, o terreno está livre de vegetação e possui 384 m² (16 x 24 m). Fica próximo a escola, creche, mercado, farmácia, panificadora e outros comércios. A região conta com moradores fixos e apresenta ótimo potencial de valorização.Valores, disponibilidade e condições de pagamento podem ser alterados sem aviso prévio.",
+   "preco": 450000,
+   "quartos": 0,
+   "banheiros": 0,
+   "endereco": "Rua 1601 Frei Valentim",
+   "cidade": "Itapoá",
+   "bairro": "Princesa do Mar",
+   "geo": {
+    "lat": -26.1184283,
+    "lng": -48.6029097
+   },
+   "comodidades": [],
+   "publicado": "2026-12-05T09:15:03-03:00",
+   "campos": {
+    "Referência": "207",
+    "Tipo de Imóvel": "Residencial » Lote/Terreno",
+    "Área Total": "384 m²",
+    "Terreno": "384 m²",
+    "Comprimento": "24 m",
+    "Largura da Frente": "160 m",
+    "Última atualização do imóvel": "05/12/2026 09:36:03",
+    "Endereço": "Rua 1601 Frei Valentim",
+    "Bairro": "Princesa do Mar",
+    "Cidade": "Itapoá",
+    "Estado": "Santa Catarina, Brasil"
+   },
+   "fotosOrigem": [
+    "https://img.apresenta.me/M7UtVktPLcjSMzBIMktOMjMwMDFMMovPSSzITM7LLCrQN7I0NbQ0M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
+    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpqQVZegYGSWbJSWYGBiaGSWbxOYkFmcl5mUUF_kaWpoaWZkb66XmZKTmZpUm2mWqWBuamtskA.jpeg",
+    "https://img.apresenta.me/M7EtVktPLcjSMzBIMktOMjMwMDFMMovPSSzITM7LLCrQN7I0NbQ0M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
+    "https://img.apresenta.me/M7YtVktPLcjSMzBIMktOMjMwMDFMMovPSSzITM7LLCrQN7I0NbQ0M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
+    "https://img.apresenta.me/BcFRCoAgDADQ2_wzp_jCj50l2gpZiI0ivH7vKfuEkvmekPiFdvq1IAqpEGKOQlvf3XTY4yHVEiul0IYd3T5hg4prYf0B.jpeg",
+    "https://img.apresenta.me/M7QtVktPLcjSMzBIMktOMjMwMDFMMovPSSzITM7LLCrQN7I0NbQ0M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
+    "https://img.apresenta.me/M7AtVktPLcjSMzBIMktOMjMwMDFMMovPSSzITM7LLCrQN7I0NbQ0M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
+    "https://img.apresenta.me/M7UtVktPLcjSM7dMM01JMjMwMDFMMosvTk1PzM3UN7I0NbQ0M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg"
+   ],
+   "fotos": [
+    "/fotos/terreno-princesa-do-mar/01.jpg",
+    "/fotos/terreno-princesa-do-mar/02.jpg",
+    "/fotos/terreno-princesa-do-mar/03.jpg",
+    "/fotos/terreno-princesa-do-mar/04.jpg",
+    "/fotos/terreno-princesa-do-mar/05.jpg",
+    "/fotos/terreno-princesa-do-mar/06.jpg",
+    "/fotos/terreno-princesa-do-mar/07.jpg",
+    "/fotos/terreno-princesa-do-mar/08.jpg"
+   ],
+   "capa": "/fotos/terreno-princesa-do-mar/capa.jpg"
   },
   {
    "slug": "brisa-beach-club",
