@@ -622,11 +622,34 @@ header.top.solid{background:rgba(19,35,63,.97)!important;border-bottom:1px solid
 .serie-price strong{font-size:26px;line-height:1;color:var(--sea)}
 .serie-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .serie-video{justify-self:center;width:190px}
-.serie-frame{position:relative;aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden}
-.serie-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.serie-thumb{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0B1628;cursor:pointer}
+.serie-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.serie-thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,11,22,.55))}
+.serie-play{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(194,154,78,.95);color:#0B1628;display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:4px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.serie-thumb:hover .serie-play{transform:translate(-50%,-50%) scale(1.07)}
 .serie-caption{margin-top:10px;text-align:center;color:var(--mute);font-size:12px}
 .serie-caption b{color:var(--gold)}
-@media (max-width:700px){.serie{padding:20px}.serie-grid{grid-template-columns:minmax(0,1fr) 128px;gap:18px}.serie-video{width:128px}.serie h2{font-size:24px}.serie-text{display:none}.serie-stats span:nth-child(n+3){display:none}}
+.serie-modal{position:fixed;inset:0;z-index:999;background:#050B16;color:#fff;display:none;flex-direction:column}
+.serie-modal.on{display:flex}
+.serie-modal:fullscreen{width:100%;height:100%}
+.serie-modal-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.14)}
+.serie-modal-head small{display:block;color:#D9B56E;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.serie-modal-head strong{display:block;font-size:clamp(17px,2.4vw,24px);line-height:1.2;margin-top:3px}
+.serie-close{flex:none;background:#C29A4E;color:#0B1628;border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}
+.serie-modal-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.serie-stage{display:flex;align-items:center;justify-content:center;padding:10px;min-height:0}
+.serie-player{height:100%;aspect-ratio:9/16;max-width:100%;background:#000;border-radius:14px;overflow:hidden}
+.serie-fs{flex:none;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;margin-right:10px}
+.serie-player iframe{width:100%;height:100%;border:0;display:block}
+.serie-rail{border-left:1px solid rgba(255,255,255,.14);padding:20px;overflow:auto}
+.serie-rail h3{color:#fff;font-size:16px;margin:0 0 14px}
+.serie-ep-btn{display:flex;gap:12px;width:100%;text-align:left;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px;margin-bottom:10px;font:inherit;cursor:pointer}
+.serie-ep-btn.on{border-color:#C29A4E;background:rgba(194,154,78,.16)}
+.serie-ep-btn img{width:52px;height:72px;object-fit:cover;border-radius:9px;flex:none}
+.serie-ep-btn small{display:block;color:#D9B56E;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.serie-ep-btn b{display:block;font-size:14px;line-height:1.35;margin-top:4px}
+.serie-soon{color:rgba(255,255,255,.62);font-size:13px;line-height:1.5;border:1px dashed rgba(255,255,255,.22);border-radius:14px;padding:12px}
+@media (max-width:700px){.serie{padding:20px}.serie-grid{grid-template-columns:minmax(0,1fr) 128px;gap:18px}.serie-video{width:128px}.serie h2{font-size:24px}.serie-text{display:none}.serie-stats span:nth-child(n+3){display:none}.serie-modal-body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.serie-stage{padding:12px}.serie-player{height:100%}.serie-rail{border-left:0;border-top:1px solid rgba(255,255,255,.14);padding:12px 16px;display:flex;gap:10px;align-items:center;overflow-x:auto}.serie-rail h3{display:none}.serie-ep-btn{width:auto;min-width:230px;margin:0}.serie-soon{min-width:180px}}
 </style>
 <style>/* plantas-3d */.b3d{display:inline-block;margin:6px 6px 0 0;background:#C29A4E;color:#13233F!important;font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px;text-decoration:none}.planta figcaption .b3d{margin-left:10px}.pl3d{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}</style><style>/* menu-recolhido */
 .menu-toggle{display:block!important;margin-left:auto;font-size:14px!important;padding:10px 18px!important;cursor:pointer}
@@ -685,7 +708,7 @@ header.top nav.menu a.menu-corretor{margin-top:6px;border-top:1px solid rgba(255
     <div class="serie">
       <div class="serie-grid">
         <div>
-          <span class="serie-badge">Nova série · Episódio 1</span>
+          <span class="serie-badge">Série em vídeo · Episódio 1 no ar</span>
           <h2>Procurando a <em>melhor cobertura</em> de Itapoá</h2>
           <p class="serie-ep">Ocean Beach Residence · Cobertura Duplex 501</p>
           <p class="serie-text">Jacuzzi para 9 pessoas, terraço privativo e vista mar. Dê o play e veja a primeira candidata por dentro.</p>
@@ -696,19 +719,84 @@ header.top nav.menu a.menu-corretor{margin-top:6px;border-top:1px solid rgba(255
           </div>
           <div class="serie-price"><small>Valor</small><strong>R$ 1.690.000</strong></div>
           <div class="serie-actions">
-            <a class="btn" href="https://wa.me/5547992011013?text=Ol%C3%A1%20Renan%2C%20vi%20o%20epis%C3%B3dio%201%20da%20s%C3%A9rie%20da%20melhor%20cobertura%20de%20Itapo%C3%A1%20e%20quero%20conhecer%20a%20Cobertura%20Duplex%20501%20do%20Ocean%20Beach." target="_blank" rel="noopener">Quero conhecer</a>
-            <a class="btn line" href="https://youtube.com/shorts/6A9VMvX-IRk" target="_blank" rel="noopener">Ver no YouTube</a>
+            <button class="btn" type="button" data-serie-open>▶ Ver série</button>
+            <a class="btn line" href="https://wa.me/5547992011013?text=Ol%C3%A1%20Renan%2C%20vi%20o%20epis%C3%B3dio%201%20da%20s%C3%A9rie%20da%20melhor%20cobertura%20de%20Itapo%C3%A1%20e%20quero%20conhecer%20a%20Cobertura%20Duplex%20501%20do%20Ocean%20Beach." target="_blank" rel="noopener">Quero conhecer</a>
           </div>
         </div>
         <div class="serie-video">
-          <div class="serie-frame">
-            <iframe src="https://www.youtube-nocookie.com/embed/6A9VMvX-IRk" title="Episódio 1: Procurando a melhor cobertura de Itapoá — Ocean Beach 501" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-          <p class="serie-caption"><b>Episódio 1</b> · Ocean Beach 501</p>
+          <button class="serie-thumb" type="button" data-serie-open aria-label="Assistir ao episódio 1 em tela cheia">
+            <img src="https://i.ytimg.com/vi/6A9VMvX-IRk/hqdefault.jpg" alt="Episódio 1: Cobertura Duplex 501 do Ocean Beach" loading="lazy">
+            <span class="serie-play" aria-hidden="true">▶</span>
+          </button>
+          <p class="serie-caption"><b>Episódio 1</b> · Toque para tela cheia</p>
+        </div>
+      </div>
+    </div>
+    <div class="serie-modal" id="serieModal" role="dialog" aria-modal="true" aria-label="Série Procurando a melhor cobertura de Itapoá" hidden>
+      <div class="serie-modal-head">
+        <div>
+          <small>Procurando a melhor cobertura de Itapoá</small>
+          <strong id="serieModalTitle">Episódio 1 · Ocean Beach 501</strong>
+        </div>
+        <div><button class="serie-fs" type="button" data-serie-fullscreen aria-label="Entrar em tela cheia">⛶ Tela cheia</button><button class="serie-close" type="button" data-serie-close aria-label="Sair do vídeo">Sair ✕</button></div>
+      </div>
+      <div class="serie-modal-body">
+        <div class="serie-stage">
+          <div class="serie-player"><iframe id="seriePlayer" title="Vídeo da série" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        </div>
+        <div class="serie-rail" aria-label="Episódios da série">
+          <h3>Episódios</h3>
+          <!-- Para adicionar um episódio: copie o botão abaixo, troque data-video-id, data-title, a miniatura e os textos. -->
+          <button class="serie-ep-btn on" type="button" data-serie-episode data-video-id="6A9VMvX-IRk" data-title="Episódio 1 · Ocean Beach 501">
+            <img src="https://i.ytimg.com/vi/6A9VMvX-IRk/hqdefault.jpg" alt="" loading="lazy">
+            <span><small>Episódio 1</small><b>Ocean Beach Residence · Cobertura Duplex 501</b></span>
+          </button>
+          <p class="serie-soon">Novos episódios entram aqui conforme a série avança.</p>
         </div>
       </div>
     </div>
   </div>
+  <script>
+  (function(){
+    var modal=document.getElementById('serieModal');
+    if(!modal)return;
+    document.body.appendChild(modal);
+    var player=document.getElementById('seriePlayer');
+    var title=document.getElementById('serieModalTitle');
+    var episodes=Array.prototype.slice.call(modal.querySelectorAll('[data-serie-episode]'));
+    function play(btn){
+      episodes.forEach(function(b){b.classList.toggle('on',b===btn);});
+      title.textContent=btn.getAttribute('data-title');
+      player.src='https://www.youtube-nocookie.com/embed/'+btn.getAttribute('data-video-id')+'?autoplay=1&rel=0';
+    }
+    function goFullscreen(){
+      try{
+        if(document.fullscreenElement)return;
+        var req=modal.requestFullscreen||modal.webkitRequestFullscreen;
+        if(req){var p=req.call(modal);if(p&&p.catch)p.catch(function(){});}
+      }catch(e){}
+    }
+    function open(){
+      modal.hidden=false;
+      modal.classList.add('on');
+      document.body.style.overflow='hidden';
+      goFullscreen();
+      play(modal.querySelector('[data-serie-episode].on')||episodes[0]);
+    }
+    function close(){
+      player.removeAttribute('src');
+      modal.classList.remove('on');
+      modal.hidden=true;
+      document.body.style.overflow='';
+      if(document.fullscreenElement&&document.exitFullscreen){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}
+    }
+    document.querySelectorAll('[data-serie-open]').forEach(function(b){b.addEventListener('click',open);});
+    modal.querySelector('[data-serie-close]').addEventListener('click',close);
+    modal.querySelector('[data-serie-fullscreen]').addEventListener('click',goFullscreen);
+    episodes.forEach(function(b){b.addEventListener('click',function(){play(b);});});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('on')&&!document.fullscreenElement)close();});
+  })();
+  </script>
 
   <div class="wrap">
     <div class="sec busca" id="buscar">
