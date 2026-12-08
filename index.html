@@ -661,6 +661,8 @@ header.top nav.menu a.menu-corretor{margin-top:6px;border-top:1px solid rgba(255
 @media (min-width:1061px){.top .cta{display:inline-flex!important}}
 @media (max-width:640px){header.top nav.menu{top:68px;right:8px;width:calc(100vw - 16px)}}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#13233F">
 </head>
 <body>
 
@@ -2004,5 +2006,7 @@ m.addEventListener("click",function(e){if(e.target.closest("a")){m.classList.rem
 document.addEventListener("click",function(e){if(!e.target.closest("#menu")&&!e.target.closest("#menuToggle")&&m.classList.contains("open")){m.classList.remove("open");t.setAttribute("aria-expanded","false");}});})();</script>
 <script src="/js/busca-nome.js" defer></script>
 <script src="/js/lead.js" defer></script>
+<script src="/pwa.js?v=8" defer></script>
+<script type="module" src="/crm-owner.js?v=1"></script>
 </body>
 </html>
