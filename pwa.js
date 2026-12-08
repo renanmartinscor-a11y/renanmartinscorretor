@@ -15,7 +15,7 @@
   const isAndroid = /android/i.test(ua);
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; });
   function opcoes() {
-    const pc = '<div><a class="opt" href="/app/Renan-Martins.url" download="Renan Martins.url" style="background:#13233F;color:#fff">Baixar para computador</a><p class="hint">Baixa o atalho do app. Depois é só abrir o arquivo baixado.</p></div>';
+    const pc = '<div><a class="opt" href="#" id="rmSetupPc" style="background:#13233F;color:#fff">Baixar para computador</a><p class="hint">Baixa o instalador do app. Depois é só abrir o arquivo baixado e instalar.</p></div>';
     const android = '<div><a class="opt" href="/app/Renan-Martins.apk" download style="background:#1F7A3D;color:#fff">Baixar para Android</a><p class="hint">Baixa o aplicativo. Toque no arquivo baixado para instalar.</p></div>';
     const iphone = '<div><a class="opt" href="/app/Renan-Martins.mobileconfig" download style="background:#A47A35;color:#fff">Baixar para iPhone</a><p class="hint">Depois do download: Ajustes &gt; Perfil Baixado &gt; Instalar.</p></div>';
     if (isAndroid) return [android, iphone, pc];
@@ -35,6 +35,22 @@
     box.innerHTML = '<div class="bx"><h2>Baixar o app</h2><p>Escolha onde você está:</p><div style="display:grid;gap:12px;margin-top:16px">' + opcoes().join("") + '</div><button type="button" class="fechar">Fechar</button></div>';
     box.querySelector(".fechar").addEventListener("click", () => { box.hidden = true; });
     box.hidden = false;
+    const pcBtn = box.querySelector("#rmSetupPc");
+    if (pcBtn) pcBtn.addEventListener("click", async (ev) => {
+      ev.preventDefault();
+      pcBtn.textContent = "Preparando instalador...";
+      try {
+        const txt = await (await fetch("/app/Renan-Martins-Setup.b64")).text();
+        const bin = atob(txt.trim());
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+        a.download = "Renan-Martins-Setup.exe";
+        document.body.appendChild(a); a.click(); a.remove();
+        pcBtn.textContent = "Baixar para computador";
+      } catch (e) { pcBtn.textContent = "Tentar de novo"; }
+    });
   }
   btn.addEventListener("click", async () => {
     if (deferred && !isIOS) {
