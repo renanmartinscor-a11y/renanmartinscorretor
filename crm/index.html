@@ -43,6 +43,16 @@ pre.tpl{white-space:pre-wrap;background:#FAF7EF;border:1px solid var(--l);border
 .muted{color:var(--m)} .err{color:var(--red);font-weight:600} .ok{color:var(--green);font-weight:600}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
 .hidden{display:none!important}
+.layout{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:start}
+.side{background:var(--n);color:#fff;border-radius:14px;padding:18px 14px;position:sticky;top:16px}
+.side h2{color:var(--g2);font-size:19px}.side a,.side button{display:block;width:100%;text-align:left;background:transparent;border:0;color:#fff;padding:10px 8px;border-radius:8px;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.side a:hover,.side button:hover{background:rgba(255,255,255,.12)}
+.resumo3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.rcard{background:#fff;border:1px solid var(--l);border-top:4px solid var(--g);border-radius:12px;padding:16px}
+.rcard b{font-size:30px;display:block}.rcard span{color:var(--m);font-size:13px;font-weight:600}
+.lead{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.lead .info{min-width:0}.lead .acoes{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static}.lead{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -57,32 +67,44 @@ pre.tpl{white-space:pre-wrap;background:#FAF7EF;border:1px solid var(--l);border
   <div id="gate" class="card"><h1>Carregando…</h1><p class="muted">Confirmando seu acesso de dono.</p></div>
 
   <div id="app" class="hidden">
-    <div class="card">
-      <h1>Leads quentes agora</h1>
+   <div class="layout">
+    <aside class="side">
+      <h2>Meu CRM</h2>
+      <a href="#quentesCard">Leads quentes</a>
+      <a href="#detalhe">Ficha do lead</a>
+      <a href="/">Voltar ao site</a>
+      <a href="/corretores/">Área do Corretor</a>
+    </aside>
+    <div>
+    <div class="resumo3" id="resumoCards"></div>
+    <div class="card" id="quentesCard">
+      <h1>Leads quentes</h1>
+      <p class="muted">Só quem respondeu e está em atendimento com você. Toque em WhatsApp para ir direto à conversa.</p>
       <p class="muted" id="resumo"></p>
-      <div id="quentes"></div>
-    </div>
-
-    <div class="card">
-      <h2>Funil</h2>
-      <div class="chips" id="etapas"></div>
-      <div class="row">
-        <div><label>Buscar</label><input id="busca" placeholder="Nome, interesse, origem…"></div>
-        <div><label>Etapa</label><select id="filtroEtapa"><option value="">Todas</option></select></div>
-        <div><label>&nbsp;</label><button class="btn dark" id="novoLeadBtn" type="button">+ Novo lead</button>
-        <button class="btn o" id="importarBtn" type="button">Importar do site</button></div>
-      </div>
+      <label>Buscar nos leads quentes</label>
+      <input id="busca" placeholder="Nome ou interesse">
       <p id="status" class="muted"></p>
-      <div id="lista" style="margin-top:14px"></div>
+      <div id="quentes" style="margin-top:14px"></div>
     </div>
-
     <div id="detalhe"></div>
-
-    <div class="card">
-      <h2>Modelos de mensagem</h2>
+    <details class="card">
+      <summary style="cursor:pointer;font-weight:700">Mais opções</summary>
+      <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn dark" id="novoLeadBtn" type="button">+ Novo lead</button>
+        <button class="btn o" id="importarBtn" type="button">Importar do site</button>
+        <button class="btn o" id="verTodosBtn" type="button">Ver todos os leads</button>
+      </p>
+      <div id="todosBox" class="hidden">
+        <div class="chips" id="etapas"></div>
+        <label>Etapa</label><select id="filtroEtapa"><option value="">Todas</option></select>
+        <div id="lista" style="margin-top:14px"></div>
+      </div>
+      <h2 style="margin-top:22px">Modelos de mensagem</h2>
       <p class="muted">Textos por etapa. Os aprovados são usados como estão, trocando só [NOME] pelo primeiro nome do cliente.</p>
       <div id="modelos"></div>
+    </details>
     </div>
+   </div>
   </div>
 </main>
 
@@ -90,7 +112,7 @@ pre.tpl{white-space:pre-wrap;background:#FAF7EF;border:1px solid var(--l);border
 import { subscribeMember, getMemberState } from "/js/wix/member-store.js";
 import { wixRequest } from "/js/wix/client.js";
 
-const DONO = "renanmartinscor@gmail.com";
+const DONOS = ["renanmartinscor@gmail.com","renanmartinscor@renanmartinscorretor.com.br"];
 const COL = "CrmRenan";
 const ETAPAS = ["Conversa Inicial","3 ligações","1- Contato","2- Contato","3- Contato","4- Contato","5- Contato","6- Contato","Qualificação","Follow-up","Lista Fria","Perdidos"];
 const PROXIMA = {"Conversa Inicial":"Qualificação","Qualificação":"1- Contato","3 ligações":"1- Contato","1- Contato":"2- Contato","2- Contato":"3- Contato","3- Contato":"4- Contato","4- Contato":"5- Contato","5- Contato":"Lista Fria","6- Contato":"Lista Fria","Follow-up":"1- Contato","Lista Fria":"1- Contato","Perdidos":null};
@@ -145,31 +167,58 @@ async function salvar(item) {
   return { _id: r.dataItem?.id, ...data };
 }
 
+function waNumero(l) {
+  const tel = String(l.telefone || "").replace(/\D/g, "");
+  if (tel.length < 10) return "";
+  return tel.startsWith("55") ? tel : "55" + tel;
+}
+function waBotao(l) {
+  const num = waNumero(l);
+  if (num) return `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${num}" onclick="event.stopPropagation()">WhatsApp</a>`;
+  return `<button type="button" class="btn o" data-sem-numero="${esc(l._id)}">WhatsApp · sem número</button>`;
+}
 function leadHTML(l) {
   return `<div class="lead" data-id="${esc(l._id)}">
-    <span class="nm">${esc(l.title)}</span>
-    <span class="tag stage">${esc(l.etapa)}</span>
-    ${l.aguardando ? '<span class="tag wait">aguardando resposta</span>' : ""}
-    ${l.emAtendimento ? '<span class="tag hot">em atendimento</span>' : ""}
-    <div class="meta">${esc([l.interesse, l.origem, l.telefone].filter(Boolean).join(" · "))}</div>
-    ${l.observacoes ? `<div class="meta">${esc(l.observacoes)}</div>` : ""}
+    <div class="info">
+      <span class="nm">${esc(l.title)}</span>
+      ${l.aguardando ? '<span class="tag wait">aguardando sua resposta</span>' : ""}
+      ${l.emAtendimento ? '<span class="tag hot">em atendimento</span>' : ""}
+      <div class="meta">${esc([l.interesse, l.etapa, l.telefone].filter(Boolean).join(" · "))}</div>
+      ${l.observacoes ? `<div class="meta">${esc(l.observacoes)}</div>` : ""}
+    </div>
+    <div class="acoes">${waBotao(l)}<button type="button" class="btn o" data-abrir="${esc(l._id)}">Abrir ficha</button></div>
   </div>`;
 }
+function ehQuente(l) { return !!(l.aguardando || l.emAtendimento); }
 function render() {
-  const ordenados = [...leads].sort((a,b) => score(b) - score(a));
-  $("#resumo").textContent = `${leads.length} leads · ${leads.filter(l=>l.aguardando).length} aguardando resposta · ${leads.filter(l=>l.emAtendimento).length} em atendimento`;
-  $("#quentes").innerHTML = ordenados.slice(0,8).map(leadHTML).join("") || '<p class="muted">Nenhum lead ainda.</p>';
+  const quentes = leads.filter(ehQuente).sort((a,b) =>
+    (Number(b.aguardando)-Number(a.aguardando)) || score(b)-score(a));
+  const aguardando = leads.filter(l=>l.aguardando).length;
+  const atendimento = leads.filter(l=>l.emAtendimento).length;
+  $("#resumoCards").innerHTML =
+    `<div class="rcard"><b>${quentes.length}</b><span>Leads quentes</span></div>` +
+    `<div class="rcard"><b>${aguardando}</b><span>Aguardando sua resposta</span></div>` +
+    `<div class="rcard"><b>${atendimento}</b><span>Em atendimento</span></div>`;
+  $("#resumo").textContent = quentes.length
+    ? `${quentes.length} lead(s) quente(s) para você atender.`
+    : "Nenhum lead quente no momento.";
+  const busca = $("#busca").value.trim().toLowerCase();
+  const visiveis = quentes.filter(l =>
+    !busca || [l.title,l.interesse,l.observacoes].join(" ").toLowerCase().includes(busca));
+  $("#quentes").innerHTML = visiveis.map(leadHTML).join("") ||
+    '<p class="muted">Nenhum lead quente aqui. Quando um cliente responder positivamente, ele aparece nesta lista.</p>';
   $("#etapas").innerHTML = ETAPAS.map(e => {
     const n = leads.filter(l => l.etapa === e).length;
     return `<button type="button" class="chip ${$("#filtroEtapa").value===e?"on":""}" data-etapa="${esc(e)}">${esc(e)} (${n})</button>`;
   }).join("");
-  const busca = $("#busca").value.trim().toLowerCase();
   const etapa = $("#filtroEtapa").value;
-  const filtrados = ordenados.filter(l =>
-    (!etapa || l.etapa === etapa) &&
-    (!busca || [l.title,l.interesse,l.origem,l.observacoes,l.etiquetas].join(" ").toLowerCase().includes(busca)));
-  $("#lista").innerHTML = filtrados.map(leadHTML).join("") || '<p class="muted">Nenhum lead nesse filtro.</p>';
+  const ordenados = [...leads].sort((a,b) => score(b) - score(a));
+  const filtrados = ordenados.filter(l => !etapa || l.etapa === etapa);
+  $("#lista").innerHTML = filtrados.map(leadHTML).join("") || '<p class="muted">Nenhum lead nessa etapa.</p>';
   document.querySelectorAll(".lead").forEach(el => el.addEventListener("click", () => abrir(el.dataset.id)));
+  document.querySelectorAll("[data-sem-numero]").forEach(el => el.addEventListener("click", (ev) => {
+    ev.stopPropagation(); abrir(el.dataset.semNumero, true);
+  }));
   document.querySelectorAll("[data-etapa]").forEach(el => el.addEventListener("click", () => {
     $("#filtroEtapa").value = $("#filtroEtapa").value === el.dataset.etapa ? "" : el.dataset.etapa;
     render();
@@ -185,7 +234,7 @@ function render() {
   }));
 }
 
-function abrir(id) {
+function abrir(id, focarTelefone) {
   selecionado = leads.find(l => l._id === id);
   if (!selecionado) return;
   const l = selecionado;
@@ -202,7 +251,8 @@ function abrir(id) {
 
   $("#detalhe").innerHTML = `<div class="card" id="ficha">
     <h2>${esc(l.title)}</h2>
-    <p><span class="tag stage">${esc(l.etapa)}</span>${l.aguardando?'<span class="tag wait">aguardando resposta</span>':""}${l.emAtendimento?'<span class="tag hot">em atendimento</span>':""}</p>
+    <p><span class="tag stage">${esc(l.etapa)}</span>${l.aguardando?'<span class="tag wait">aguardando sua resposta</span>':""}${l.emAtendimento?'<span class="tag hot">em atendimento</span>':""}</p>
+    <p>${waNumero(l) ? `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${waNumero(l)}">WhatsApp · ir para a conversa</a>` : '<span class="muted">WhatsApp · sem número cadastrado. Cadastre o telefone abaixo e salve a ficha.</span>'}</p>
     <div class="grid2">
       <div>
         <label>Nome</label><input id="f-title" value="${esc(l.title)}">
@@ -268,6 +318,7 @@ function abrir(id) {
     <p><button class="btn o" id="addTarefa" type="button">Adicionar tarefa</button></p>
   </div>`;
   $("#ficha").scrollIntoView({ behavior: "smooth" });
+  if (focarTelefone) { const f = $("#f-telefone"); if (f) f.focus(); }
 
   const coletar = () => {
     l.title = $("#f-title").value.trim() || l.title;
@@ -348,11 +399,12 @@ async function carregar() {
   leads = items.filter(i => i.tipo === "lead");
   templates = items.filter(i => i.tipo === "template");
   render();
-  status(`${leads.length} leads carregados.`, "ok");
+  status("Pronto.", "ok");
 }
 
 $("#filtroEtapa").innerHTML = '<option value="">Todas</option>' + ETAPAS.map(e=>`<option>${esc(e)}</option>`).join("");
 $("#busca").addEventListener("input", render);
+$("#verTodosBtn").addEventListener("click", () => $("#todosBox").classList.toggle("hidden"));
 $("#filtroEtapa").addEventListener("change", render);
 $("#novoLeadBtn").addEventListener("click", async () => {
   const nome = prompt("Nome do novo lead:"); if (!nome) return;
@@ -384,7 +436,7 @@ function gate(state) {
   const email = emailDo(state?.member);
   $("#who").textContent = email || "";
   if (state?.loading) return;
-  if (email === DONO) {
+  if (DONOS.includes(email)) {
     $("#gate").classList.add("hidden");
     $("#app").classList.remove("hidden");
     if (!carregou) { carregou = true; carregar().catch(e => status("Erro ao carregar: " + (e.message || e), "err")); }
