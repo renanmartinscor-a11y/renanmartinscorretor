@@ -19,32 +19,14 @@
       box.id = "rmInstall";
       box.setAttribute("role", "dialog");
       box.setAttribute("aria-modal", "true");
-      box.innerHTML = '<div class="bx"><h2>Instalar o app</h2><p></p><button type="button">Entendi</button></div>';
+      box.innerHTML = '<div class="bx"><h2>Baixar o app</h2><p>Escolha seu aparelho:</p><div style="display:grid;gap:10px;margin-top:16px"><a href="/app/Renan-Martins.apk" download style="display:block;text-align:center;border-radius:999px;background:#13233F;color:#fff;font-weight:700;padding:14px 22px;text-decoration:none">Baixar para Android</a><a href="/app/Renan-Martins.mobileconfig" download style="display:block;text-align:center;border-radius:999px;background:#A47A35;color:#fff;font-weight:700;padding:14px 22px;text-decoration:none">Baixar para iPhone</a></div><button type="button">Fechar</button></div>';
       document.body.appendChild(box);
       box.querySelector("button").addEventListener("click", () => { box.hidden = true; });
       box.addEventListener("click", (e) => { if (e.target === box) box.hidden = true; });
     }
-    box.querySelector("p").textContent = isIOS
-      ? "No iPhone: toque em Compartilhar, depois em “Adicionar à Tela de Início” e confirme em “Adicionar”."
-      : "No Chrome do computador: clique no ícone de instalar na barra de endereço, ou abra o menu ⋮ e escolha “Instalar Renan Martins”. No Android: menu ⋮ → “Instalar aplicativo”.";
+    box.querySelector("p").textContent = "Escolha seu aparelho:";
     box.hidden = false;
   }
-  btn.addEventListener("click", async () => {
-    if (deferred) {
-      const promptEvent = deferred;
-      deferred = null;
-      await promptEvent.prompt();
-      const choice = await promptEvent.userChoice;
-      if (choice.outcome === "accepted") btn.remove();
-      else showHelp();
-    } else {
-      const a = document.createElement("a");
-      a.href = isIOS ? "/app/Renan-Martins.mobileconfig" : "/app/Renan-Martins.url";
-      a.download = isIOS ? "Renan-Martins.mobileconfig" : "Renan Martins.url";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
-  });
+  btn.addEventListener("click", () => showHelp());
   window.addEventListener("appinstalled", () => btn.remove());
 })();
