@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+<head><script id="wix-site-script" src="https://www.wixapis.com/headless-business-setup/v1/headless-business/site-script.js" data-client-id="179d5058-84eb-49f6-80f8-7cf22d9f5e08" async data-fallback-src="https://manage.wix.com/_api/headless-business-setup/v1/headless-business/site-script.js" onerror="const fallback = document.createElement('script'); fallback.id = this.id; fallback.dataset.clientId = this.dataset.clientId; fallback.async = true; fallback.src = this.dataset.fallbackSrc; this.replaceWith(fallback)"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Imóveis em Itapoá/SC · apartamentos na planta, lançamentos e frente mar | Renan Martins Corretor</title>
@@ -605,8 +605,30 @@ header.top.solid{background:rgba(19,35,63,.97)!important;border-bottom:1px solid
 .about .logo-panel{background:#13233F;border:0;display:flex;align-items:center;justify-content:center;padding:36px;border-radius:22px}
 .brand small{color:#D9B56E}
 .brand img{height:44px;width:auto}
+
+/* Série: Procurando a melhor cobertura de Itapoá */
+.serie-wrap{padding-top:36px}
+.serie{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:20px;padding:26px 32px;box-shadow:var(--shadow)}
+.serie-grid{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:36px;align-items:center}
+.serie-badge{display:inline-block;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.serie h2{font-size:clamp(28px,3.2vw,38px);line-height:1.08;margin-top:10px}
+.serie h2 em{font-style:normal;color:var(--gold)}
+.serie-ep{margin-top:12px;font-size:17px;font-weight:700;color:var(--ink)}
+.serie-text{margin-top:8px;color:var(--mute);font-size:15px;line-height:1.55;max-width:62ch}
+.serie-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.serie-stats span{border:1px solid var(--line);background:var(--soft);color:var(--text);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600}
+.serie-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px}
+.serie-price small{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.serie-price strong{font-size:26px;line-height:1;color:var(--sea)}
+.serie-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.serie-video{justify-self:center;width:190px}
+.serie-frame{position:relative;aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden}
+.serie-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.serie-caption{margin-top:10px;text-align:center;color:var(--mute);font-size:12px}
+.serie-caption b{color:var(--gold)}
+@media (max-width:700px){.serie{padding:20px}.serie-grid{grid-template-columns:minmax(0,1fr) 128px;gap:18px}.serie-video{width:128px}.serie h2{font-size:24px}.serie-text{display:none}.serie-stats span:nth-child(n+3){display:none}}
 </style>
-<script id="wix-site-script" src="https://manage.wix.com/_api/headless-business-setup/v1/headless-business/site-script.js" data-client-id="179d5058-84eb-49f6-80f8-7cf22d9f5e08" async></script><style>/* plantas-3d */.b3d{display:inline-block;margin:6px 6px 0 0;background:#C29A4E;color:#13233F!important;font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px;text-decoration:none}.planta figcaption .b3d{margin-left:10px}.pl3d{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}</style><style>/* menu-recolhido */
+<style>/* plantas-3d */.b3d{display:inline-block;margin:6px 6px 0 0;background:#C29A4E;color:#13233F!important;font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px;text-decoration:none}.planta figcaption .b3d{margin-left:10px}.pl3d{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}</style><style>/* menu-recolhido */
 .menu-toggle{display:block!important;margin-left:auto;font-size:14px!important;padding:10px 18px!important;cursor:pointer}
 header.top nav.menu{display:none;position:absolute;top:76px;right:16px;left:auto;width:min(300px,calc(100vw - 32px));margin:0;background:#13233F;flex-direction:column;gap:2px;padding:10px;border-radius:16px;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.28);z-index:60}
 header.top nav.menu.open{display:flex}
@@ -628,6 +650,7 @@ header.top nav.menu a.menu-corretor{margin-top:6px;border-top:1px solid rgba(255
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menu">☰ Menu</button>
     <nav class="menu" id="menu">
       <a href="#inicio" data-v="inicio">Início</a>
+      <a href="#serie-coberturas">Série Coberturas</a>
       <a href="#empreendimentos" data-v="empreendimentos">Empreendimentos</a>
       <a href="#unidades" data-v="unidades">Buscar unidades</a>
       <a href="#simulador" data-v="simulador">Calculadora</a>
@@ -655,6 +678,36 @@ header.top nav.menu a.menu-corretor{margin-top:6px;border-top:1px solid rgba(255
     </div>
     <span class="credit" id="heroCredit"></span>
     <a class="hero-down" href="#buscar" aria-label="Rolar para a busca">&#8595;</a>
+  </div>
+
+
+  <div class="wrap serie-wrap" id="serie-coberturas">
+    <div class="serie">
+      <div class="serie-grid">
+        <div>
+          <span class="serie-badge">Nova série · Episódio 1</span>
+          <h2>Procurando a <em>melhor cobertura</em> de Itapoá</h2>
+          <p class="serie-ep">Ocean Beach Residence · Cobertura Duplex 501</p>
+          <p class="serie-text">Jacuzzi para 9 pessoas, terraço privativo e vista mar. Dê o play e veja a primeira candidata por dentro.</p>
+          <div class="serie-stats" aria-label="Características da cobertura">
+            <span>Terraço de 28,73 m²</span>
+            <span>255,07 m² de área total</span>
+            <span>3 dormitórios · 1 suíte</span>
+          </div>
+          <div class="serie-price"><small>Valor</small><strong>R$ 1.690.000</strong></div>
+          <div class="serie-actions">
+            <a class="btn" href="https://wa.me/5547992011013?text=Ol%C3%A1%20Renan%2C%20vi%20o%20epis%C3%B3dio%201%20da%20s%C3%A9rie%20da%20melhor%20cobertura%20de%20Itapo%C3%A1%20e%20quero%20conhecer%20a%20Cobertura%20Duplex%20501%20do%20Ocean%20Beach." target="_blank" rel="noopener">Quero conhecer</a>
+            <a class="btn line" href="https://youtube.com/shorts/6A9VMvX-IRk" target="_blank" rel="noopener">Ver no YouTube</a>
+          </div>
+        </div>
+        <div class="serie-video">
+          <div class="serie-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/6A9VMvX-IRk" title="Episódio 1: Procurando a melhor cobertura de Itapoá — Ocean Beach 501" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <p class="serie-caption"><b>Episódio 1</b> · Ocean Beach 501</p>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="wrap">
@@ -1844,6 +1897,7 @@ const VIEWS=['inicio','empreendimentos','unidades','simulador','contato'];
 function route(){$('#modal').classList.remove('on');const h=(location.hash||'#inicio').slice(1);let v=h;document.querySelectorAll('section.view').forEach(s=>s.classList.remove('on'));
  if(h.startsWith('emp-')){v='emp';renderEmpDetail(h.slice(4));}
  else if(h.startsWith('unidade-')){const u=U[h.slice(8)];if(u){presetSim(u.emp,u.id);v='simulador';}else v='unidades';}
+ else if(h==='serie-coberturas'){v='inicio';setTimeout(()=>{const el=document.getElementById('serie-coberturas');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},60);}
  else if(!VIEWS.includes(h))v='inicio';
  if(v==='unidades')renderUnits();if(v==='empreendimentos')renderEmps();
  $('#v-'+v).classList.add('on');
