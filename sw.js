@@ -1,4 +1,4 @@
-const CACHE="renan-martins-v12";
+const CACHE="renan-martins-v13";
 const CORE=["/offline.html","/manifest.webmanifest","/logo/icon-512.png","/apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -9,6 +9,7 @@ self.addEventListener("fetch",e=>{
     e.respondWith(fetch(req).then(r=>{const copy=r.clone();caches.open(CACHE).then(c=>c.put(req,copy));return r}).catch(()=>caches.match(req).then(r=>r||caches.match("/offline.html"))));
     return;
   }
+  if(url.pathname.startsWith("/app/"))return;
   if(url.origin===location.origin){
     e.respondWith(caches.match(req).then(cached=>{
       const network=fetch(req).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(req,copy))}return r}).catch(()=>cached);
