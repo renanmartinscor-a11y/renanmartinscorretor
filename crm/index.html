@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM · Renan Martins</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#13233F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#13233F;--n2:#1C3157;--g:#C29A4E;--g2:#E3C98F;--bg:#F6F3EC;--t:#1E2530;--m:#6B7280;--l:#E6E0D2;--red:#8A1C1C;--green:#1F7A3D}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--t);font-size:15px}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0 0 .5em}
+a{color:var(--n2)}
+header{background:var(--n);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header .tt{font-family:Marcellus,serif;font-size:22px;color:var(--g2)}
+header .sp{flex:1}header .who{font-size:13px;opacity:.85}
+.btn{border:0;border-radius:8px;padding:10px 16px;font:600 14px Inter,sans-serif;cursor:pointer;background:var(--g);color:var(--n);text-decoration:none;display:inline-block}
+.btn.o{background:transparent;border:1px solid #CFC7B5;color:var(--n)}
+.btn.dark{background:var(--n);color:#fff}.btn.wa{background:var(--green);color:#fff}.btn.danger{background:transparent;border:1px solid var(--red);color:var(--red)}
+.btn.s{padding:6px 10px;font-size:13px}
+main{max-width:1150px;margin:0 auto;padding:22px 16px 70px}
+.card{background:#fff;border:1px solid var(--l);border-radius:14px;padding:20px;margin-bottom:18px}
+label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #CFC7B5;border-radius:8px;font:inherit;background:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--l);background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;font:600 13px Inter,sans-serif}
+.chip.on{background:var(--n);color:#fff;border-color:var(--n)}
+.lead{border:1px solid var(--l);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:#fff;cursor:pointer}
+.lead:hover{border-color:var(--g)}
+.lead .nm{font-weight:700;font-size:16px}
+.meta{color:var(--m);font-size:13px;margin-top:3px}
+.tag{display:inline-block;background:#F3EEDF;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;margin-right:6px}
+.tag.hot{background:#FBE3D5;color:#8A3B12}.tag.wait{background:#FDE8E8;color:var(--red)}.tag.stage{background:#E7ECF5;color:var(--n)}
+.msg{max-width:82%;padding:10px 13px;border-radius:14px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.msg.cliente{background:#EEF1F6;margin-right:auto}.msg.renan{background:#DFF3E4;margin-left:auto}
+.msg .when{display:block;font-size:11px;color:var(--m);margin-top:4px}
+pre.tpl{white-space:pre-wrap;background:#FAF7EF;border:1px solid var(--l);border-radius:10px;padding:13px;font:inherit}
+.muted{color:var(--m)} .err{color:var(--red);font-weight:600} .ok{color:var(--green);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <span class="tt">CRM do Renan</span>
+  <span class="sp"></span>
+  <span class="who" id="who"></span>
+  <a class="btn s o" style="color:#fff" href="/">Site</a>
+  <a class="btn s o" style="color:#fff" href="/corretores/">Área do Corretor</a>
+</header>
+<main>
+  <div id="gate" class="card"><h1>Carregando…</h1><p class="muted">Confirmando seu acesso de dono.</p></div>
+
+  <div id="app" class="hidden">
+    <div class="card">
+      <h1>Leads quentes agora</h1>
+      <p class="muted" id="resumo"></p>
+      <div id="quentes"></div>
+    </div>
+
+    <div class="card">
+      <h2>Funil</h2>
+      <div class="chips" id="etapas"></div>
+      <div class="row">
+        <div><label>Buscar</label><input id="busca" placeholder="Nome, interesse, origem…"></div>
+        <div><label>Etapa</label><select id="filtroEtapa"><option value="">Todas</option></select></div>
+        <div><label>&nbsp;</label><button class="btn dark" id="novoLeadBtn" type="button">+ Novo lead</button>
+        <button class="btn o" id="importarBtn" type="button">Importar do site</button></div>
+      </div>
+      <p id="status" class="muted"></p>
+      <div id="lista" style="margin-top:14px"></div>
+    </div>
+
+    <div id="detalhe"></div>
+
+    <div class="card">
+      <h2>Modelos de mensagem</h2>
+      <p class="muted">Textos por etapa. Os aprovados são usados como estão, trocando só [NOME] pelo primeiro nome do cliente.</p>
+      <div id="modelos"></div>
+    </div>
+  </div>
+</main>
+
+<script type="module">
+import { subscribeMember, getMemberState } from "/js/wix/member-store.js";
+import { wixRequest } from "/js/wix/client.js";
+
+const DONO = "renanmartinscor@gmail.com";
+const COL = "CrmRenan";
+const ETAPAS = ["Conversa Inicial","3 ligações","1- Contato","2- Contato","3- Contato","4- Contato","5- Contato","6- Contato","Qualificação","Follow-up","Lista Fria","Perdidos"];
+const PROXIMA = {"Conversa Inicial":"Qualificação","Qualificação":"1- Contato","3 ligações":"1- Contato","1- Contato":"2- Contato","2- Contato":"3- Contato","3- Contato":"4- Contato","4- Contato":"5- Contato","5- Contato":"Lista Fria","6- Contato":"Lista Fria","Follow-up":"1- Contato","Lista Fria":"1- Contato","Perdidos":null};
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const emailDo = (m) => (m?.loginEmail || m?.contact?.emails?.[0] || m?.email || "").toLowerCase();
+let leads = [], templates = [], selecionado = null, carregou = false;
+
+function parseJSON(s, fb) { try { const v = JSON.parse(s || ""); return Array.isArray(v) ? v : fb; } catch { return fb; } }
+function score(l) {
+  const pri = {baixa:-10, normal:0, alta:15, urgente:30}[l.prioridade] || 0;
+  return (Number(l.pontuacao) || 0) + (l.aguardando ? 25 : 0) + (l.emAtendimento ? 15 : 0) + pri;
+}
+function primeiroNome(nome) {
+  const bruto = String(nome || "").trim();
+  const primeiro = bruto.split(/\s+/)[0] || "";
+  const genericos = ["lead","itapoa","itapoá","cliente","contato","empresa","imobiliaria","imobiliária","marmoraria","pão","pao"];
+  if (!primeiro || /\d/.test(primeiro) || genericos.includes(primeiro.toLowerCase()) || /[_@]/.test(bruto)) return "";
+  return primeiro.charAt(0).toUpperCase() + primeiro.slice(1).toLowerCase();
+}
+function renderTemplate(body, nome) {
+  const n = primeiroNome(nome);
+  if (n) return String(body || "").replaceAll("[NOME]", n);
+  return String(body || "")
+    .replace(/Oi \[NOME\], /g, "Oi, ")
+    .replace(/\[NOME\], /g, "")
+    .replace(/, \[NOME\]!/g, "!")
+    .replaceAll("[NOME]", "")
+    .replace(/\s{2,}/g, " ").trim();
+}
+function templateDa(etapa) { return templates.find(t => t.etapa === etapa); }
+function status(txt, cls) { const el = $("#status"); el.textContent = txt || ""; el.className = cls || "muted"; }
+
+async function queryAll(col) {
+  const out = []; let offset = 0;
+  while (true) {
+    const r = await wixRequest("/wix-data/v2/items/query", { body: { dataCollectionId: col, query: { paging: { limit: 100, offset } } } });
+    const arr = r.dataItems || [];
+    for (const i of arr) out.push({ _id: i.id || i.data?._id, ...(i.data || {}) });
+    if (arr.length < 100) break;
+    offset += 100;
+  }
+  return out;
+}
+async function salvar(item) {
+  const { _id, _createdDate, _updatedDate, ...data } = item;
+  if (_id) {
+    const r = await wixRequest(`/wix-data/v2/items/${_id}`, { method: "PUT", body: { dataCollectionId: COL, dataItem: { id: _id, data } } });
+    return { _id, ...data };
+  }
+  const r = await wixRequest("/wix-data/v2/items", { body: { dataCollectionId: COL, dataItem: { data } } });
+  return { _id: r.dataItem?.id, ...data };
+}
+
+function leadHTML(l) {
+  return `<div class="lead" data-id="${esc(l._id)}">
+    <span class="nm">${esc(l.title)}</span>
+    <span class="tag stage">${esc(l.etapa)}</span>
+    ${l.aguardando ? '<span class="tag wait">aguardando resposta</span>' : ""}
+    ${l.emAtendimento ? '<span class="tag hot">em atendimento</span>' : ""}
+    <div class="meta">${esc([l.interesse, l.origem, l.telefone].filter(Boolean).join(" · "))}</div>
+    ${l.observacoes ? `<div class="meta">${esc(l.observacoes)}</div>` : ""}
+  </div>`;
+}
+function render() {
+  const ordenados = [...leads].sort((a,b) => score(b) - score(a));
+  $("#resumo").textContent = `${leads.length} leads · ${leads.filter(l=>l.aguardando).length} aguardando resposta · ${leads.filter(l=>l.emAtendimento).length} em atendimento`;
+  $("#quentes").innerHTML = ordenados.slice(0,8).map(leadHTML).join("") || '<p class="muted">Nenhum lead ainda.</p>';
+  $("#etapas").innerHTML = ETAPAS.map(e => {
+    const n = leads.filter(l => l.etapa === e).length;
+    return `<button type="button" class="chip ${$("#filtroEtapa").value===e?"on":""}" data-etapa="${esc(e)}">${esc(e)} (${n})</button>`;
+  }).join("");
+  const busca = $("#busca").value.trim().toLowerCase();
+  const etapa = $("#filtroEtapa").value;
+  const filtrados = ordenados.filter(l =>
+    (!etapa || l.etapa === etapa) &&
+    (!busca || [l.title,l.interesse,l.origem,l.observacoes,l.etiquetas].join(" ").toLowerCase().includes(busca)));
+  $("#lista").innerHTML = filtrados.map(leadHTML).join("") || '<p class="muted">Nenhum lead nesse filtro.</p>';
+  document.querySelectorAll(".lead").forEach(el => el.addEventListener("click", () => abrir(el.dataset.id)));
+  document.querySelectorAll("[data-etapa]").forEach(el => el.addEventListener("click", () => {
+    $("#filtroEtapa").value = $("#filtroEtapa").value === el.dataset.etapa ? "" : el.dataset.etapa;
+    render();
+  }));
+  $("#modelos").innerHTML = templates.sort((a,b)=>(a.ordem||0)-(b.ordem||0)).map(t => `
+    <label>${esc(t.etapa)} ${t.aprovado ? "· aprovado" : "· rascunho"}</label>
+    <textarea rows="3" data-template="${esc(t._id)}">${esc(t.texto)}</textarea>
+    <button type="button" class="btn s o" data-save-template="${esc(t._id)}" style="margin-top:6px">Salvar modelo</button>`).join("");
+  document.querySelectorAll("[data-save-template]").forEach(btn => btn.addEventListener("click", async () => {
+    const t = templates.find(x => x._id === btn.dataset.saveTemplate);
+    t.texto = document.querySelector(`[data-template="${t._id}"]`).value;
+    await salvar(t); status("Modelo salvo.", "ok");
+  }));
+}
+
+function abrir(id) {
+  selecionado = leads.find(l => l._id === id);
+  if (!selecionado) return;
+  const l = selecionado;
+  const conversa = parseJSON(l.conversa, []);
+  const tarefas = parseJSON(l.tarefas, []);
+  const prox = PROXIMA[l.etapa];
+  const tpl = prox ? templateDa(prox) : null;
+  const semMensagem = (l.etapa === "5- Contato" || l.etapa === "6- Contato");
+  const textoProx = tpl && !semMensagem ? renderTemplate(tpl.texto, l.title) : "";
+  const tel = String(l.telefone || "").replace(/\D/g, "");
+  const waNum = tel ? (tel.startsWith("55") ? tel : "55" + tel) : "";
+  const waLink = (txt) => `https://wa.me/${waNum}?text=${encodeURIComponent(txt)}`;
+  const agrad = (chave) => { const t = templateDa(chave); return t ? renderTemplate(t.texto, l.title) : ""; };
+
+  $("#detalhe").innerHTML = `<div class="card" id="ficha">
+    <h2>${esc(l.title)}</h2>
+    <p><span class="tag stage">${esc(l.etapa)}</span>${l.aguardando?'<span class="tag wait">aguardando resposta</span>':""}${l.emAtendimento?'<span class="tag hot">em atendimento</span>':""}</p>
+    <div class="grid2">
+      <div>
+        <label>Nome</label><input id="f-title" value="${esc(l.title)}">
+        <label>Telefone / WhatsApp</label><input id="f-telefone" value="${esc(l.telefone)}" placeholder="(47) 9....">
+        <label>E-mail</label><input id="f-email" value="${esc(l.email)}">
+        <label>Cidade</label><input id="f-cidade" value="${esc(l.cidade)}">
+        <label>Origem</label><input id="f-origem" value="${esc(l.origem)}">
+        <label>Interesse</label><input id="f-interesse" value="${esc(l.interesse)}">
+      </div>
+      <div>
+        <label>Etapa</label><select id="f-etapa">${ETAPAS.map(e=>`<option ${e===l.etapa?"selected":""}>${esc(e)}</option>`).join("")}</select>
+        <label>Prioridade</label><select id="f-prioridade">${["baixa","normal","alta","urgente"].map(p=>`<option ${p===l.prioridade?"selected":""}>${p}</option>`).join("")}</select>
+        <label>Valor esperado (R$)</label><input id="f-valor" type="number" step="0.01" value="${l.valorEsperado ? (l.valorEsperado/100) : ""}">
+        <label>Previsão de fechamento</label><input id="f-previsao" type="date" value="${esc(String(l.previsao||"").slice(0,10))}">
+        <label>Etiquetas</label><input id="f-etiquetas" value="${esc(l.etiquetas)}">
+        <label><input type="checkbox" id="f-aguardando" style="width:auto" ${l.aguardando?"checked":""}> Aguardando resposta</label>
+        <label><input type="checkbox" id="f-atendimento" style="width:auto" ${l.emAtendimento?"checked":""}> Em atendimento</label>
+      </div>
+    </div>
+    <label>Observações</label><textarea id="f-observacoes" rows="3">${esc(l.observacoes)}</textarea>
+    <p style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn dark" id="salvarLead" type="button">Salvar ficha</button>
+      <button class="btn danger" id="excluirLead" type="button">Excluir lead</button>
+      <button class="btn o" id="dicaBtn" type="button">Pedir dica de resposta ao Muse</button>
+    </p>
+    <p class="muted" id="dicaStatus"></p>
+
+    <h3 style="margin-top:22px">Mensagem automática da próxima etapa</h3>
+    ${semMensagem
+      ? `<p class="muted">Sem resposta nesta etapa: vai direto para <strong>Lista Fria</strong>, sem gastar mensagem.</p>
+         <button class="btn dark" id="moverFria" type="button">Mover para Lista Fria</button>`
+      : prox ? `<p class="muted">Próxima etapa: <strong>${esc(prox)}</strong>${tpl?.aprovado ? " · texto aprovado" : " · rascunho"}</p>
+         <pre class="tpl" id="textoProx">${esc(textoProx)}</pre>
+         <p style="display:flex;gap:8px;flex-wrap:wrap">
+           ${waNum ? `<a class="btn wa" target="_blank" rel="noopener" href="${waLink(textoProx)}">Abrir no WhatsApp</a>` : '<span class="muted">Cadastre o telefone para abrir no WhatsApp.</span>'}
+           <button class="btn o" id="copiarProx" type="button">Copiar mensagem</button>
+           <button class="btn dark" id="confirmarEnvio" type="button">Já enviei: salvar e avançar para ${esc(prox)}</button>
+         </p>`
+      : '<p class="muted">Sem próxima etapa automática.</p>'}
+
+    <h3 style="margin-top:22px">Agradecimentos rápidos</h3>
+    <p style="display:flex;gap:8px;flex-wrap:wrap">
+      ${waNum ? `<a class="btn o" target="_blank" rel="noopener" href="${waLink(agrad("agradecimento-perdidos"))}">WhatsApp: não quer / já comprou</a>` : ""}
+      <button class="btn o" id="moverPerdidos" type="button">Mover para Perdidos</button>
+      ${waNum ? `<a class="btn o" target="_blank" rel="noopener" href="${waLink(agrad("agradecimento-followup"))}">WhatsApp: não quer no momento</a>` : ""}
+      <button class="btn o" id="moverFollow" type="button">Mover para Follow-up</button>
+    </p>
+
+    <h3 style="margin-top:22px">Conversa salva</h3>
+    <div>${conversa.length ? conversa.map(m=>`<div class="msg ${m.autor==="renan"?"renan":"cliente"}">${esc(m.texto)}<span class="when">${esc(m.quando||"")}</span></div>`).join("") : '<p class="muted">Nenhuma mensagem salva ainda.</p>'}</div>
+    <div class="row">
+      <div><label>Quem falou</label><select id="msgAutor"><option value="cliente">Cliente</option><option value="renan">Renan</option></select></div>
+      <div style="grid-column:span 2"><label>Mensagem</label><input id="msgTexto" placeholder="Cole a mensagem do WhatsApp"></div>
+    </div>
+    <p><button class="btn o" id="addMsg" type="button">Salvar na conversa</button></p>
+
+    <h3 style="margin-top:22px">Tarefas</h3>
+    <div>${tarefas.length ? tarefas.map((t,i)=>`<label style="color:var(--t)"><input type="checkbox" data-tarefa="${i}" style="width:auto" ${t.feita?"checked":""}> ${esc(t.titulo)} ${t.prazo?`<span class="muted">· ${esc(t.prazo)}</span>`:""}</label>`).join("") : '<p class="muted">Nenhuma tarefa.</p>'}</div>
+    <div class="row">
+      <div style="grid-column:span 2"><label>Nova tarefa</label><input id="tarefaTitulo" placeholder="Ex.: ligar, mandar opções, agendar visita"></div>
+      <div><label>Prazo</label><input id="tarefaPrazo" type="date"></div>
+    </div>
+    <p><button class="btn o" id="addTarefa" type="button">Adicionar tarefa</button></p>
+  </div>`;
+  $("#ficha").scrollIntoView({ behavior: "smooth" });
+
+  const coletar = () => {
+    l.title = $("#f-title").value.trim() || l.title;
+    l.telefone = $("#f-telefone").value.trim();
+    l.email = $("#f-email").value.trim();
+    l.cidade = $("#f-cidade").value.trim();
+    l.origem = $("#f-origem").value.trim();
+    l.interesse = $("#f-interesse").value.trim();
+    l.etapa = $("#f-etapa").value;
+    l.prioridade = $("#f-prioridade").value;
+    l.valorEsperado = Math.round((parseFloat($("#f-valor").value) || 0) * 100);
+    l.previsao = $("#f-previsao").value;
+    l.etiquetas = $("#f-etiquetas").value.trim();
+    l.observacoes = $("#f-observacoes").value;
+    l.aguardando = $("#f-aguardando").checked;
+    l.emAtendimento = $("#f-atendimento").checked;
+    l.ultimaAtividade = new Date().toISOString();
+  };
+  const persistir = async (msg) => {
+    coletar();
+    const salvo = await salvar(l);
+    Object.assign(l, salvo);
+    render(); abrir(l._id);
+    status(msg || "Salvo.", "ok");
+  };
+  $("#salvarLead").addEventListener("click", () => persistir("Ficha salva."));
+  $("#excluirLead").addEventListener("click", async () => {
+    if (!confirm(`Excluir ${l.title} do CRM?`)) return;
+    await wixRequest(`/wix-data/v2/items/${l._id}?dataCollectionId=${COL}`, { method: "DELETE" });
+    leads = leads.filter(x => x._id !== l._id);
+    $("#detalhe").innerHTML = ""; render(); status("Lead excluído.", "ok");
+  });
+  $("#dicaBtn").addEventListener("click", async () => {
+    const prompt = `Muse, me dá uma dica de resposta para o lead ${l.title} do meu CRM (etapa ${l.etapa}). Observações: ${l.observacoes || "sem observações"}. Conversa salva: ${conversa.map(m=>`${m.autor}: ${m.texto}`).join(" | ") || "sem mensagens salvas"}.`;
+    try { await navigator.clipboard.writeText(prompt); $("#dicaStatus").textContent = "Pedido copiado. Cole no chat do Muse para receber a dica de resposta."; }
+    catch { $("#dicaStatus").textContent = prompt; }
+  });
+  const copiar = $("#copiarProx");
+  if (copiar) copiar.addEventListener("click", async () => { await navigator.clipboard.writeText(textoProx); status("Mensagem copiada.", "ok"); });
+  const confirmar = $("#confirmarEnvio");
+  if (confirmar) confirmar.addEventListener("click", async () => {
+    const conv = parseJSON(l.conversa, []);
+    conv.push({ autor: "renan", texto: textoProx, quando: new Date().toLocaleString("pt-BR") });
+    l.conversa = JSON.stringify(conv);
+    l.etapa = prox; l.aguardando = false;
+    await persistir(`Mensagem salva na conversa e lead avançado para ${prox}.`);
+  });
+  const mover = (etapa) => async () => { l.etapa = etapa; await persistir(`Lead movido para ${etapa}.`); };
+  const mf = $("#moverFria"); if (mf) mf.addEventListener("click", mover("Lista Fria"));
+  $("#moverPerdidos").addEventListener("click", mover("Perdidos"));
+  $("#moverFollow").addEventListener("click", mover("Follow-up"));
+  $("#addMsg").addEventListener("click", async () => {
+    const texto = $("#msgTexto").value.trim(); if (!texto) return;
+    const conv = parseJSON(l.conversa, []);
+    conv.push({ autor: $("#msgAutor").value, texto, quando: new Date().toLocaleString("pt-BR") });
+    l.conversa = JSON.stringify(conv);
+    if ($("#msgAutor").value === "cliente") l.aguardando = true;
+    await persistir("Mensagem salva na conversa.");
+  });
+  $("#addTarefa").addEventListener("click", async () => {
+    const titulo = $("#tarefaTitulo").value.trim(); if (!titulo) return;
+    const ts = parseJSON(l.tarefas, []);
+    ts.push({ titulo, prazo: $("#tarefaPrazo").value, feita: false });
+    l.tarefas = JSON.stringify(ts);
+    await persistir("Tarefa adicionada.");
+  });
+  document.querySelectorAll("[data-tarefa]").forEach(cb => cb.addEventListener("change", async () => {
+    const ts = parseJSON(l.tarefas, []);
+    ts[Number(cb.dataset.tarefa)].feita = cb.checked;
+    l.tarefas = JSON.stringify(ts);
+    await persistir("Tarefa atualizada.");
+  }));
+}
+
+async function carregar() {
+  status("Carregando leads…");
+  const items = await queryAll(COL);
+  leads = items.filter(i => i.tipo === "lead");
+  templates = items.filter(i => i.tipo === "template");
+  render();
+  status(`${leads.length} leads carregados.`, "ok");
+}
+
+$("#filtroEtapa").innerHTML = '<option value="">Todas</option>' + ETAPAS.map(e=>`<option>${esc(e)}</option>`).join("");
+$("#busca").addEventListener("input", render);
+$("#filtroEtapa").addEventListener("change", render);
+$("#novoLeadBtn").addEventListener("click", async () => {
+  const nome = prompt("Nome do novo lead:"); if (!nome) return;
+  const novo = { title: nome.trim(), tipo: "lead", etapa: "Conversa Inicial", telefone: "", email: "", cidade: "", origem: "Manual", interesse: "", prioridade: "normal", valorEsperado: 0, previsao: "", etiquetas: "", observacoes: "", conversa: "[]", tarefas: "[]", historico: "[]", aguardando: false, emAtendimento: false, pontuacao: 20, ultimaAtividade: new Date().toISOString(), chave: "lead:manual:" + Date.now(), texto: "", aprovado: false, ordem: 0 };
+  const salvo = await salvar(novo);
+  leads.push(salvo); render(); abrir(salvo._id);
+  status("Lead cadastrado.", "ok");
+});
+$("#importarBtn").addEventListener("click", async () => {
+  status("Buscando contatos do site…");
+  try {
+    const site = await queryAll("LeadsDono");
+    const chaves = new Set(leads.map(l => l.chave));
+    let novos = 0;
+    for (const s of site) {
+      const chave = "site:" + (s.origemId || s._id);
+      if (chaves.has(chave)) continue;
+      const novo = { title: s.title || "Lead do site", tipo: "lead", etapa: "Conversa Inicial", telefone: "", email: s.email || "", cidade: s.cidade || "", origem: "Site", interesse: s.tipo || "", prioridade: "alta", valorEsperado: 0, previsao: "", etiquetas: "", observacoes: `Veio do site (${s.pagina || ""}) em ${s.quando || ""}.`, conversa: JSON.stringify(s.mensagem ? [{ autor: "cliente", texto: s.mensagem, quando: s.quando || "" }] : []), tarefas: "[]", historico: "[]", aguardando: true, emAtendimento: false, pontuacao: 50, ultimaAtividade: new Date().toISOString(), chave, texto: "", aprovado: false, ordem: 0 };
+      leads.push(await salvar(novo)); novos++;
+    }
+    render();
+    status(novos ? `${novos} lead(s) do site importado(s).` : "Nenhum contato novo do site.", "ok");
+  } catch (e) {
+    status("Não consegui ler os contatos do site agora.", "err");
+  }
+});
+
+function gate(state) {
+  const email = emailDo(state?.member);
+  $("#who").textContent = email || "";
+  if (state?.loading) return;
+  if (email === DONO) {
+    $("#gate").classList.add("hidden");
+    $("#app").classList.remove("hidden");
+    if (!carregou) { carregou = true; carregar().catch(e => status("Erro ao carregar: " + (e.message || e), "err")); }
+    return;
+  }
+  $("#app").classList.add("hidden");
+  $("#gate").classList.remove("hidden");
+  $("#gate").innerHTML = `<h1>Acesso restrito</h1>
+    <p>Este CRM é exclusivo do Renan. Entre com o login de dono para abrir.</p>
+    <p><a class="btn dark" href="/corretores/">Entrar na Área do Corretor</a></p>`;
+}
+gate(getMemberState());
+subscribeMember(gate);
+</script>
+</body>
+</html>

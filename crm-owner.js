@@ -11,8 +11,7 @@ function ensureButton() {
   btn = document.createElement("a");
   btn.id = "crmOwnerBtn";
   btn.className = "btn sm";
-  btn.href = "https://muse.ai/artifacts";
-  btn.target = "_blank";
+  btn.href = "/crm/";
   btn.rel = "noopener";
   btn.textContent = "CRM";
   btn.setAttribute("aria-label", "Abrir meu CRM");
