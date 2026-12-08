@@ -164,6 +164,139 @@ async function compartilharLink(url, titulo) {
   window.prompt("Copie o link da apresentação:", url); return "manual";
 }
 
+/* ---------------- baixar apresentação em PDF (gerado no navegador) ---------------- */
+function pdfLinhas(i, unitId, perfil) {
+  const L = []; // [texto, tamanho, negrito]
+  const t = (s, sz = 12, b = 0) => { if (s) L.push([String(s), sz, b]); };
+  const p = perfil || {};
+  if (i.k === "v") {
+    const v = i.v;
+    t(v.nome, 24, 1); t([v.tipo, v.local].filter(Boolean).join(" · "), 13); t(i.preco, 16, 1); t("");
+    (v.info || []).forEach(([a, b]) => t(`${a}: ${b}`));
+    if ((v.comodidades || []).length) { t(""); t("Comodidades", 15, 1); t(v.comodidades.join(" · ")); }
+    if (v.descricao) { t(""); t("Descrição", 15, 1); v.descricao.split("\n").forEach((s) => t(s)); }
+  } else {
+    const e = i.e, x = i.x || {};
+    const u = unitId ? e._units.find((z) => z.id === unitId) : null;
+    t(e.nome, 24, 1); t(`${e.incorp} · ${e.endereco || e.bairro + ", " + e.cidade}`, 13);
+    const ent = entregaTxt(e); if (ent) t(ent, 13);
+    if (u) {
+      t(`Unidade ${u.un} — ${brl(u.valor)}`, 16, 1); t("");
+      t(`Tipologia: ${u.quartos}`);
+      if (u.area) t(`Área privativa: ${m2(u.area)} m²`);
+      if (u.vaga) t(`Vaga: ${u.vaga}`);
+      if (u.pos) t(`Posição: ${u.pos}${faceMar(u) ? " · face mar" : ""}`);
+      (u.fluxos || []).forEach((f) => {
+        t(""); t(f.nome, 15, 1);
+        let tot = 0;
+        f.linhas.forEach(([r, q, v, d]) => { tot += q * v; t(`${r}${d && !/^#/.test(d) ? " · " + d : ""}: ${q > 1 ? q + "x de " + brl(v) : brl(v)} (${brl(q * v)})`); });
+        t(`Total: ${brl(tot)}`, 12, 1);
+      });
+    } else {
+      t(i.preco, 16, 1);
+      if (e._units.length) {
+        const g = {}; e._units.forEach((z) => { (g[z.quartos] ||= []).push(z); });
+        t(""); t("Opções disponíveis", 15, 1);
+        Object.keys(g).sort().forEach((k) => {
+          const vs = g[k].map((z) => z.valor), a = g[k].map((z) => z.area).filter(Boolean);
+          t(`${k}${a.length ? " · " + m2(Math.min(...a)) + (Math.max(...a) > Math.min(...a) ? " a " + m2(Math.max(...a)) : "") + " m²" : ""} · ${g[k].length} disp. · a partir de ${brl(Math.min(...vs))}`);
+        });
+      }
+    }
+    if (x.resumo) { t(""); t("O empreendimento", 15, 1); t(x.resumo); }
+    (x.ficha || []).forEach(([a, b]) => t(`${a}: ${b}`));
+    if ((x.lazer || []).length) { t(""); t("Lazer", 15, 1); x.lazer.forEach((s) => t("• " + s)); }
+    if ((x.dif || []).length) { t(""); t("Diferenciais", 15, 1); x.dif.forEach((s) => t("• " + s)); }
+    if (!u && (x.condicoes || []).length) { t(""); t("Condições de pagamento", 15, 1); x.condicoes.forEach((s) => t("• " + s)); }
+    if (e.tabela) { t(""); t(e.tabela + (e.correcao ? " · " + e.correcao : ""), 10); }
+  }
+  t(""); t("Valores e condições sujeitos a alteração sem aviso prévio. Imagens ilustrativas.", 10);
+  t(""); t(p.nome || "Renan Martins", 15, 1);
+  if (p.wpp) t("WhatsApp " + p.wpp, 13);
+  if (p.creci) t("CRECI " + p.creci, 12);
+  t("renanmartinscorretor.com.br", 11);
+  return L;
+}
+const pdfEsc = (s) => String(s).replace(/[^\x20-\x7E\xA0-\xFF]/g, (c) => ({ "•": "-", "—": "-", "–": "-", "“": '"', "”": '"', "‘": "'", "’": "'" }[c] || ""))
+  .replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)")
+  .replace(/[\x80-\xFF]/g, (c) => "\\" + c.charCodeAt(0).toString(8).padStart(3, "0"));
+function pdfQuebrar(s, sz) {
+  const max = Math.floor(500 / (sz * 0.52));
+  const out = []; let linha = "";
+  for (const w of String(s).split(/\s+/)) {
+    if (linha && (linha + " " + w).length > max) { out.push(linha); linha = w; } else linha = linha ? linha + " " + w : w;
+  }
+  out.push(linha); return out;
+}
+async function pdfFoto(url) {
+  if (!url) return null;
+  try {
+    const r = await fetch(url, { mode: "cors" }); if (!r.ok) return null;
+    const bmp = await createImageBitmap(await r.blob());
+    const esc2 = Math.min(1, 900 / bmp.width);
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(bmp.width * esc2); cv.height = Math.round(bmp.height * esc2);
+    cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
+    const blob = await new Promise((res) => cv.toBlob(res, "image/jpeg", 0.82));
+    if (!blob) return null;
+    return { bytes: new Uint8Array(await blob.arrayBuffer()), w: cv.width, h: cv.height };
+  } catch (e) { return null; }
+}
+export async function baixarPdf(i, unitId, perfil) {
+  const foto = await pdfFoto(i.capa || (i.k === "v" ? (i.v.fotos || [])[0] : ((i.x || {}).fotos || [])[0]));
+  const linhas = [];
+  pdfLinhas(i, unitId, perfil).forEach(([s, sz, b]) => {
+    if (!s) { linhas.push(["", 8, 0]); return; }
+    pdfQuebrar(s, sz).forEach((q) => linhas.push([q, sz, b]));
+  });
+  // paginação A4 (595x842), margem 48
+  const paginas = []; let pag = [], y = 842 - 48;
+  if (foto) { const ih = Math.min(300, 499 * foto.h / foto.w); pag.push({ img: ih }); y -= ih + 22; }
+  for (const [s, sz, b] of linhas) {
+    const alt = sz * 1.45;
+    if (y - alt < 48) { paginas.push(pag); pag = []; y = 842 - 48; }
+    pag.push({ s, sz, b, y }); y -= alt;
+  }
+  paginas.push(pag);
+  const objs = []; const add = (c) => { objs.push(c); return objs.length; };
+  const fReg = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+  const fNeg = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+  let imgObj = 0;
+  if (foto) imgObj = add({ stream: foto.bytes, dict: `<< /Type /XObject /Subtype /Image /Width ${foto.w} /Height ${foto.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${foto.bytes.length} >>` });
+  const pageObjs = [];
+  paginas.forEach((pg) => {
+    let cs = "";
+    pg.forEach((it) => {
+      if (it.img) cs += `q 499 0 0 ${it.img.toFixed(1)} 48 ${(842 - 48 - it.img).toFixed(1)} cm /Im1 Do Q\n`;
+      else if (it.s) cs += `BT /${it.b ? "F2" : "F1"} ${it.sz} Tf 0.07 0.14 0.25 rg 48 ${it.y.toFixed(1)} Td (${pdfEsc(it.s)}) Tj ET\n`;
+    });
+    const bytes = new TextEncoder().encode(cs);
+    const cont = add({ stream: bytes, dict: `<< /Length ${bytes.length} >>` });
+    pageObjs.push(add(`<< /Type /Page /Parent PAGES /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fReg} 0 R /F2 ${fNeg} 0 R >>${imgObj ? ` /XObject << /Im1 ${imgObj} 0 R >>` : ""} >> /Contents ${cont} 0 R >>`));
+  });
+  const pagesObj = add(`<< /Type /Pages /Kids [${pageObjs.map((n) => n + " 0 R").join(" ")}] /Count ${pageObjs.length} >>`);
+  const catObj = add(`<< /Type /Catalog /Pages ${pagesObj} 0 R >>`);
+  const enc = new TextEncoder(); const partes = []; let pos = 0;
+  const push = (d) => { const b = typeof d === "string" ? enc.encode(d) : d; partes.push(b); pos += b.length; };
+  push("%PDF-1.4\n");
+  const offsets = [0];
+  objs.forEach((o, idx) => {
+    offsets[idx + 1] = pos;
+    if (typeof o === "string") push(`${idx + 1} 0 obj\n${o.replace("PAGES", pagesObj + " 0 R")}\nendobj\n`);
+    else { push(`${idx + 1} 0 obj\n${o.dict}\nstream\n`); push(o.stream); push("\nendstream\nendobj\n"); }
+  });
+  const xref = pos;
+  push(`xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`);
+  for (let k = 1; k <= objs.length; k++) push(String(offsets[k]).padStart(10, "0") + " 00000 n \n");
+  push(`trailer\n<< /Size ${objs.length + 1} /Root ${catObj} 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  const blob = new Blob(partes, { type: "application/pdf" });
+  const nome = (i.nome || "apresentacao").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `Apresentacao-${nome}.pdf`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
 /* ---------------- visualizador (tela cheia) ---------------- */
 const CSS = `#rmShow{position:fixed;inset:0;background:#13233F;color:#fff;z-index:9000;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;text-align:left}
 #rmShow[hidden]{display:none}
@@ -276,7 +409,7 @@ function montar(opts) {
   EL = document.createElement("div"); EL.id = "rmShow"; EL.hidden = true;
   EL.innerHTML = `<div class="top"><a class="brand" href="/" target="_blank" rel="noopener" title="Renan Martins · Corretor de Imóveis"><img src="/logo/logo-rm.png" alt="Renan Martins"></a><b class="tt"></b><span class="sec"></span><span class="sp"></span><span class="nn"></span>
     <button class="b mb" type="button" aria-haspopup="true" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
-    <button class="b g sh" type="button" aria-label="Compartilhar"><svg class="ic ish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span class="lb">Compartilhar</span></button><button class="b fs" type="button">Tela cheia</button>${opts.semFechar ? "" : '<button class="b x" type="button" aria-label="Fechar">Fechar ✕</button>'}</div>
+    <button class="b g sh" type="button" aria-label="Compartilhar"><svg class="ic ish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span class="lb">Compartilhar</span></button><button class="b pdf" type="button" aria-label="Baixar apresentação em PDF" title="Baixar apresentação em PDF">Baixar PDF</button><button class="b fs" type="button">Tela cheia</button>${opts.semFechar ? "" : '<button class="b x" type="button" aria-label="Fechar">Fechar ✕</button>'}</div>
     <div class="mbk"></div><div class="mnu" role="menu"><p class="mh">Ir para</p><div class="mg"></div></div>
     <div class="stage"><button class="nv p" type="button" aria-label="Anterior">‹</button><button class="nv n" type="button" aria-label="Próximo">›</button>
     <div class="zm" hidden><button class="b zx" type="button">Fechar ✕</button><button class="zb zp" type="button" aria-label="Foto anterior">‹</button><img alt=""><button class="zb zf" type="button" aria-label="Próxima foto">›</button><span class="zn"></span></div></div>
@@ -296,6 +429,13 @@ function montar(opts) {
   q(".mbk").onclick = () => menu(false);
   q(".fs").onclick = () => { if (!document.fullscreenElement) EL.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); };
   if (q(".x")) q(".x").onclick = fechar;
+  q(".pdf").onclick = async () => {
+    if (!atual) return;
+    const b = q(".pdf"); const rot = b.textContent; b.disabled = true; b.textContent = "Gerando PDF…";
+    try { await baixarPdf(atual.i, atual.unitId, atual.perfil); aviso("PDF baixado!"); }
+    catch (e) { aviso("Não consegui gerar o PDF agora. Tente de novo."); }
+    b.disabled = false; b.textContent = rot;
+  };
   q(".sh").onclick = async () => {
     if (!atual) return;
     if (atual.validar && !atual.validar()) return;
