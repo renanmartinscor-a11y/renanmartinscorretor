@@ -1,6 +1,6 @@
 (() => {
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js?v=2").catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
   }
   const btn = document.getElementById("installAppBtn");
   if (!btn) return;
@@ -38,7 +38,12 @@
       if (choice.outcome === "accepted") btn.remove();
       else showHelp();
     } else {
-      showHelp();
+      const a = document.createElement("a");
+      a.href = isIOS ? "/app/Renan-Martins.mobileconfig" : "/app/Renan-Martins.url";
+      a.download = isIOS ? "Renan-Martins.mobileconfig" : "Renan Martins.url";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     }
   });
   window.addEventListener("appinstalled", () => btn.remove());

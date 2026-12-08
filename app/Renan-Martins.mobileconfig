@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>FullScreen</key><true/>
+      <key>IsRemovable</key><true/>
+      <key>Label</key><string>Renan Martins</string>
+      <key>PayloadDescription</key><string>App Renan Martins - Corretor de Imoveis</string>
+      <key>PayloadDisplayName</key><string>Renan Martins</string>
+      <key>PayloadIdentifier</key><string>br.com.renanmartinscorretor.webclip</string>
+      <key>PayloadType</key><string>com.apple.webClip.managed</string>
+      <key>PayloadUUID</key><string>7E4C2A10-8B3D-4F5A-9C61-2D8E5F0A1B34</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>Precomposed</key><true/>
+      <key>URL</key><string>https://renanmartinscorretor.com.br/?source=pwa</string>
+    </dict>
+  </array>
+  <key>PayloadDescription</key><string>Instala o app Renan Martins na tela inicial</string>
+  <key>PayloadDisplayName</key><string>Renan Martins</string>
+  <key>PayloadIdentifier</key><string>br.com.renanmartinscorretor.app</string>
+  <key>PayloadOrganization</key><string>Renan Martins</string>
+  <key>PayloadRemovalDisallowed</key><false/>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadUUID</key><string>9A1F5C72-3E84-4B06-A2D9-6C7E8F1A0B45</string>
+  <key>PayloadVersion</key><integer>1</integer>
+</dict>
+</plist>
