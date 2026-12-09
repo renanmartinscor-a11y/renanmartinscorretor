@@ -96,6 +96,14 @@ pre.tpl{white-space:pre-wrap;background:#FAF7EF;border:1px solid var(--l);border
         <button class="btn o" id="importarBtn" type="button">Importar do site</button>
         <button class="btn o" id="verTodosBtn" type="button">Ver todos os leads</button>
       </p>
+      <div id="novoLeadBox" class="hidden">
+        <label for="novoLeadNome">Nome do novo lead</label>
+        <input id="novoLeadNome" placeholder="Nome do novo lead" autocomplete="off">
+        <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn dark" id="criarNovoLeadBtn" type="button">Criar lead</button>
+          <button class="btn o" id="cancelarNovoLeadBtn" type="button">Cancelar</button>
+        </p>
+      </div>
       <div id="todosBox" class="hidden">
         <div class="chips" id="etapas"></div>
         <label>Etapa</label><select id="filtroEtapa"><option value="">Todas</option></select>
@@ -434,10 +442,23 @@ $("#filtroEtapa").innerHTML = '<option value="">Todas</option>' + ETAPAS.map(e=>
 $("#busca").addEventListener("input", render);
 $("#verTodosBtn").addEventListener("click", () => $("#todosBox").classList.toggle("hidden"));
 $("#filtroEtapa").addEventListener("change", render);
-$("#novoLeadBtn").addEventListener("click", async () => {
-  const nome = prompt("Nome do novo lead:"); if (!nome) return;
-  const novo = { title: nome.trim(), tipo: "lead", etapa: "Conversa Inicial", telefone: "", email: "", cidade: "", origem: "Manual", interesse: "", prioridade: "normal", valorEsperado: 0, previsao: "", etiquetas: "", observacoes: "", conversa: "[]", tarefas: "[]", historico: "[]", aguardando: false, emAtendimento: false, pontuacao: 20, ultimaAtividade: new Date().toISOString(), chave: "lead:manual:" + Date.now(), texto: "", aprovado: false, ordem: 0 };
+$("#novoLeadBtn").addEventListener("click", () => {
+  $("#novoLeadBox").classList.remove("hidden");
+  $("#novoLeadNome").focus();
+});
+$("#cancelarNovoLeadBtn").addEventListener("click", () => {
+  $("#novoLeadNome").value = "";
+  $("#novoLeadBox").classList.add("hidden");
+});
+$("#novoLeadNome").addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter") { ev.preventDefault(); $("#criarNovoLeadBtn").click(); }
+});
+$("#criarNovoLeadBtn").addEventListener("click", async () => {
+  const nome = $("#novoLeadNome").value.trim(); if (!nome) { $("#novoLeadNome").focus(); return; }
+  const novo = { title: nome, tipo: "lead", etapa: "Conversa Inicial", telefone: "", email: "", cidade: "", origem: "Manual", interesse: "", prioridade: "normal", valorEsperado: 0, previsao: "", etiquetas: "", observacoes: "", conversa: "[]", tarefas: "[]", historico: "[]", aguardando: false, emAtendimento: false, pontuacao: 20, ultimaAtividade: new Date().toISOString(), chave: "lead:manual:" + Date.now(), texto: "", aprovado: false, ordem: 0 };
   const salvo = await salvar(novo);
+  $("#novoLeadNome").value = "";
+  $("#novoLeadBox").classList.add("hidden");
   leads.push(salvo); render(); abrir(salvo._id);
   status("Lead cadastrado.", "ok");
 });
