@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizado": "2026-12-10T08:52:10.993Z",
+ "atualizado": "2026-12-11T05:17:01.448Z",
  "fonte": "https://cleversonimoveis.com.br",
  "imoveis": [
   {
@@ -3742,22 +3742,34 @@
     "Data de Entrega": "Outubro/2028",
     "Apartamentos por Andar": "4",
     "Quantidade de Torres/Blocos": "1",
-    "Última atualização do imóvel": "17/11/2026 15:02:20",
+    "Última atualização do imóvel": "10/12/2026 10:13:35",
     "Endereço": "Rua 2521 Pajurá , N°: 209 , Residencial Vila da Glória",
     "Cidade": "Itapoá",
     "Estado": "Santa Catarina, Brasil"
    },
    "fotosOrigem": [
-    "https://img.apresenta.me/M7UtVrM0MDe1TQYA.",
-    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWqWBuamtskA.",
-    "https://img.apresenta.me/M7EtVrM0MDe1TQYA.",
-    "https://img.apresenta.me/M7YtVrM0MDe1TQYA.",
-    "https://img.apresenta.me/S7YtKFczNbHNL1czsi1WszQwN7VNBgA.",
-    "https://img.apresenta.me/M7QtVrM0MDe1TQYA.",
-    "https://img.apresenta.me/M7AtVrM0MDe1TQYA."
+    "https://img.apresenta.me/M7UtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl6BslpRgZp5qaJiYZJZvE5iQWZyXmZRQX6hkampqZmRvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
+    "https://img.apresenta.me/M7EtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7YtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/BcFRCoAgDADQ2_wzdTSlj50ldKIsxEYRXr-3hG0B7XwvQH6h27V5aehbopxDiefIpjL1MReQiCK6PrUO-QorHD4Ryw8.jpg",
+    "https://img.apresenta.me/M7QtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7AtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLMU4zSUoxTbJMNEwyiy9OTU-MzdQ3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzNDc1MEwzN01MNEwyiy9OTU-MzdQ3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg"
    ],
-   "fotos": [],
-   "capa": ""
+   "fotos": [
+    "/fotos/residencial-vila-da-gloria/01.jpg",
+    "/fotos/residencial-vila-da-gloria/02.jpg",
+    "/fotos/residencial-vila-da-gloria/03.jpg",
+    "/fotos/residencial-vila-da-gloria/04.jpg",
+    "/fotos/residencial-vila-da-gloria/05.jpg",
+    "/fotos/residencial-vila-da-gloria/06.jpg",
+    "/fotos/residencial-vila-da-gloria/07.jpg",
+    "/fotos/residencial-vila-da-gloria/08.jpg",
+    "/fotos/residencial-vila-da-gloria/09.jpg"
+   ],
+   "capa": "/fotos/residencial-vila-da-gloria/capa.jpg"
   },
   {
    "slug": "miramont",
