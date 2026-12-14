@@ -45,7 +45,7 @@ figcaption{padding:9px 12px;font-size:13px;font-weight:600;color:var(--n)}
 </style></head><body>
 <header><span class="tt">Renan Martins · Área do Corretor</span><span class="sp"></span>
 <a class="btn o" href="/corretores/">Área do Corretor</a><a class="btn o" href="/crm/">CRM</a>
-<button class="btn" onclick="window.print()">Imprimir / PDF</button></header>
+<button class="btn" onclick="compartilhar()">Compartilhar</button><button class="btn o" onclick="compartilharWhats()">Enviar no WhatsApp</button><button class="btn o" onclick="copiarLink()">Copiar link</button><button class="btn" onclick="window.print()">Imprimir / PDF</button></header>
 
 <div id="gate"><h1>Apresentação restrita</h1><p class="muted" id="gateTxt">Confirmando seu acesso de dono…</p>
 <p><a class="btn" href="/corretores/" style="color:#fff;background:var(--n)">Entrar na Área do Corretor</a></p></div>
@@ -115,7 +115,7 @@ figcaption{padding:9px 12px;font-size:13px;font-weight:600;color:var(--n)}
 <p>Gustavo, de verdade, o que me fez pensar em você foi o conjunto: <b>3 quartos, 100 m², mobiliado, pertinho do mar e com uma negociação bem aberta</b>. Acho que vale muito a pena a gente ir lá ver pessoalmente.</p>
 <p>Me fala o que você achou das fotos e, se curtir, a gente marca um dia para ir junto conhecer. Sem compromisso nenhum, só para você ver de perto mesmo.</p>
 <p>Abraço, meu amigo! 👊<br><b>Renan Martins</b> · Corretor de Imóveis · CRECI 77906F</p>
-<div class="cta"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/5547992011013?text=Fala%2C%20Renan!%20Vi%20a%20apresenta%C3%A7%C3%A3o%20do%20Open%20Sea%20que%20voc%C3%AA%20preparou%20pra%20mim.">Chamar o Renan no WhatsApp</a></div>
+<div class="cta"><button class="btn" onclick="compartilhar()">Compartilhar apresentação</button> <button class="btn wa" onclick="compartilharWhats()">Enviar no WhatsApp</button> <button class="btn" onclick="copiarLink()">Copiar link</button><br><br><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/5547992011013?text=Fala%2C%20Renan!%20Vi%20a%20apresenta%C3%A7%C3%A3o%20do%20Open%20Sea%20que%20voc%C3%AA%20preparou%20pra%20mim.">Chamar o Renan no WhatsApp</a></div>
 </section>
 </main>
 <div id="zoom" onclick="this.style.display='none'"><img alt="Foto ampliada"></div>
@@ -131,5 +131,15 @@ function gate(state){
 }
 gate(getMemberState());subscribeMember(gate);
 </script>
-<script src="/pwa.js?v=19" defer></script>
+<script>
+const SHARE_URL="https://renanmartinscorretor.com.br/apresentacao/open-sea-gustavo-b9c3fce20313/";
+const SHARE_TXT="Fala, Gustavo! Como você me pediu, preparei essa apresentação do Residencial Open Sea pra você. Dá uma olhada com calma e me fala o que achou: ";
+async function compartilhar(){
+  if(navigator.share){try{await navigator.share({title:"Residencial Open Sea — apresentação para o Gustavo",text:SHARE_TXT,url:SHARE_URL});return;}catch(e){if(e.name==="AbortError")return;}}
+  try{await navigator.clipboard.writeText(SHARE_TXT+SHARE_URL);alert("Link copiado! É só colar no WhatsApp do Gustavo.");}
+  catch(e){window.open("https://wa.me/?text="+encodeURIComponent(SHARE_TXT+SHARE_URL),"_blank");}
+}
+function compartilharWhats(){window.open("https://wa.me/?text="+encodeURIComponent(SHARE_TXT+SHARE_URL),"_blank");}
+function copiarLink(){navigator.clipboard.writeText(SHARE_URL).then(()=>alert("Link copiado!"));}
+</script><script src="/pwa.js?v=20" defer></script>
 </body></html>
