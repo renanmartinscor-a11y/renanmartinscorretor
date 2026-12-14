@@ -711,3 +711,18 @@ fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /corretores/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 console.log("Páginas geradas:", gerados.length, "| URLs no sitemap:", urls.length);
+
+// ---------- 8. Páginas protegidas: nunca apagar ----------
+// Apresentação Open Sea para o Gustavo: link aberto para quem tem o link,
+// pedido do Renan para manter online. Se sumir, a sincronização falha aqui
+// e nada é publicado (a etapa de publicar só roda se este script passar).
+for (const rel of [
+  "corretores/open-sea-gustavo-b9c3fce20313/index.html",
+  "corretores/apresentacao-open-sea-gustavo/index.html",
+]) {
+  const p = path.join(ROOT, rel);
+  if (!fs.existsSync(p) || fs.statSync(p).size < 10000) {
+    throw new Error("Página protegida sumiu, sincronização interrompida: " + rel);
+  }
+}
+console.log("Páginas protegidas conferidas: apresentação Open Sea do Gustavo online.");
