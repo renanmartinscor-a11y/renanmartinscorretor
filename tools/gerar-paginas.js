@@ -617,7 +617,7 @@ document.addEventListener("click",function(e){if(!e.target.closest("#menu")&&!e.
 }
 
 
-// ---------- 6g. Série Coberturas: Episódio 2 (vídeo em /midia/serie-coberturas/ep2-video-1..6.js) ----------
+// ---------- 6g. Série Coberturas: Episódio 2 (embed YouTube po24-72gqYA, mesmo padrão do Ep1) ----------
 {
   const p = path.join(ROOT, "index.html");
   let h = fs.readFileSync(p, "utf8");
@@ -678,43 +678,26 @@ document.addEventListener("click",function(e){if(!e.target.closest("#menu")&&!e.
     h = h.replace('<strong id="serieModalTitle">Episódio 1 · Ocean Beach 501</strong>',
       '<strong id="serieModalTitle">Episódio 2 · Cobertura com terraço privativo</strong>');
     h = h.replace('<button class="serie-ep-btn on" type="button" data-serie-episode data-video-id="6A9VMvX-IRk"',
-      `<button class="serie-ep-btn on" type="button" data-serie-episode data-video-src="/midia/serie-coberturas/ep2-video-" data-title="Episódio 2 · Cobertura com terraço privativo">
+      `<button class="serie-ep-btn on" type="button" data-serie-episode data-video-id="po24-72gqYA" data-title="Episódio 2 · Cobertura com terraço privativo">
             <img src="${CAPA2}" alt="" loading="lazy">
             <span><small>Episódio 2</small><b>Cobertura · 94 m² + 90 m² de terraço · R$ 1.600.000</b></span>
           </button>
           <button class="serie-ep-btn" type="button" data-serie-episode data-video-id="6A9VMvX-IRk"`);
-    // Player: aceita vídeo próprio (base64 sob demanda) além do YouTube
+    // Player: YouTube para os dois episódios (Ep2 em qualidade máxima via embed)
     h = h.replace(/function play\(btn\)\{[\s\S]*?\n    \}/,
       `function play(btn){
       episodes.forEach(function(b){b.classList.toggle('on',b===btn);});
       title.textContent=btn.getAttribute('data-title');
       var stage=player.parentNode;
-      if(btn.getAttribute('data-video-src')){
-        stage.innerHTML='<video id="seriePlayer" controls autoplay playsinline style="width:100%;height:100%;background:#000"></video>';
-        player=stage.querySelector('video');
-        if(window.__ep2Url){player.src=window.__ep2Url;player.play().catch(function(){});}
-        else{
-          var base=btn.getAttribute('data-video-src'),parts=[];
-          for(var k=1;k<=6;k++)parts.push(fetch(base+k+'.js').then(function(r){return r.text();}));
-          Promise.all(parts).then(function(ts){
-            var b64=ts.map(function(t){var m=t.match(/"([A-Za-z0-9+/=]+)"/);return m?m[1]:'';}).join('');
-            var bin=atob(b64),bytes=new Uint8Array(bin.length);
-            for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-            window.__ep2Url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
-            if(player.tagName==='VIDEO'){player.src=window.__ep2Url;player.play().catch(function(){});}
-          }).catch(function(){});
-        }
-      }else{
-        stage.innerHTML='<iframe id="seriePlayer" title="Vídeo da série" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
-        player=stage.querySelector('iframe');
-        player.src='https://www.youtube-nocookie.com/embed/'+btn.getAttribute('data-video-id')+'?autoplay=1&rel=0';
-      }
+      stage.innerHTML='<iframe id="seriePlayer" title="Vídeo da série" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+      player=stage.querySelector('iframe');
+      player.src='https://www.youtube-nocookie.com/embed/'+btn.getAttribute('data-video-id')+'?autoplay=1&rel=0&vq=hd1080';
     }`);
     h = h.replace("function open(){", "function open(btn){")
       .replace("play(modal.querySelector('[data-serie-episode].on')||episodes[0]);", "play(btn||modal.querySelector('[data-serie-episode].on')||episodes[0]);");
     h = h.replace("document.querySelectorAll('[data-serie-open]').forEach(function(b){b.addEventListener('click',open);});",
-      `document.querySelectorAll('[data-serie-open]').forEach(function(b){b.addEventListener('click',function(){open(modal.querySelector('[data-video-id]'));});});
-    document.querySelectorAll('[data-serie-open-ep2]').forEach(function(b){b.addEventListener('click',function(){open(modal.querySelector('[data-video-src]'));});});`);
+      `document.querySelectorAll('[data-serie-open]').forEach(function(b){b.addEventListener('click',function(){open(modal.querySelector('[data-video-id="6A9VMvX-IRk"]'));});});
+    document.querySelectorAll('[data-serie-open-ep2]').forEach(function(b){b.addEventListener('click',function(){open(modal.querySelector('[data-video-id="po24-72gqYA"]'));});});`);
     fs.writeFileSync(p, h);
     console.log("Série Coberturas: episódio 2 injetado no index.html");
   }
