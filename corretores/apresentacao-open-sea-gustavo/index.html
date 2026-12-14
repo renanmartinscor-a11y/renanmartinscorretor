@@ -132,7 +132,7 @@ function gate(state){
 gate(getMemberState());subscribeMember(gate);
 </script>
 <script>
-const SHARE_URL="https://renanmartinscorretor.com.br/apresentacao/open-sea-gustavo-b9c3fce20313/";
+const SHARE_URL="https://renanmartinscorretor.com.br/corretores/open-sea-gustavo-b9c3fce20313/";
 const SHARE_TXT="Fala, Gustavo! Como você me pediu, preparei essa apresentação do Residencial Open Sea pra você. Dá uma olhada com calma e me fala o que achou: ";
 async function compartilhar(){
   if(navigator.share){try{await navigator.share({title:"Residencial Open Sea — apresentação para o Gustavo",text:SHARE_TXT,url:SHARE_URL});return;}catch(e){if(e.name==="AbortError")return;}}
@@ -141,5 +141,5 @@ async function compartilhar(){
 }
 function compartilharWhats(){window.open("https://wa.me/?text="+encodeURIComponent(SHARE_TXT+SHARE_URL),"_blank");}
 function copiarLink(){navigator.clipboard.writeText(SHARE_URL).then(()=>alert("Link copiado!"));}
-</script><script src="/pwa.js?v=20" defer></script>
+</script><script src="/pwa.js?v=22" defer></script>
 </body></html>
