@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizado": "2026-12-14T17:13:49.146Z",
+ "atualizado": "2026-12-15T14:30:24.080Z",
  "fonte": "https://cleversonimoveis.com.br",
  "imoveis": [
   {
@@ -2921,6 +2921,72 @@
    "capa": "/fotos/terreno-com-casa-no-centro-da-cidade/capa.jpg"
   },
   {
+   "slug": "treviso",
+   "id": "treviso",
+   "nome": "Treviso",
+   "descricao": "\nEDIFÍCIO TREVISO\n\n\nLocalização: Itapoá/SC\n \nConceito: \"Treviso, mais que um lar, um novo estilo de vida\"\n\n\nCaracterísticas Principais\n\n\nO Edifício Treviso oferece verdadeiras casas suspensas com plantas flexíveis e amplos terraços. Um conceito inovador que une a sensação de morar em casa com a segurança e comodidade de um condomínio completo.\n\n\nTipologias\n\n\nApartamentos Tipo\n\n\n•Final 01: 87,34m² | 1 suíte + 2 demi-suítes\n\n\n•Final 02: 95,55m² | 3 suítes\n\n\n•Final 03: 80,32m² | 2 suítes\n\n\n•Final 04: 98,61m² | 1 suíte + 2 demi-suítes\n\n\nApartamento Garden\n\n\n•Final 03: 83,45m² | 2 suítes\n\n\nCoberturas Duplex\n\n\n•Final 01: 161,40m² + terraço 27,02m² | 2 suítes + 2 demis | 2 vagas\n\n\n•Final 02: 167,80m² + terraço 25,00m² | 2 suítes + 2 demis | 2 vagas\n\n\n•Final 03: 135,66m² + terraço 23,82m² | 3 suítes | 2 vagas\n\n\n•Final 04: 165,92m² + terraço 29,64m² | 2 suítes + 2 demis | 2 vagas\n\n\nÁreas Comuns\n\n\nAcademia equipada com parede verde, Espaço Zen, Sala de Jogos, Coworking, Salão de Festas, Piscina, Lounge Externo e Brinquedoteca completa.\n\n\nDiferenciais do Apartamento\n\n\n•Plantas flexíveis\n\n\n•Piso em porcelanato\n\n\n•Lavabo\n\n\n•Infraestrutura para ar-condicionado e aquecedor a gás\n\n\n•Sacada com churrasqueira a carvão\n\n\n•Forro de gesso\n\n\n•Tomada USB\n\n\n•Fechadura digital\n\n\nDiferenciais do Condomínio\n\n\n•Áreas comuns mobiliadas, decoradas e equipadas\n\n\n•Academia com equipamentos montados\n\n\n•Fachada 100% revestida\n\n\n•Infraestrutura para carregamento veicular\n\n\n•Sistema de reuso de água da chuva\n\n\nConstrutora: Zanardi Construtora e Incorporadora\n \nMatrícula: 45.030 - R.I. Itapoá\n",
+   "preco": 829000,
+   "quartos": 2,
+   "banheiros": 3,
+   "endereco": "R. Mariana Michels Borges 148",
+   "cidade": "Itapoá",
+   "bairro": "Itapema do Norte",
+   "geo": null,
+   "comodidades": [
+    "Garagem"
+   ],
+   "publicado": "2025-10-19T09:38:39-03:00",
+   "campos": {
+    "Referência": "116",
+    "Tipo de Imóvel": "Residencial » Apartamento",
+    "Estágio do Imóvel": "Alvenaria (55%)",
+    "Quartos": "2 (sendo 2 suítes)",
+    "Banheiros": "3",
+    "Vaga": "1",
+    "Construtora": "Zanardi",
+    "Data de Entrega": "Novembro/2027",
+    "Distância do Mar (m)": "120",
+    "Apartamentos por Andar": "4",
+    "Andares por Torre/Bloco": "7",
+    "Quantidade de Torres/Blocos": "1",
+    "Área Útil": "80 m²",
+    "Última atualização do imóvel": "19/10/2025 09:38:39",
+    "Endereço": "R. Mariana Michels Borges , N°: 148 , Treviso",
+    "Bairro": "Itapema do Norte",
+    "Cidade": "Itapoá",
+    "Estado": "Santa Catarina, Brasil"
+   },
+   "fotosOrigem": [
+    "https://img.apresenta.me/M7UtVksvyNIzNjBKsUxLTkoxSbMwi89JLMhMzsssKtA3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl6xgZGKZZpyUkpJmkWZvE5iQWZyXmZRQX6RsYWRiYmhvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
+    "https://img.apresenta.me/M7EtVksvyNIzNjBKsUxLTkoxSbMwi89JLMhMzsssKtA3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7YtVksvyNIzNjBKsUxLTkoxSbMwi89JLMhMzsssKtA3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/BcFRCoAgDADQ2_wzbc7Sj50lcqIsxKQIr997wmOCJ74nIL9Qx7U4izkWSZlK2I52DpWuzzDoAhKtpnbNTb-ECtHunuUH.jpg",
+    "https://img.apresenta.me/M7QtVksvyNIzNjBKsUxLTkoxSbMwi89JLMhMzsssKtA3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7AtVksvyNIzNjBKsUxLTkoxSbMwi89JLMhMzsssKtA3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLMjdKSU5LTkoxSbMwiy9OTU-MzdQ3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzSTZLTE1LTkoxSbMwiy9OTU-MzdQ3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNKzMDA3NDRISUoxSbMwiy9OTU-MzdQ3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzNEwxMDJISUoxSbMwiy9OTU-MzdQ3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzNTY0MTZISUoxSbMwiy9OTU-MzdQ3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg"
+   ],
+   "fotos": [
+    "/fotos/treviso/01.jpg",
+    "/fotos/treviso/02.jpg",
+    "/fotos/treviso/03.jpg",
+    "/fotos/treviso/04.jpg",
+    "/fotos/treviso/05.jpg",
+    "/fotos/treviso/06.jpg",
+    "/fotos/treviso/07.jpg",
+    "/fotos/treviso/08.jpg",
+    "/fotos/treviso/09.jpg",
+    "/fotos/treviso/10.jpg",
+    "/fotos/treviso/11.jpg",
+    "/fotos/treviso/12.jpg"
+   ],
+   "capa": "/fotos/treviso/capa.jpg"
+  },
+  {
    "slug": "byoma-frentemar",
    "id": "byoma-frentemar",
    "nome": "Byoma FrenteMar",
@@ -2992,72 +3058,6 @@
     "/fotos/byoma-frentemar/16.jpg"
    ],
    "capa": "/fotos/byoma-frentemar/capa.jpg"
-  },
-  {
-   "slug": "treviso",
-   "id": "treviso",
-   "nome": "Treviso",
-   "descricao": "\nEDIFÍCIO TREVISO\n\n\nLocalização: Itapoá/SC\n \nConceito: \"Treviso, mais que um lar, um novo estilo de vida\"\n\n\nCaracterísticas Principais\n\n\nO Edifício Treviso oferece verdadeiras casas suspensas com plantas flexíveis e amplos terraços. Um conceito inovador que une a sensação de morar em casa com a segurança e comodidade de um condomínio completo.\n\n\nTipologias\n\n\nApartamentos Tipo\n\n\n•Final 01: 87,34m² | 1 suíte + 2 demi-suítes\n\n\n•Final 02: 95,55m² | 3 suítes\n\n\n•Final 03: 80,32m² | 2 suítes\n\n\n•Final 04: 98,61m² | 1 suíte + 2 demi-suítes\n\n\nApartamento Garden\n\n\n•Final 03: 83,45m² | 2 suítes\n\n\nCoberturas Duplex\n\n\n•Final 01: 161,40m² + terraço 27,02m² | 2 suítes + 2 demis | 2 vagas\n\n\n•Final 02: 167,80m² + terraço 25,00m² | 2 suítes + 2 demis | 2 vagas\n\n\n•Final 03: 135,66m² + terraço 23,82m² | 3 suítes | 2 vagas\n\n\n•Final 04: 165,92m² + terraço 29,64m² | 2 suítes + 2 demis | 2 vagas\n\n\nÁreas Comuns\n\n\nAcademia equipada com parede verde, Espaço Zen, Sala de Jogos, Coworking, Salão de Festas, Piscina, Lounge Externo e Brinquedoteca completa.\n\n\nDiferenciais do Apartamento\n\n\n•Plantas flexíveis\n\n\n•Piso em porcelanato\n\n\n•Lavabo\n\n\n•Infraestrutura para ar-condicionado e aquecedor a gás\n\n\n•Sacada com churrasqueira a carvão\n\n\n•Forro de gesso\n\n\n•Tomada USB\n\n\n•Fechadura digital\n\n\nDiferenciais do Condomínio\n\n\n•Áreas comuns mobiliadas, decoradas e equipadas\n\n\n•Academia com equipamentos montados\n\n\n•Fachada 100% revestida\n\n\n•Infraestrutura para carregamento veicular\n\n\n•Sistema de reuso de água da chuva\n\n\nConstrutora: Zanardi Construtora e Incorporadora\n \nMatrícula: 45.030 - R.I. Itapoá\n",
-   "preco": 829000,
-   "quartos": 2,
-   "banheiros": 3,
-   "endereco": "R. Mariana Michels Borges 148",
-   "cidade": "Itapoá",
-   "bairro": "Itapema do Norte",
-   "geo": null,
-   "comodidades": [
-    "Garagem"
-   ],
-   "publicado": "2025-10-19T09:38:39-03:00",
-   "campos": {
-    "Referência": "116",
-    "Tipo de Imóvel": "Residencial » Apartamento",
-    "Estágio do Imóvel": "Alvenaria (55%)",
-    "Quartos": "2 (sendo 2 suítes)",
-    "Banheiros": "3",
-    "Vaga": "1",
-    "Construtora": "Zanardi",
-    "Data de Entrega": "Novembro/2027",
-    "Distância do Mar (m)": "120",
-    "Apartamentos por Andar": "4",
-    "Andares por Torre/Bloco": "7",
-    "Quantidade de Torres/Blocos": "1",
-    "Área Útil": "80 m²",
-    "Última atualização do imóvel": "19/10/2025 09:38:39",
-    "Endereço": "R. Mariana Michels Borges , N°: 148 , Treviso",
-    "Bairro": "Itapema do Norte",
-    "Cidade": "Itapoá",
-    "Estado": "Santa Catarina, Brasil"
-   },
-   "fotosOrigem": [
-    "https://img.apresenta.me/M7UtVksvyNIzNjBKsUxLTkoxSbMwi89JLMhMzsssKtA3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl6xgZGKZZpyUkpJmkWZvE5iQWZyXmZRQX6RsYWRiYmhvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
-    "https://img.apresenta.me/M7EtVksvyNIzNjBKsUxLTkoxSbMwi89JLMhMzsssKtA3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7YtVksvyNIzNjBKsUxLTkoxSbMwi89JLMhMzsssKtA3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/BcFRCoAgDADQ2_wzbc7Sj50lcqIsxKQIr997wmOCJ74nIL9Qx7U4izkWSZlK2I52DpWuzzDoAhKtpnbNTb-ECtHunuUH.jpg",
-    "https://img.apresenta.me/M7QtVksvyNIzNjBKsUxLTkoxSbMwi89JLMhMzsssKtA3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7AtVksvyNIzNjBKsUxLTkoxSbMwi89JLMhMzsssKtA3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7UtVksvyNJLMjdKSU5LTkoxSbMwiy9OTU-MzdQ3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7UtVksvyNIzSTZLTE1LTkoxSbMwiy9OTU-MzdQ3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7UtVksvyNKzMDA3NDRISUoxSbMwiy9OTU-MzdQ3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7UtVksvyNIzNEwxMDJISUoxSbMwiy9OTU-MzdQ3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7UtVksvyNIzNTY0MTZISUoxSbMwiy9OTU-MzdQ3MrYwMjEx1E-Py0zJySxNss1UszQwN7VNBgA.jpg"
-   ],
-   "fotos": [
-    "/fotos/treviso/01.jpg",
-    "/fotos/treviso/02.jpg",
-    "/fotos/treviso/03.jpg",
-    "/fotos/treviso/04.jpg",
-    "/fotos/treviso/05.jpg",
-    "/fotos/treviso/06.jpg",
-    "/fotos/treviso/07.jpg",
-    "/fotos/treviso/08.jpg",
-    "/fotos/treviso/09.jpg",
-    "/fotos/treviso/10.jpg",
-    "/fotos/treviso/11.jpg",
-    "/fotos/treviso/12.jpg"
-   ],
-   "capa": "/fotos/treviso/capa.jpg"
   },
   {
    "slug": "apartamento-mobiliado-a-350-metros-do-mar",
