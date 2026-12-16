@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /corretores/
+Disallow: /crm/
 
 Sitemap: https://renanmartinscorretor.com.br/sitemap.xml
