@@ -107,6 +107,7 @@ function render(st) {
   $("#who").textContent = on ? nomeDo(st.member) : "";
   if (on) {
     $("#tabLeads").classList.toggle("hid", emailDo(st.member) !== DONO);
+    const tc = $("#tabContab"); if (tc) tc.classList.toggle("hid", emailDo(st.member) !== DONO);
     if (emailDo(st.member) === DONO && PED === null) setTimeout(carregarPedidos, 800);
     if (emailDo(st.member) === DONO) try { localStorage.setItem("rm_dono", "1"); } catch (e) {} // seus próprios acessos não entram no contador
     if (!perfilCarregado) { perfilCarregado = true; carregarPerfil(st.member); }
@@ -118,6 +119,7 @@ render(getMemberState());
 
 /* ---------------- abas ---------------- */
 $$("#tabs button[data-t]").forEach((b) => b.addEventListener("click", () => { abrirAba(b.dataset.t); menu(false); }));
+{ const tc = $("#tabContab"); if (tc) tc.addEventListener("click", () => { location.href = "/corretores/contabilidade/"; }); }
 function menu(abrir) { $("#tabs").classList.toggle("hid", !abrir); $("#mBtn").setAttribute("aria-expanded", abrir ? "true" : "false"); }
 $("#mBtn").addEventListener("click", (ev) => { ev.stopPropagation(); menu($("#tabs").classList.contains("hid")); });
 document.addEventListener("click", (ev) => { if (!ev.target.closest("#tabs")) menu(false); });

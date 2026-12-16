@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contabilidade · Renan Martins</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0B2545">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0B2545;--azul2:#123A6B;--verde:#22C55E;--verde2:#16A34A;--bg:#EEF4F8;--t:#16232E;--m:#5B6B78;--l:#D8E2EA;--red:#B42318;--amber:#B54708}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--t);font-size:15px}
+header{background:linear-gradient(120deg,var(--azul),var(--azul2));color:#fff;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header .tt{font-size:22px;font-weight:800}header .sp{flex:1}.who{font-size:13px;opacity:.85}
+.joca{width:44px;height:44px;border-radius:50%;background:var(--verde);display:grid;place-items:center;font-size:24px;flex:none}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:700 14px Inter,sans-serif;cursor:pointer;background:var(--verde);color:#06280F;text-decoration:none;display:inline-block}
+.btn.o{background:#fff;border:1px solid var(--l);color:var(--azul)}.btn.dark{background:var(--azul);color:#fff}.btn.wa{background:#1F7A3D;color:#fff}.btn.s{padding:7px 11px;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:20px 14px 70px}
+.card{background:#fff;border:1px solid var(--l);border-radius:16px;padding:20px;margin-bottom:16px}
+h1,h2{margin:0 0 .4em;color:var(--azul)} .muted{color:var(--m)} .err{color:var(--red);font-weight:600}.ok{color:var(--verde2);font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--l);background:#fff;padding:10px 16px;border-radius:999px;cursor:pointer;font:700 14px Inter}
+.tabs button.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--l);border-top:5px solid var(--verde);border-radius:14px;padding:16px}
+.kpi b{font-size:26px;display:block;color:var(--azul)}.kpi span{color:var(--m);font-size:13px;font-weight:600}
+label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--l);border-radius:9px;font:inherit;background:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--l);border-radius:12px;padding:13px 15px;margin-bottom:10px;background:#fff;flex-wrap:wrap}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:#E8F7EE;color:#166534}
+.tag.pend{background:#FEF3E2;color:var(--amber)}.tag.atras{background:#FDECEA;color:var(--red)}
+.hidden{display:none!important}details{border:1px solid var(--l);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:#fff}
+summary{cursor:pointer;font-weight:700;color:var(--azul)}
+.master{background:#E8F7EE;border:1px solid #B7E4C7;border-radius:12px;padding:14px 16px;font-weight:700;color:#166534}
+@media(max-width:640px){header .tt{font-size:19px}.kpi b{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="joca" aria-hidden="true">🦜</span>
+  <span class="tt">Contabilidade</span>
+  <span class="sp"></span>
+  <span class="who" id="who"></span>
+  <a class="btn s o" href="/corretores/">Área do Corretor</a>
+  <a class="btn s o" href="/crm/">CRM</a>
+</header>
+<main>
+  <div id="gate" class="card"><h1>Carregando…</h1><p class="muted">Confirmando seu acesso de dono.</p></div>
+
+  <div id="app" class="hidden">
+    <div class="tabs" id="tabs">
+      <button data-t="inicio" class="on">Início</button>
+      <button data-t="mes">Mês</button>
+      <button data-t="guias">Guias / Agenda</button>
+      <button data-t="impostos">Impostos / Notas</button>
+      <button data-t="docs">Documentos</button>
+      <button data-t="cadastro">Meu cadastro</button>
+    </div>
+    <p id="status" class="muted"></p>
+
+    <section data-p="inicio">
+      <div class="kpis" id="kpis"></div>
+      <div class="card"><h2>O que fazer agora</h2><div id="agora"></div></div>
+    </section>
+
+    <section data-p="mes" class="hidden">
+      <div class="card">
+        <h2>Mês</h2>
+        <p class="muted">Lance o que entrou e saiu. O DAS é uma estimativa do Simples Nacional, Anexo III — o valor oficial sai na guia emitida.</p>
+        <div class="row">
+          <div><label>Mês</label><input type="month" id="mesSel"></div>
+          <div><label>Receita dos últimos 12 meses (R$)</label><input type="number" step="0.01" min="0" id="rbt12" placeholder="Ex.: 240000"></div>
+        </div>
+        <div class="kpis" style="margin-top:16px" id="mesKpis"></div>
+        <h2 style="margin-top:10px">Novo lançamento</h2>
+        <div class="row">
+          <div><label>Tipo</label><select id="lTipo"><option value="receita">Receita (entrou)</option><option value="despesa">Despesa (saiu)</option><option value="prolabore">Pró-labore</option></select></div>
+          <div><label>Descrição</label><input id="lDesc" placeholder="Ex.: comissão venda ap. 302"></div>
+          <div><label>Valor (R$)</label><input type="number" step="0.01" min="0" id="lValor"></div>
+          <div><label>Data</label><input type="date" id="lData"></div>
+        </div>
+        <p><button class="btn" id="lAdd" type="button">Adicionar lançamento</button></p>
+        <div id="lancamentos"></div>
+      </div>
+    </section>
+
+    <section data-p="guias" class="hidden">
+      <div class="card">
+        <h2>Guias / Agenda</h2>
+        <p class="muted">Vencimentos do mês escolhido. Marque quando pagar; o botão de WhatsApp monta o lembrete pronto para você.</p>
+        <div id="guias"></div>
+        <h2 style="margin-top:18px">Nova guia ou compromisso</h2>
+        <div class="row">
+          <div><label>Nome</label><input id="gNome" placeholder="Ex.: DAS, INSS, alvará"></div>
+          <div><label>Vencimento</label><input type="date" id="gData"></div>
+          <div><label>Valor (R$, se souber)</label><input type="number" step="0.01" min="0" id="gValor"></div>
+        </div>
+        <p><button class="btn" id="gAdd" type="button">Adicionar</button></p>
+      </div>
+    </section>
+
+    <section data-p="impostos" class="hidden">
+      <div class="card">
+        <h2>Impostos / Notas</h2>
+        <div id="impostosResumo"></div>
+        <details><summary>Emitir nota fiscal (NFS-e)</summary>
+          <p class="muted">1. Entre no portal da prefeitura de Itapoá com o cadastro da empresa.<br>2. Escolha “Emitir NFS-e”, informe o cliente, o serviço de corretagem e o valor.<br>3. Confira o valor antes de confirmar e guarde o PDF da nota aqui nos Documentos.<br>Se travar em alguma tela, me chame no chat que eu te guio passo a passo.</p>
+        </details>
+        <details><summary>Pagar o DAS do Simples</summary>
+          <p class="muted">1. Veja o valor estimado na aba Mês.<br>2. A guia oficial é emitida no PGDAS-D (portal do Simples Nacional) ou pela contabilidade.<br>3. Pague até o dia 20 e marque como paga na aba Guias / Agenda.</p>
+        </details>
+        <details><summary>Imposto de renda (IRPF)</summary>
+          <p class="muted">Durante o ano, lance receitas, despesas e pró-labore na aba Mês. Na época da declaração, esses números já chegam organizados e eu te peço só o que faltar (informes de banco, bens, dependentes).</p>
+        </details>
+        <h2 style="margin-top:18px">Notas emitidas</h2>
+        <div class="row">
+          <div><label>Cliente</label><input id="nCliente"></div>
+          <div><label>Valor (R$)</label><input type="number" step="0.01" min="0" id="nValor"></div>
+          <div><label>Data</label><input type="date" id="nData"></div>
+        </div>
+        <p><button class="btn" id="nAdd" type="button">Registrar nota</button></p>
+        <div id="notas"></div>
+      </div>
+    </section>
+
+    <section data-p="docs" class="hidden">
+      <div class="card">
+        <h2>Documentos</h2>
+        <p class="muted">Marque o que já está separado. Cada item tem o passo a passo de como conseguir.</p>
+        <div id="docs"></div>
+      </div>
+    </section>
+
+    <section data-p="cadastro" class="hidden">
+      <div class="card">
+        <h2>Meu cadastro</h2>
+        <p class="master">Plano Master ativo — tudo liberado, sem limite e sem cobrança.</p>
+        <div class="row">
+          <div><label>Nome</label><input id="cNome"></div>
+          <div><label>E-mail (vinculado)</label><input id="cEmail" readonly></div>
+          <div><label>WhatsApp</label><input id="cWpp"></div>
+          <div><label>Profissão</label><input id="cProf"></div>
+          <div><label>CRECI</label><input id="cCreci"></div>
+          <div><label>Imobiliária</label><input id="cImob"></div>
+          <div><label>Cidade/UF</label><input id="cCidade"></div>
+          <div><label>Empresa / CNPJ (quando tiver)</label><input id="cEmpresa" placeholder="Nome da empresa e CNPJ"></div>
+        </div>
+        <p><button class="btn" id="cSalvar" type="button">Salvar meu cadastro</button></p>
+        <p class="muted">Seu cadastro fica separado do resto do app, vinculado ao seu e-mail. Dados sensíveis (CPF, endereço completo, senha) não ficam nesta página.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import { subscribeMember, getMemberState } from "/js/wix/member-store.js";
+import { wixRequest } from "/js/wix/client.js";
+
+const DONOS = ["renanmartinscor@gmail.com", "renanmartinscor@renanmartinscorretor.com.br"];
+const COL = "CrmRenan"; // mesma coleção restrita do CRM (só o dono lê/escreve); registro separado por tipo
+const CHAVE = "contabilidade:renan";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>\"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const emailDo = (m) => (m?.loginEmail || m?.contact?.emails?.[0] || m?.email || "").toLowerCase();
+const brl = (v) => (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const hojeISO = () => new Date().toISOString().slice(0, 10);
+const mesAtual = () => hojeISO().slice(0, 7);
+
+const PADRAO = {
+  cadastro: { nome: "Renan Martins", email: "renanmartinscor@gmail.com", wpp: "+55 47 99201-1013", prof: "Corretor de imóveis", creci: "77906F", imob: "Cleverson Imóveis", cidade: "Itapoá/SC", empresa: "" },
+  rbt12: 0,
+  lancamentos: [],
+  guiasExtras: [],
+  guiasPagas: {},
+  notas: [],
+  docsFeitos: {}
+};
+let S = structuredClone(PADRAO);
+let registroId = null, carregou = false;
+
+const DOCS = [
+  ["rg-cpf", "RG e CPF", "Foto legível dos dois lados. Se não tiver o RG em mãos, a CNH serve no lugar."],
+  ["endereco", "Comprovante de endereço", "Conta de luz, água ou internet recente, no seu nome ou com declaração de residência."],
+  ["cnpj", "Cartão CNPJ e contrato social", "Baixe o cartão CNPJ no site da Receita Federal com o número do CNPJ; o contrato social vem da Junta Comercial ou da contabilidade."],
+  ["alvara", "Alvará / inscrição municipal", "Emitido pela Prefeitura de Itapoá. Sem ele, a emissão de nota pode travar."],
+  ["creci-jur", "CRECI jurídico da empresa", "Registro da empresa no CRECI-SC, necessário para corretagem como pessoa jurídica."],
+  ["banco", "Conta PJ e extrato", "Extrato mensal da conta da empresa ajuda a fechar o mês sem faltar lançamento."],
+  ["notas", "Notas fiscais emitidas", "Guarde o PDF de cada NFS-e emitida; registre também na aba Impostos / Notas."],
+  ["guias-pagas", "Comprovantes das guias pagas", "DAS, INSS e demais guias: guarde o comprovante de cada pagamento."]
+];
+
+function status(txt, cls) { const el = $("#status"); el.textContent = txt || ""; el.className = cls || "muted"; }
+
+async function carregar() {
+  status("Carregando seus dados…");
+  const r = await wixRequest("/wix-data/v2/items/query", { body: { dataCollectionId: COL, query: { filter: { chave: { $eq: CHAVE } }, paging: { limit: 5 } } } });
+  const item = (r.dataItems || [])[0];
+  if (item) {
+    registroId = item.id || item.data?._id;
+    try { S = { ...structuredClone(PADRAO), ...JSON.parse(item.data.texto || "{}") }; } catch { S = structuredClone(PADRAO); }
+    S.cadastro = { ...PADRAO.cadastro, ...(S.cadastro || {}) };
+  }
+  $("#mesSel").value = mesAtual();
+  $("#lData").value = hojeISO(); $("#nData").value = hojeISO(); $("#gData").value = hojeISO();
+  $("#rbt12").value = S.rbt12 || "";
+  render();
+  status("Pronto. Seus dados ficam salvos na sua área restrita.", "ok");
+}
+
+async function salvar(msg) {
+  const data = { title: "Contabilidade do Renan", tipo: "contabilidade", chave: CHAVE, texto: JSON.stringify(S), ultimaAtividade: new Date().toISOString(), etapa: "", telefone: "", email: S.cadastro.email, cidade: S.cadastro.cidade, origem: "Contabilidade", interesse: "", prioridade: "normal", valorEsperado: 0, previsao: "", etiquetas: "", observacoes: "", conversa: "[]", tarefas: "[]", historico: "[]", aguardando: false, emAtendimento: false, pontuacao: 0, aprovado: true, ordem: 0 };
+  if (registroId) {
+    await wixRequest(`/wix-data/v2/items/${registroId}`, { method: "PUT", body: { dataCollectionId: COL, dataItem: { id: registroId, data } } });
+  } else {
+    const r = await wixRequest("/wix-data/v2/items", { body: { dataCollectionId: COL, dataItem: { data } } });
+    registroId = r.dataItem?.id;
+  }
+  if (msg) status(msg, "ok");
+}
+
+/* DAS estimado — Simples Nacional, Anexo III */
+function dasEstimado(receitaMes, rbt12) {
+  if (!receitaMes) return 0;
+  const base = rbt12 > 0 ? rbt12 : receitaMes * 12;
+  const faixas = [[180000, .06, 0], [360000, .112, 9360], [720000, .135, 17640], [1800000, .16, 35640], [3600000, .21, 125640], [4800000, .33, 648000]];
+  const f = faixas.find(x => base <= x[0]) || faixas[faixas.length - 1];
+  const efetiva = Math.max(0, (base * f[1] - f[2]) / base);
+  return receitaMes * efetiva;
+}
+
+function doMes(mes) { return S.lancamentos.filter(l => (l.data || "").startsWith(mes)); }
+function somar(lista, tipo) { return lista.filter(l => l.tipo === tipo).reduce((a, l) => a + (Number(l.valor) || 0), 0); }
+
+function guiasDoMes(mes) {
+  const [ano, m] = mes.split("-").map(Number);
+  const lanc = doMes(mes);
+  const receita = somar(lanc, "receita"), prolabore = somar(lanc, "prolabore");
+  const venc = (dia) => `${ano}-${String(m).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
+  const lista = [
+    { id: `das-${mes}`, nome: "DAS do Simples Nacional", data: venc(20), valor: dasEstimado(receita, Number(S.rbt12) || 0), nota: "valor estimado pelo Anexo III" },
+    { id: `esocial-${mes}`, nome: "eSocial / folha (se tiver pró-labore ou funcionário)", data: venc(15), valor: 0, nota: "conferir se há folha no mês" },
+    { id: `inss-${mes}`, nome: "INSS do pró-labore", data: venc(20), valor: prolabore ? prolabore * 0.11 : 0, nota: "estimativa de 11% do pró-labore" }
+  ];
+  for (const g of S.guiasExtras.filter(g => (g.data || "").startsWith(mes))) lista.push(g);
+  return lista.sort((a, b) => a.data.localeCompare(b.data));
+}
+
+function tagGuia(g) {
+  if (S.guiasPagas[g.id]) return '<span class="tag">paga</span>';
+  if (g.data < hojeISO()) return '<span class="tag atras">vencida</span>';
+  return '<span class="tag pend">a pagar</span>';
+}
+const dataBR = (iso) => iso ? iso.split("-").reverse().join("/") : "";
+
+function render() {
+  const mes = $("#mesSel").value || mesAtual();
+  const lanc = doMes(mes);
+  const receita = somar(lanc, "receita"), despesa = somar(lanc, "despesa"), prolabore = somar(lanc, "prolabore");
+  const das = dasEstimado(receita, Number(S.rbt12) || 0);
+  const guias = guiasDoMes(mes);
+  const abertas = guias.filter(g => !S.guiasPagas[g.id]);
+  const prox = abertas[0];
+  const tudoCerto = abertas.every(g => g.data >= hojeISO());
+
+  $("#kpis").innerHTML = `
+    <div class="kpi"><span>O que fazer agora</span><b style="font-size:19px">${prox ? esc(prox.nome) : "Nada pendente"}</b><span>${prox ? "vence em " + dataBR(prox.data) : "todas as guias do mês estão pagas"}</span></div>
+    <div class="kpi"><span>Quanto pagar (estimado)</span><b>${brl(abertas.reduce((a, g) => a + (Number(g.valor) || 0), 0))}</b><span>guias abertas do mês</span></div>
+    <div class="kpi"><span>Está tudo certo?</span><b style="font-size:19px">${tudoCerto ? "Sim ✅" : "Tem guia vencida ⚠️"}</b><span>${abertas.length} guia(s) em aberto</span></div>
+    <div class="kpi"><span>Receita do mês</span><b>${brl(receita)}</b><span>DAS estimado: ${brl(das)}</span></div>`;
+
+  $("#agora").innerHTML = abertas.length
+    ? abertas.map(g => `<div class="item"><div><b>${esc(g.nome)}</b> ${tagGuia(g)}<div class="muted">Vence em ${dataBR(g.data)}${g.valor ? " · " + brl(g.valor) : ""}${g.nota ? " · " + esc(g.nota) : ""}</div></div>
+      <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" data-pagar="${esc(g.id)}" type="button">Marcar paga</button>
+      <a class="btn s wa" target="_blank" rel="noopener" href="https://wa.me/${S.cadastro.wpp.replace(/\D/g, "")}?text=${encodeURIComponent(`Lembrete Contabilidade: ${g.nome} vence em ${dataBR(g.data)}${g.valor ? ", valor estimado " + brl(g.valor) : ""}.`)}">Lembrete WhatsApp</a></span></div>`).join("")
+    : '<p class="ok">Nenhuma guia em aberto neste mês. 🎉</p>';
+
+  $("#mesKpis").innerHTML = `
+    <div class="kpi"><span>Receita</span><b>${brl(receita)}</b></div>
+    <div class="kpi"><span>Despesas</span><b>${brl(despesa)}</b></div>
+    <div class="kpi"><span>Pró-labore</span><b>${brl(prolabore)}</b></div>
+    <div class="kpi"><span>DAS estimado (Anexo III)</span><b>${brl(das)}</b><span>${Number(S.rbt12) > 0 ? "pela receita de 12 meses informada" : "estimativa anualizando o mês; informe os 12 meses para ficar exato"}</span></div>`;
+
+  const nomes = { receita: "Receita", despesa: "Despesa", prolabore: "Pró-labore" };
+  $("#lancamentos").innerHTML = lanc.length
+    ? [...lanc].sort((a, b) => b.data.localeCompare(a.data)).map(l => `<div class="item"><div><b>${esc(l.descricao || nomes[l.tipo])}</b><div class="muted">${nomes[l.tipo]} · ${dataBR(l.data)}</div></div><span style="display:flex;gap:8px;align-items:center"><b>${brl(l.valor)}</b><button class="btn s o" data-excluir-lanc="${esc(l.id)}" type="button">Excluir</button></span></div>`).join("")
+    : '<p class="muted">Nenhum lançamento neste mês ainda. Adicione o primeiro acima.</p>';
+
+  $("#guias").innerHTML = guias.map(g => `<div class="item"><div><b>${esc(g.nome)}</b> ${tagGuia(g)}<div class="muted">Vencimento ${dataBR(g.data)}${g.valor ? " · " + brl(g.valor) : ""}${g.nota ? " · " + esc(g.nota) : ""}</div></div>
+    <span style="display:flex;gap:8px;flex-wrap:wrap">
+    ${S.guiasPagas[g.id] ? `<button class="btn s o" data-despagar="${esc(g.id)}" type="button">Desmarcar</button>` : `<button class="btn s" data-pagar="${esc(g.id)}" type="button">Marcar paga</button>`}
+    <a class="btn s wa" target="_blank" rel="noopener" href="https://wa.me/${S.cadastro.wpp.replace(/\D/g, "")}?text=${encodeURIComponent(`Lembrete Contabilidade: ${g.nome} vence em ${dataBR(g.data)}${g.valor ? ", valor estimado " + brl(g.valor) : ""}.`)}">Lembrete WhatsApp</a>
+    </span></div>`).join("");
+
+  $("#impostosResumo").innerHTML = `<div class="kpis">
+    <div class="kpi"><span>DAS estimado do mês</span><b>${brl(das)}</b><span>vence dia 20</span></div>
+    <div class="kpi"><span>INSS do pró-labore (estimado)</span><b>${brl(prolabore * 0.11)}</b><span>11% do pró-labore lançado</span></div>
+    <div class="kpi"><span>Notas registradas no mês</span><b>${S.notas.filter(n => (n.data || "").startsWith(mes)).length}</b><span>${brl(S.notas.filter(n => (n.data || "").startsWith(mes)).reduce((a, n) => a + (Number(n.valor) || 0), 0))}</span></div>
+  </div>`;
+
+  $("#notas").innerHTML = S.notas.length
+    ? [...S.notas].sort((a, b) => b.data.localeCompare(a.data)).map(n => `<div class="item"><div><b>${esc(n.cliente || "Nota")}</b><div class="muted">${dataBR(n.data)}</div></div><b>${brl(n.valor)}</b></div>`).join("")
+    : '<p class="muted">Nenhuma nota registrada ainda.</p>';
+
+  $("#docs").innerHTML = DOCS.map(([id, nome, como]) => `<details><summary><label style="display:inline;color:inherit;font-size:15px;margin:0"><input type="checkbox" data-doc="${id}" ${S.docsFeitos[id] ? "checked" : ""} style="width:auto;margin-right:8px">${esc(nome)}</label></summary><p class="muted">${esc(como)}</p></details>`).join("");
+
+  const c = S.cadastro;
+  $("#cNome").value = c.nome || ""; $("#cEmail").value = c.email || ""; $("#cWpp").value = c.wpp || "";
+  $("#cProf").value = c.prof || ""; $("#cCreci").value = c.creci || ""; $("#cImob").value = c.imob || "";
+  $("#cCidade").value = c.cidade || ""; $("#cEmpresa").value = c.empresa || "";
+
+  document.querySelectorAll("[data-pagar]").forEach(b => b.addEventListener("click", async () => { S.guiasPagas[b.dataset.pagar] = hojeISO(); render(); await salvar("Guia marcada como paga."); }));
+  document.querySelectorAll("[data-despagar]").forEach(b => b.addEventListener("click", async () => { delete S.guiasPagas[b.dataset.despagar]; render(); await salvar("Guia voltou para em aberto."); }));
+  document.querySelectorAll("[data-excluir-lanc]").forEach(b => b.addEventListener("click", async () => { S.lancamentos = S.lancamentos.filter(l => l.id !== b.dataset.excluirLanc); render(); await salvar("Lançamento excluído."); }));
+  document.querySelectorAll("[data-doc]").forEach(cb => cb.addEventListener("change", async () => { S.docsFeitos[cb.dataset.doc] = cb.checked; await salvar(cb.checked ? "Documento marcado como separado." : "Documento desmarcado."); }));
+}
+
+document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("[data-p]").forEach(p => p.classList.toggle("hidden", p.dataset.p !== b.dataset.t));
+}));
+$("#mesSel").addEventListener("change", render);
+$("#rbt12").addEventListener("change", async () => { S.rbt12 = Number($("#rbt12").value) || 0; render(); await salvar("Receita de 12 meses salva."); });
+$("#lAdd").addEventListener("click", async () => {
+  const valor = Number($("#lValor").value);
+  if (!valor) { status("Informe o valor do lançamento.", "err"); return; }
+  S.lancamentos.push({ id: "l" + Date.now(), tipo: $("#lTipo").value, descricao: $("#lDesc").value.trim(), valor, data: $("#lData").value || hojeISO() });
+  $("#lDesc").value = ""; $("#lValor").value = "";
+  render(); await salvar("Lançamento adicionado.");
+});
+$("#gAdd").addEventListener("click", async () => {
+  const nome = $("#gNome").value.trim(); if (!nome) { status("Informe o nome da guia.", "err"); return; }
+  S.guiasExtras.push({ id: "g" + Date.now(), nome, data: $("#gData").value || hojeISO(), valor: Number($("#gValor").value) || 0, nota: "" });
+  $("#gNome").value = ""; $("#gValor").value = "";
+  render(); await salvar("Guia adicionada à agenda.");
+});
+$("#nAdd").addEventListener("click", async () => {
+  const valor = Number($("#nValor").value);
+  if (!valor) { status("Informe o valor da nota.", "err"); return; }
+  S.notas.push({ id: "n" + Date.now(), cliente: $("#nCliente").value.trim(), valor, data: $("#nData").value || hojeISO() });
+  $("#nCliente").value = ""; $("#nValor").value = "";
+  render(); await salvar("Nota registrada.");
+});
+$("#cSalvar").addEventListener("click", async () => {
+  S.cadastro = { ...S.cadastro, nome: $("#cNome").value.trim(), wpp: $("#cWpp").value.trim(), prof: $("#cProf").value.trim(), creci: $("#cCreci").value.trim(), imob: $("#cImob").value.trim(), cidade: $("#cCidade").value.trim(), empresa: $("#cEmpresa").value.trim() };
+  render(); await salvar("Meu cadastro salvo.");
+});
+
+function gate(state) {
+  const email = emailDo(state?.member);
+  $("#who").textContent = email || "";
+  if (state?.loading) return;
+  if (DONOS.includes(email)) {
+    $("#gate").classList.add("hidden");
+    $("#app").classList.remove("hidden");
+    if (!carregou) { carregou = true; carregar().catch(e => status("Erro ao carregar: " + (e.message || e), "err")); }
+    return;
+  }
+  $("#app").classList.add("hidden");
+  $("#gate").classList.remove("hidden");
+  $("#gate").innerHTML = `<h1>Acesso restrito</h1>
+    <p>Esta área é exclusiva do Renan. Entre com o login de dono para abrir.</p>
+    <p><a class="btn dark" href="/corretores/">Entrar na Área do Corretor</a></p>`;
+}
+gate(getMemberState());
+subscribeMember(gate);
+</script>
+</body>
+</html>

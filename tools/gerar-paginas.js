@@ -708,7 +708,7 @@ const urls = [SITE + "/", SITE + "/renan-martins/", SITE + "/imoveis/", ...gerad
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n") + `\n</urlset>\n`);
-fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /corretores/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /corretores/\nDisallow: /crm/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 console.log("Páginas geradas:", gerados.length, "| URLs no sitemap:", urls.length);
 
@@ -719,6 +719,7 @@ console.log("Páginas geradas:", gerados.length, "| URLs no sitemap:", urls.leng
 for (const rel of [
   "corretores/open-sea-gustavo-b9c3fce20313/index.html",
   "corretores/apresentacao-open-sea-gustavo/index.html",
+  "corretores/contabilidade/index.html",
 ]) {
   const p = path.join(ROOT, rel);
   if (!fs.existsSync(p) || fs.statSync(p).size < 10000) {
