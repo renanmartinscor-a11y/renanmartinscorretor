@@ -712,9 +712,13 @@ document.addEventListener("click",function(e){if(!e.target.closest("#menu")&&!e.
   const b64p = path.join(ROOT, "tools", "foto-renan-sobre.b64");
   if (fs.existsSync(p) && fs.existsSync(b64p)) {
     let h = fs.readFileSync(p, "utf8");
+    if (h.includes("<!-- foto-renan-sobre -->") && h.includes('style="padding:14px"><!-- foto-renan-sobre -->')) {
+      h = h.replace('style="padding:14px"><!-- foto-renan-sobre -->', 'style="padding:12px;max-width:360px;width:100%;margin:0 auto;justify-self:center"><!-- foto-renan-sobre -->');
+      fs.writeFileSync(p, h); console.log("Foto do Renan redimensionada na seção Quem vai te atender.");
+    }
     if (!h.includes("<!-- foto-renan-sobre -->")) {
       const b64 = fs.readFileSync(b64p, "utf8").trim();
-      const foto = '<div class="logo-panel" style="padding:14px"><!-- foto-renan-sobre --><img src="data:image/jpeg;base64,' + b64 + '" alt="Renan Martins, corretor de imóveis em Itapoá/SC" width="800" height="1000" loading="lazy" style="width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;display:block;border-radius:16px"></div>';
+      const foto = '<div class="logo-panel" style="padding:12px;max-width:360px;width:100%;margin:0 auto;justify-self:center"><!-- foto-renan-sobre --><img src="data:image/jpeg;base64,' + b64 + '" alt="Renan Martins, corretor de imóveis em Itapoá/SC" width="800" height="1000" loading="lazy" style="width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;display:block;border-radius:16px"></div>';
       const antes = h;
       h = h.replace(/<div class="logo-panel"><img src="\/logo\/logo-completo\.png"[^>]*><\/div>/, foto);
       if (h !== antes) { fs.writeFileSync(p, h); console.log("Foto do Renan recolocada na seção Quem vai te atender."); }
