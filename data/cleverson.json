@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizado": "2026-12-15T14:30:24.080Z",
+ "atualizado": "2026-12-16T13:36:19.358Z",
  "fonte": "https://cleversonimoveis.com.br",
  "imoveis": [
   {
@@ -3537,9 +3537,9 @@
    "preco": 980000,
    "quartos": 1,
    "banheiros": 3,
-   "endereco": "1700 537",
+   "endereco": "Rua 1700 João Carlos de Aguiar",
    "cidade": "Itapoá",
-   "bairro": "Princesa",
+   "bairro": "Princesa do Mar",
    "geo": null,
    "comodidades": [],
    "publicado": "2026-07-29T10:10:29-03:00",
@@ -3553,10 +3553,11 @@
     "Distância do Mar (m)": "450",
     "Número do Andar": "2",
     "Área Privada": "209 m²",
-    "Última atualização do imóvel": "15/09/2026 18:27:42",
-    "Endereço": "1700 , N°: 537 , SOBRADO",
-    "Bairro": "Princesa",
-    "Estado": ", Brasil"
+    "Última atualização do imóvel": "15/12/2026 16:10:34",
+    "Endereço": "Rua 1700 João Carlos de Aguiar",
+    "Bairro": "Princesa do Mar",
+    "Cidade": "Itapoá",
+    "Estado": "Santa Catarina, Brasil"
    },
    "fotosOrigem": [
     "https://img.apresenta.me/M7UtVksvyNIzM0kzNTRLTkqzNEs0i89JLMhMzsssKtA3NjS3sDQy0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
