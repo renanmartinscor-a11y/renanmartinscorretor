@@ -137,8 +137,8 @@ td.v,th.v{text-align:right;white-space:nowrap}
           <div><label>CRECI</label><input id="upCreci" required placeholder="Ex.: 12345F"></div></div>
         <label>Crie uma senha</label><input type="password" id="upSenha" minlength="6" required autocomplete="new-password">
         <div id="capBox" style="margin-top:14px;min-height:78px"></div>
-        <p><button class="btn" style="width:100%">Criar cadastro e entrar</button></p>
-        <p class="note">Ferramenta exclusiva para corretores. É preciso ter cadastro para acessar.</p>
+        <p><button class="btn" style="width:100%">Enviar cadastro para aprovação</button></p>
+        <p class="note">Área restrita: só entra quem já é cadastrado ou for aprovado pelo Renan. Cadastro novo fica aguardando aprovação e não acessa a área até ser liberado.</p>
       </form>
       <form id="fCod" class="hid">
         <p>Enviamos um código para o seu e-mail. Digite abaixo:</p>
@@ -146,6 +146,17 @@ td.v,th.v{text-align:right;white-space:nowrap}
         <p><button class="btn" style="width:100%">Confirmar</button></p>
       </form>
       <div id="authMsg"></div>
+    </div>
+  </section>
+
+  <!-- Aguardando aprovação -->
+  <section id="vEspera" class="auth hid">
+    <div class="card">
+      <h2>Aguardando aprovação</h2>
+      <p>Seu cadastro foi recebido, mas a Área do Corretor é restrita: só entra quem já é cadastrado ou for aprovado pelo Renan.</p>
+      <p class="note">Assim que ele aprovar, entre de novo com este e-mail e senha. Se você já foi aprovado, toque em verificar de novo.</p>
+      <p><button class="btn" id="esperaRetry" style="width:100%">Já fui aprovado · verificar de novo</button></p>
+      <p><button class="btn o" id="esperaSair" style="width:100%">Sair</button></p>
     </div>
   </section>
 
@@ -227,7 +238,7 @@ td.v,th.v{text-align:right;white-space:nowrap}
 
       <div class="card dcard">
         <div class="dh"><h3>Corretores cadastrados</h3><button class="btn o s" id="pAtual">Atualizar</button></div>
-        <p class="note" style="margin-top:0">Quem se cadastrou na Área do Corretor entra direto. Se não quiser alguém, clique em Remover: a pessoa perde o acesso.</p>
+        <p class="note" style="margin-top:0">Área restrita a você e a quem já estava cadastrado. Cadastro novo fica <b>aguardando aprovação</b> e só entra depois que você clicar em Aprovar. Remover tira o acesso da pessoa. Cadastro novo aparece nesta lista em até 30 minutos.</p>
         <div id="pList"></div>
       </div>
 
@@ -253,6 +264,6 @@ td.v,th.v{text-align:right;white-space:nowrap}
   </div>
 </div>
 <script src="https://www.google.com/recaptcha/enterprise.js?render=explicit&hl=pt-BR" async defer></script>
-<script type="module" src="/corretores/app.js?v=69e861ef"></script>
+<script type="module" src="/corretores/app.js?v=dfaef671"></script>
 </body>
 </html>

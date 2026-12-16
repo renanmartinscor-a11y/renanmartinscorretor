@@ -750,3 +750,17 @@ for (const rel of [
   }
 }
 console.log("Páginas protegidas conferidas: apresentação Open Sea do Gustavo online.");
+
+// Área do Corretor restrita: dono + já cadastrados + aprovados pelo dono.
+// Se a trava sumir do app.js/index, a sincronização falha e nada é publicado.
+{
+  const appJs = fs.readFileSync(path.join(ROOT, "corretores", "app.js"), "utf8");
+  const idx = fs.readFileSync(path.join(ROOT, "corretores", "index.html"), "utf8");
+  for (const marca of ["CORTE_CADASTRO", "verificarAcesso", "aguardando aprovação"]) {
+    if (!appJs.includes(marca) && !idx.includes(marca)) {
+      throw new Error("Trava da Área do Corretor sumiu, sincronização interrompida: " + marca);
+    }
+  }
+  if (idx.includes("entra direto")) throw new Error("Texto antigo de cadastro direto voltou, sincronização interrompida.");
+  console.log("Área do Corretor restrita conferida: dono, já cadastrados e aprovados.");
+}

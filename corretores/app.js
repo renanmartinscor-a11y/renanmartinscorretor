@@ -5,6 +5,11 @@ import { authOutcome, toLoginResult, registerErrorCode } from "/js/wix/auth-core
 import * as AP from "/js/apres.js?v=61d93dad";
 
 const DONO = "renanmartinscor@gmail.com";
+const DONO_ID = "ad50e81c-50a0-4fc6-9e87-99db4bce5233";
+/* Área restrita (pedido do Renan em 16/12/2026): entra o dono, quem já estava
+   cadastrado antes do corte e quem o dono aprovar na Área do dono.
+   Cadastro novo fica aguardando aprovação, sem ver a área. */
+const CORTE_CADASTRO = "2026-12-16";
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const brl = (v) => (v == null || isNaN(v) ? "—" : Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }));
@@ -60,7 +65,7 @@ async function resultadoAuth(raw) {
   const o = authOutcome(raw);
   if (o.stateToken) estadoCad = o.stateToken;
   if (o.state === "SUCCESS" && o.sessionToken) {
-    msg("Cadastro feito! Entrando…", "ok");
+    msg("Cadastro enviado! Aguardando a aprovação do Renan…", "ok");
     setTokens(await memberTokensForSession(o.sessionToken));
     if (NOVO) { try { await wixRequest("/wix-data/v2/items", { body: { dataCollectionId: "PerfilCorretor", dataItem: { data: NOVO } } }); } catch (e) {} }
     location.reload(); return { state: "SUCCESS" };
@@ -97,10 +102,38 @@ function nomeDo(m) {
   return [c.firstName, c.lastName].filter(Boolean).join(" ") || m?.profile?.nickname || emailDo(m);
 }
 
+let acessoLiberadoPara = null, verificandoAcesso = null;
+async function verificarAcesso(member) {
+  if (verificandoAcesso === member.id) return;
+  verificandoAcesso = member.id;
+  let ok = !!(member.memberSince && member.memberSince < CORTE_CADASTRO);
+  if (!ok) {
+    try {
+      const r = await wixRequest("/wix-data/v2/items/query", { body: { dataCollectionId: "DecisoesAcesso", query: { filter: { memberId: { $eq: member.id } }, paging: { limit: 50 } } } });
+      const decisoes = (r.dataItems || []).map((x) => x.data).filter((d) => d._owner === DONO_ID)
+        .sort((a, b) => String(a._createdDate).localeCompare(String(b._createdDate)));
+      ok = decisoes.length > 0 && decisoes[decisoes.length - 1].title === "aprovar";
+    } catch (e) { ok = false; }
+  }
+  verificandoAcesso = null;
+  if (ok) { acessoLiberadoPara = member.id; render(getMemberState()); }
+  else { $("#carregando").classList.add("hid"); $("#vEspera").classList.remove("hid"); }
+}
+$("#esperaRetry")?.addEventListener("click", () => location.reload());
+$("#esperaSair")?.addEventListener("click", () => logout("/corretores/"));
+
 function render(st) {
   if (st.loading) return;
-  $("#carregando").classList.add("hid");
   const on = st.loggedIn && st.member;
+  const liberado = on && (emailDo(st.member) === DONO || acessoLiberadoPara === st.member.id);
+  if (on && !liberado) {
+    $("#vAuth").classList.add("hid"); $("#vApp").classList.add("hid"); $("#mBtn").classList.add("hid");
+    $("#who").textContent = nomeDo(st.member);
+    verificarAcesso(st.member);
+    return;
+  }
+  $("#carregando").classList.add("hid");
+  $("#vEspera")?.classList.add("hid");
   $("#vAuth").classList.toggle("hid", !!on);
   $("#vApp").classList.toggle("hid", !on);
   $("#mBtn").classList.toggle("hid", !on);
@@ -497,8 +530,16 @@ async function carregarPedidos() {
       wixRequest("/wix-data/v2/items/query", { body: { dataCollectionId: "CorretoresLista", query: { paging: { limit: 200 } } } }),
       wixRequest("/wix-data/v2/items/query", { body: { dataCollectionId: "DecisoesAcesso", query: { paging: { limit: 100 } } } }),
     ]);
-    const saindo = new Set((d.dataItems || []).filter((x) => x.data.title === "remover" && x.data.processado !== "sim").map((x) => x.data.memberId));
-    PED = (r.dataItems || []).map((x) => ({ ...x.data, saindo: saindo.has(x.data.memberId) })).sort((a, b) => String(b.desde).localeCompare(String(a.desde)));
+    const decisoes = (d.dataItems || []).map((x) => x.data).filter((x) => x._owner === DONO_ID)
+      .sort((a, b) => String(a._createdDate).localeCompare(String(b._createdDate)));
+    const ultima = {};
+    for (const x of decisoes) ultima[x.memberId] = x;
+    PED = (r.dataItems || []).map((x) => {
+      const u = ultima[x.data.memberId];
+      const jaEra = String(x.data.desde || "").slice(0, 10) < CORTE_CADASTRO;
+      return { ...x.data, saindo: !!(u && u.title === "remover" && u.processado !== "sim"),
+        aprovado: jaEra ? !(u && u.title === "remover") : !!(u && u.title === "aprovar") };
+    }).sort((a, b) => String(b.desde).localeCompare(String(a.desde)));
     mostrarPedidos();
   } catch (e) {
     $("#kPend").textContent = "?";
@@ -511,8 +552,11 @@ function mostrarPedidos() {
   const dt = (x) => (x ? new Date(x).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "");
   $("#pList").innerHTML = PED.map((m) => `<div class="ped"><div class="av">${esc((m.title || "?").trim().charAt(0).toUpperCase())}</div>
       <div><b>${esc(m.title)}</b><br><span class="note">${esc(m.email || "")}${m.celular ? " · " + esc(m.celular) : ""}${m.creci ? " · CRECI " + esc(m.creci) : ""}${m.desde ? " · desde " + esc(dt(m.desde)) : ""}${m.ultimoAcesso ? " · último acesso " + esc(dt(m.ultimoAcesso)) : ""}</span></div><span class="sp"></span>
-      ${m.saindo ? '<span class="tag">removido · perde o acesso em até 30 minutos</span>' : `<button class="btn no s" data-rem="${esc(m.memberId)}" data-nome="${esc(m.title)}">✕ Remover</button>`}</div>`).join("");
+      ${m.saindo ? '<span class="tag">removido · perde o acesso em até 30 minutos</span>'
+        : m.aprovado ? `<span class="tag">aprovado · com acesso</span> <button class="btn no s" data-rem="${esc(m.memberId)}" data-nome="${esc(m.title)}">✕ Remover</button>`
+        : `<span class="tag">aguardando aprovação · sem acesso</span> <button class="btn ok s" data-apr="${esc(m.memberId)}" data-nome="${esc(m.title)}">✓ Aprovar</button> <button class="btn no s" data-rem="${esc(m.memberId)}" data-nome="${esc(m.title)}">✕ Remover</button>`}</div>`).join("");
   $$("[data-rem]").forEach((b) => b.addEventListener("click", () => { if (confirm(`Remover ${b.dataset.nome} da Área do Corretor? Essa pessoa perde o acesso.`)) remover(b.dataset.rem, b); }));
+  $$("[data-apr]").forEach((b) => b.addEventListener("click", () => { if (confirm(`Aprovar ${b.dataset.nome} na Área do Corretor? Essa pessoa passa a ter acesso.`)) aprovar(b.dataset.apr, b); }));
 }
 async function remover(id, btn) {
   btn.disabled = true; btn.textContent = "Removendo…";
@@ -520,5 +564,12 @@ async function remover(id, btn) {
     await wixRequest("/wix-data/v2/items", { body: { dataCollectionId: "DecisoesAcesso", dataItem: { data: { title: "remover", memberId: id, processado: "" } } } });
     PED = PED.map((m) => (m.memberId === id ? { ...m, saindo: true } : m)); mostrarPedidos();
   } catch (e) { btn.disabled = false; btn.textContent = "✕ Remover"; alert("Não consegui registrar. Tente de novo."); }
+}
+async function aprovar(id, btn) {
+  btn.disabled = true; btn.textContent = "Aprovando…";
+  try {
+    await wixRequest("/wix-data/v2/items", { body: { dataCollectionId: "DecisoesAcesso", dataItem: { data: { title: "aprovar", memberId: id, processado: "" } } } });
+    PED = PED.map((m) => (m.memberId === id ? { ...m, aprovado: true, saindo: false } : m)); mostrarPedidos();
+  } catch (e) { btn.disabled = false; btn.textContent = "✓ Aprovar"; alert("Não consegui registrar. Tente de novo."); }
 }
 $("#pAtual").addEventListener("click", carregarPedidos);
