@@ -100,6 +100,18 @@ footer{background:var(--navy);color:#a8bfd2;padding:46px 0 38px;font-size:14.5px
 .joca-form button{flex:none}
 @media(max-width:640px){#jocaFab{right:14px;bottom:14px}#jocaPanel{right:12px;bottom:88px}}
 .falta{color:var(--amber);font-weight:800;font-size:12.5px}
+/* Detalhe do pagamento dentro do site */
+#guiaModal{position:fixed;inset:0;z-index:70;background:rgb(4 28 48/.62);display:flex;align-items:center;justify-content:center;padding:18px}
+#guiaModal.hidden{display:none!important}
+.guia-box{background:#fff;border-radius:28px;box-shadow:var(--shadow-lift);width:min(640px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;padding:30px}
+.guia-box h2{margin:0 44px 6px 0}
+.guia-fechar{float:right;background:var(--emerald-soft);color:var(--emerald-strong);border:0;width:38px;height:38px;border-radius:50%;font-size:19px;cursor:pointer}
+.guia-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.guia-aviso{background:#fff7e8;border:1.5px solid #f3d9a4;color:#7a5410;border-radius:16px;padding:13px 16px;line-height:1.5;font-size:14.5px}
+.guia-acoes{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.guia-box textarea{width:100%;min-height:74px;resize:vertical;word-break:break-all}
+.guia-anexo{background:#f4f8fc;border:1.5px dashed #b9d2e4;border-radius:16px;padding:15px 17px;margin:14px 0;line-height:1.55}
+@media(max-width:640px){#guiaModal{padding:10px;align-items:flex-end}.guia-box{padding:24px 19px;border-radius:24px;max-height:calc(100dvh - 20px)}}
 </style>
 </head>
 <body>
@@ -269,6 +281,39 @@ footer{background:var(--navy);color:#a8bfd2;padding:46px 0 38px;font-size:14.5px
       </div>
       <form class="joca-form" id="jocaForm"><input id="jocaInput" placeholder="Escreva sua dúvida…" autocomplete="off"><button class="btn" type="submit">Enviar</button></form>
     </div>
+
+    <div id="guiaModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="guiaTitulo">
+      <div class="guia-box">
+        <button class="guia-fechar" id="guiaFechar" type="button" aria-label="Fechar">×</button>
+        <h2 id="guiaTitulo">Pagamento</h2>
+        <p class="muted" id="guiaExplicacao" style="margin:0"></p>
+        <div class="guia-kpis">
+          <div class="kpi"><span>Vencimento</span><b id="guiaVenc" style="font-size:20px">—</b></div>
+          <div class="kpi"><span>Valor</span><b id="guiaValor" style="font-size:20px">—</b><span id="guiaValorNota"></span></div>
+          <div class="kpi"><span>Status</span><b id="guiaStatus" style="font-size:20px">—</b></div>
+        </div>
+        <p class="guia-aviso" id="guiaAviso"></p>
+        <div class="guia-acoes" id="guiaOficial"></div>
+        <h2 style="font-size:19px;margin-top:22px">Guardar a guia aqui dentro</h2>
+        <p class="muted" style="margin-top:0">Depois de gerar a guia oficial, anexe o PDF ou a foto dela aqui, ou cole o código de barras / Pix copia-e-cola. Fica salvo só na sua área restrita, para abrir e pagar quando quiser. Anexo de até 700 KB.</p>
+        <div class="guia-anexo" id="guiaAnexoInfo">Nenhuma guia anexada ainda.</div>
+        <div class="guia-acoes">
+          <label class="btn s" for="guiaArquivo" style="cursor:pointer;margin:0">Anexar guia (PDF ou foto)</label>
+          <input type="file" id="guiaArquivo" accept="application/pdf,image/*" class="hidden">
+          <button class="btn s o hidden" id="guiaAbrirAnexo" type="button">Abrir guia anexada</button>
+          <button class="btn s o hidden" id="guiaBaixarAnexo" type="button">Baixar guia</button>
+          <button class="btn s o hidden" id="guiaRemoverAnexo" type="button">Remover anexo</button>
+        </div>
+        <label for="guiaCodigo">Código de barras ou Pix copia-e-cola</label>
+        <textarea id="guiaCodigo" placeholder="Cole aqui o código da guia oficial"></textarea>
+        <div class="guia-acoes">
+          <button class="btn s" id="guiaSalvarCodigo" type="button">Salvar código aqui</button>
+          <button class="btn s o" id="guiaCopiarCodigo" type="button">Copiar código</button>
+        </div>
+        <p class="muted" id="guiaMsg"></p>
+        <div class="guia-acoes" id="guiaRodape"></div>
+      </div>
+    </div>
   </div>
 </main>
 <footer><div class="wrap foot">
@@ -297,6 +342,7 @@ const PADRAO = {
   lancamentos: [],
   guiasExtras: [],
   guiasPagas: {},
+  guiasDetalhes: {},
   notas: [],
   docsFeitos: {}
 };
@@ -321,6 +367,7 @@ async function carregar() {
     registroId = item.id || item.data?._id;
     try { S = { ...structuredClone(PADRAO), ...JSON.parse(item.data.texto || "{}") }; } catch { S = structuredClone(PADRAO); }
     S.cadastro = { ...PADRAO.cadastro, ...(S.cadastro || {}) };
+    S.guiasDetalhes = S.guiasDetalhes || {}; S.guiasPagas = S.guiasPagas || {};
   }
   $("#mesSel").value = mesAtual();
   $("#lData").value = hojeISO(); $("#nData").value = hojeISO(); $("#gData").value = hojeISO();
@@ -359,19 +406,27 @@ function guiasDoMes(mes) {
   const receita = somar(lanc, "receita"), prolabore = somar(lanc, "prolabore");
   const venc = (dia) => `${ano}-${String(m).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
   const lista = [
-    { id: `das-${mes}`, nome: "DAS do Simples Nacional", data: venc(20), valor: dasEstimado(receita, Number(S.rbt12) || 0), nota: "valor estimado pelo Anexo III" },
-    { id: `esocial-${mes}`, nome: "eSocial / folha (se tiver pró-labore ou funcionário)", data: venc(15), valor: 0, nota: "conferir se há folha no mês" },
-    { id: `inss-${mes}`, nome: "INSS do pró-labore", data: venc(20), valor: prolabore ? prolabore * 0.11 : 0, nota: "estimativa de 11% do pró-labore" }
+    { id: `das-${mes}`, tipo: "das", aplicavel: true, nome: "DAS do Simples Nacional", data: venc(20), valor: dasEstimado(receita, Number(S.rbt12) || 0), nota: "valor estimado pelo Anexo III",
+      explicacao: "É a guia mensal de impostos da sua empresa no Simples Nacional. O valor aqui é uma estimativa a partir da receita lançada — a guia oficial, com o valor certo, é gerada no Portal do Simples (PGDAS-D), com o seu acesso.",
+      oficialNome: "Gerar a guia oficial no Portal do Simples (PGDAS-D)", oficialUrl: "https://www8.receita.fazenda.gov.br/SimplesNacional/" },
+    { id: `esocial-${mes}`, tipo: "esocial", aplicavel: prolabore > 0, nome: "eSocial / folha", data: venc(15), valor: 0, nota: prolabore > 0 ? "conferir a folha do mês" : "só se tiver pró-labore ou funcionário",
+      explicacao: "É onde a folha do mês é informada quando há pró-labore ou funcionário. Sem pró-labore nem funcionário lançados, não é uma dívida sua — fica aqui só como lembrete do caminho. A guia oficial sai no eSocial, com o seu acesso gov.br.",
+      oficialNome: "Abrir o eSocial oficial", oficialUrl: "https://login.esocial.gov.br/" },
+    { id: `inss-${mes}`, tipo: "inss", aplicavel: prolabore > 0, nome: "INSS do pró-labore", data: venc(20), valor: prolabore ? prolabore * 0.11 : 0, nota: prolabore > 0 ? "estimativa de 11% do pró-labore" : "só se tiver pró-labore",
+      explicacao: "É a contribuição ao INSS sobre o seu pró-labore, estimada aqui em 11% do valor lançado. Sem pró-labore lançado, não é uma dívida sua. A guia oficial é gerada no caminho oficial da Receita, com o seu acesso — confirme o valor nela.",
+      oficialNome: "Gerar a guia oficial na Receita (SAL/GPS)", oficialUrl: "https://sal.receita.fazenda.gov.br/" }
   ];
-  for (const g of S.guiasExtras.filter(g => (g.data || "").startsWith(mes))) lista.push(g);
+  for (const g of S.guiasExtras.filter(g => (g.data || "").startsWith(mes))) lista.push({ tipo: "extra", aplicavel: true, explicacao: "Pagamento que você mesmo cadastrou aqui. Guarde a guia ou o código aqui dentro para pagar sem procurar depois.", ...g });
   return lista.sort((a, b) => a.data.localeCompare(b.data));
 }
 
 function tagGuia(g) {
   if (S.guiasPagas[g.id]) return '<span class="tag">paga</span>';
+  if (g.aplicavel === false) return '<span class="tag pend">só se tiver</span>';
   if (g.data < hojeISO()) return '<span class="tag atras">vencida</span>';
   return '<span class="tag pend">a pagar</span>';
 }
+const statusGuia = (g) => S.guiasPagas[g.id] ? "paga" : g.aplicavel === false ? "só se tiver" : g.data < hojeISO() ? "vencida" : "a pagar";
 const dataBR = (iso) => iso ? iso.split("-").reverse().join("/") : "";
 
 function render() {
@@ -380,7 +435,7 @@ function render() {
   const receita = somar(lanc, "receita"), despesa = somar(lanc, "despesa"), prolabore = somar(lanc, "prolabore");
   const das = dasEstimado(receita, Number(S.rbt12) || 0);
   const guias = guiasDoMes(mes);
-  const abertas = guias.filter(g => !S.guiasPagas[g.id]);
+  const abertas = guias.filter(g => g.aplicavel !== false && !S.guiasPagas[g.id]);
   const prox = abertas[0];
   const tudoCerto = abertas.every(g => g.data >= hojeISO());
 
@@ -392,7 +447,7 @@ function render() {
 
   $("#agora").innerHTML = abertas.length
     ? abertas.map(g => `<div class="item"><div><b>${esc(g.nome)}</b> ${tagGuia(g)}<div class="muted">Vence em ${dataBR(g.data)}${g.valor ? " · " + brl(g.valor) : ""}${g.nota ? " · " + esc(g.nota) : ""}</div></div>
-      <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" data-pagar="${esc(g.id)}" type="button">Marcar paga</button>
+      <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" data-abrir-guia="${esc(g.id)}" type="button">Abrir para pagamento</button><button class="btn s o" data-pagar="${esc(g.id)}" type="button">Marcar paga</button>
       <a class="btn s wa" target="_blank" rel="noopener" href="https://wa.me/${S.cadastro.wpp.replace(/\D/g, "")}?text=${encodeURIComponent(`Lembrete Contabilidade: ${g.nome} vence em ${dataBR(g.data)}${g.valor ? ", valor estimado " + brl(g.valor) : ""}.`)}">Lembrete WhatsApp</a></span></div>`).join("")
     : '<p class="ok">Nenhuma guia em aberto neste mês. 🎉</p>';
 
@@ -409,7 +464,8 @@ function render() {
 
   $("#guias").innerHTML = guias.map(g => `<div class="item"><div><b>${esc(g.nome)}</b> ${tagGuia(g)}<div class="muted">Vencimento ${dataBR(g.data)}${g.valor ? " · " + brl(g.valor) : ""}${g.nota ? " · " + esc(g.nota) : ""}</div></div>
     <span style="display:flex;gap:8px;flex-wrap:wrap">
-    ${S.guiasPagas[g.id] ? `<button class="btn s o" data-despagar="${esc(g.id)}" type="button">Desmarcar</button>` : `<button class="btn s" data-pagar="${esc(g.id)}" type="button">Marcar paga</button>`}
+    <button class="btn s" data-abrir-guia="${esc(g.id)}" type="button">Abrir para pagamento</button>
+    ${S.guiasPagas[g.id] ? `<button class="btn s o" data-despagar="${esc(g.id)}" type="button">Desmarcar</button>` : `<button class="btn s o" data-pagar="${esc(g.id)}" type="button">Marcar paga</button>`}
     <a class="btn s wa" target="_blank" rel="noopener" href="https://wa.me/${S.cadastro.wpp.replace(/\D/g, "")}?text=${encodeURIComponent(`Lembrete Contabilidade: ${g.nome} vence em ${dataBR(g.data)}${g.valor ? ", valor estimado " + brl(g.valor) : ""}.`)}">Lembrete WhatsApp</a>
     </span></div>`).join("");
 
@@ -440,12 +496,95 @@ function render() {
   document.querySelectorAll("[data-falta]").forEach(el => el.textContent = c[el.dataset.falta] ? "" : "· falta completar");
   $("#cFalta").textContent = faltam.length ? `(${faltam.length} item(ns) para completar)` : "(completo ✓)";
 
-  document.querySelectorAll("[data-pagar]").forEach(b => b.addEventListener("click", async () => { S.guiasPagas[b.dataset.pagar] = hojeISO(); render(); await salvar("Guia marcada como paga."); }));
-  document.querySelectorAll("[data-despagar]").forEach(b => b.addEventListener("click", async () => { delete S.guiasPagas[b.dataset.despagar]; render(); await salvar("Guia voltou para em aberto."); }));
+  document.querySelectorAll("[data-abrir-guia]").forEach(b => b.addEventListener("click", () => abrirGuia(b.dataset.abrirGuia)));
+  document.querySelectorAll("[data-pagar]").forEach(b => b.addEventListener("click", async () => { S.guiasPagas[b.dataset.pagar] = hojeISO(); render(); await salvar("Guia marcada como paga."); if (guiaAbertaId === b.dataset.pagar) abrirGuia(guiaAbertaId); }));
+  document.querySelectorAll("[data-despagar]").forEach(b => b.addEventListener("click", async () => { delete S.guiasPagas[b.dataset.despagar]; render(); await salvar("Guia voltou para em aberto."); if (guiaAbertaId === b.dataset.despagar) abrirGuia(guiaAbertaId); }));
   document.querySelectorAll("[data-excluir-lanc]").forEach(b => b.addEventListener("click", async () => { S.lancamentos = S.lancamentos.filter(l => l.id !== b.dataset.excluirLanc); render(); await salvar("Lançamento excluído."); }));
   document.querySelectorAll("[data-nota-emitida]").forEach(b => b.addEventListener("click", async () => { const n = S.notas.find(x => x.id === b.dataset.notaEmitida); if (n) n.status = "emitida"; render(); await salvar("Nota marcada como emitida."); }));
   document.querySelectorAll("[data-doc]").forEach(cb => cb.addEventListener("change", async () => { S.docsFeitos[cb.dataset.doc] = cb.checked; await salvar(cb.checked ? "Item marcado como pronto." : "Item voltou para falta."); }));
 }
+
+/* Detalhe do pagamento: guia guardada dentro do site, na coleção restrita */
+let guiaAbertaId = null;
+const detalheGuia = (id) => (S.guiasDetalhes = S.guiasDetalhes || {})[id] || {};
+function guiaMsg(txt, ok) { const el = $("#guiaMsg"); el.textContent = txt || ""; el.className = ok ? "ok" : "muted"; }
+function abrirGuia(id) {
+  const mes = $("#mesSel").value || mesAtual();
+  const g = guiasDoMes(mes).find(x => x.id === id) || guiasDoMes(mesAtual()).find(x => x.id === id);
+  if (!g) return;
+  guiaAbertaId = id;
+  const d = detalheGuia(id);
+  $("#guiaTitulo").textContent = g.nome;
+  $("#guiaExplicacao").textContent = g.explicacao || "";
+  $("#guiaVenc").textContent = dataBR(g.data);
+  $("#guiaValor").textContent = g.valor ? brl(g.valor) : "a confirmar";
+  $("#guiaValorNota").textContent = g.valor ? "estimado — confirme na guia oficial" : "sem valor lançado ainda";
+  $("#guiaStatus").textContent = statusGuia(g);
+  $("#guiaAviso").textContent = g.aplicavel === false
+    ? "Isso não é uma dívida sua: só existe se houver pró-labore ou funcionário no mês. Sem lançamento, pode ignorar."
+    : "Este valor é estimado, não é a guia oficial. Gere a guia no caminho oficial abaixo, confira o valor nela e guarde a guia ou o código aqui dentro para pagar.";
+  $("#guiaOficial").innerHTML = g.oficialUrl
+    ? `<a class="btn" target="_blank" rel="noopener" href="${esc(g.oficialUrl)}">${esc(g.oficialNome)}</a>`
+    : "";
+  const anexo = d.anexo;
+  $("#guiaAnexoInfo").innerHTML = anexo
+    ? `<b>Guia guardada aqui:</b> ${esc(anexo.nome)} (${Math.max(1, Math.round((anexo.tamanho || 0) / 1024))} KB)${anexo.atualizadoEm ? " · guardada em " + dataBR(anexo.atualizadoEm.slice(0, 10)) : ""}`
+    : "Nenhuma guia anexada ainda. Gere a guia oficial e anexe o PDF ou a foto dela aqui.";
+  for (const sel of ["#guiaAbrirAnexo", "#guiaBaixarAnexo", "#guiaRemoverAnexo"]) $(sel).classList.toggle("hidden", !anexo);
+  $("#guiaCodigo").value = d.codigo || "";
+  guiaMsg(d.codigo || anexo ? "Guia/código já guardados aqui dentro, na sua área restrita." : "", true);
+  $("#guiaRodape").innerHTML = `
+    ${S.guiasPagas[g.id] ? `<button class="btn s o" data-despagar="${esc(g.id)}" type="button">Desmarcar paga</button>` : `<button class="btn s" data-pagar="${esc(g.id)}" type="button">Marcar paga</button>`}
+    <a class="btn s wa" target="_blank" rel="noopener" href="https://wa.me/${S.cadastro.wpp.replace(/\D/g, "")}?text=${encodeURIComponent(`Lembrete Contabilidade: ${g.nome} vence em ${dataBR(g.data)}${g.valor ? ", valor estimado " + brl(g.valor) : ""}.`)}">Lembrete WhatsApp</a>
+    <button class="btn s o" id="guiaFechar2" type="button">Fechar</button>`;
+  $("#guiaRodape").querySelector("[data-pagar]")?.addEventListener("click", async () => { S.guiasPagas[g.id] = hojeISO(); render(); await salvar("Guia marcada como paga."); abrirGuia(g.id); });
+  $("#guiaRodape").querySelector("[data-despagar]")?.addEventListener("click", async () => { delete S.guiasPagas[g.id]; render(); await salvar("Guia voltou para em aberto."); abrirGuia(g.id); });
+  $("#guiaFechar2").addEventListener("click", fecharGuia);
+  $("#guiaModal").classList.remove("hidden");
+}
+function fecharGuia() { guiaAbertaId = null; $("#guiaModal").classList.add("hidden"); }
+$("#guiaFechar").addEventListener("click", fecharGuia);
+$("#guiaModal").addEventListener("click", (e) => { if (e.target === e.currentTarget) fecharGuia(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && guiaAbertaId) fecharGuia(); });
+async function salvarDetalhe(mutacao, msgOk) {
+  const antes = JSON.stringify(S.guiasDetalhes || {});
+  mutacao();
+  try { await salvar(msgOk); guiaMsg(msgOk, true); }
+  catch (e) { S.guiasDetalhes = JSON.parse(antes); guiaMsg("Não consegui guardar agora: " + (e.message || e) + ". Tente de novo — se for anexo, use um arquivo menor.", false); }
+  if (guiaAbertaId) abrirGuia(guiaAbertaId);
+}
+$("#guiaSalvarCodigo").addEventListener("click", async () => {
+  if (!guiaAbertaId) return;
+  const codigo = $("#guiaCodigo").value.trim();
+  await salvarDetalhe(() => { S.guiasDetalhes[guiaAbertaId] = { ...detalheGuia(guiaAbertaId), codigo }; }, codigo ? "Código guardado aqui dentro." : "Código apagado.");
+});
+$("#guiaCopiarCodigo").addEventListener("click", async () => {
+  const codigo = $("#guiaCodigo").value.trim();
+  if (!codigo) { guiaMsg("Cole o código primeiro, depois copie.", false); return; }
+  try { await navigator.clipboard.writeText(codigo); guiaMsg("Código copiado. Cole no app do banco para pagar.", true); }
+  catch { $("#guiaCodigo").select(); guiaMsg("Selecionei o código — copie com Ctrl+C / segurar e copiar.", false); }
+});
+$("#guiaArquivo").addEventListener("change", async (e) => {
+  const arq = e.target.files?.[0]; e.target.value = "";
+  if (!arq || !guiaAbertaId) return;
+  if (arq.size > 700 * 1024) { guiaMsg(`Esse arquivo tem ${Math.round(arq.size / 1024)} KB e o limite aqui é 700 KB. Salve a guia em PDF menor ou tire uma foto mais leve e tente de novo.`, false); return; }
+  const dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(arq); });
+  await salvarDetalhe(() => { S.guiasDetalhes[guiaAbertaId] = { ...detalheGuia(guiaAbertaId), anexo: { nome: arq.name, tipo: arq.type, tamanho: arq.size, dataUrl, atualizadoEm: new Date().toISOString() } }; }, "Guia guardada aqui dentro. É só abrir e pagar.");
+});
+function urlDoAnexo() {
+  const anexo = detalheGuia(guiaAbertaId).anexo; if (!anexo?.dataUrl) return null;
+  const [cab, b64] = anexo.dataUrl.split(",");
+  const tipo = (cab.match(/data:([^;]+)/) || [])[1] || anexo.tipo || "application/octet-stream";
+  const bin = atob(b64); const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return { url: URL.createObjectURL(new Blob([bytes], { type: tipo })), nome: anexo.nome };
+}
+$("#guiaAbrirAnexo").addEventListener("click", () => { const a = urlDoAnexo(); if (a) window.open(a.url, "_blank", "noopener"); });
+$("#guiaBaixarAnexo").addEventListener("click", () => { const a = urlDoAnexo(); if (!a) return; const l = document.createElement("a"); l.href = a.url; l.download = a.nome; l.click(); });
+$("#guiaRemoverAnexo").addEventListener("click", async () => {
+  if (!guiaAbertaId) return;
+  await salvarDetalhe(() => { const d = { ...detalheGuia(guiaAbertaId) }; delete d.anexo; S.guiasDetalhes[guiaAbertaId] = d; }, "Anexo removido.");
+});
 
 document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
