@@ -727,45 +727,49 @@ document.addEventListener("click",function(e){if(!e.target.closest("#menu")&&!e.
 }
 
 
-// ---------- 6f. Miniatura do Renan ao lado do carrossel da home ----------
-// Correção do Renan (16/12/2026): ele não gostou da foto grande como slide
-// do carrossel; o carrossel volta a ser só empreendimentos, como antes, e
-// fica só a miniatura/card dele ao lado (foto pequena, nome, Cleverson,
-// CRECI e botões). Se a sincronização do Wix regenerar o index sem a
-// miniatura ou com o slide grande de volta, corrige; sem âncoras, falha.
+// ---------- 6f. Botão "Me conheça" no hero da home ----------
+// Correção do Renan (16/12/2026): tirar a miniatura/card dele do carrossel
+// e deixar o carrossel como estava antes (só empreendimentos). No hero fica
+// o botão "Me conheça", que rola suavemente até a seção "Quem vai te
+// atender" (id sobre-mim), onde a foto redimensionada dele continua.
+// Se a sincronização do Wix regenerar o index sem o botão/âncora/rota ou
+// com miniatura/slide dele de volta, corrige; sem âncoras, falha.
 {
   const p = path.join(ROOT, "index.html");
   if (fs.existsSync(p)) {
     let h = fs.readFileSync(p, "utf8");
-    const BLOCK = "<!-- carrossel-renan-mini -->\n<style>\n.hero-renan{position:absolute;z-index:4;right:max(24px,4vw);top:50%;transform:translateY(-50%);width:min(300px,86vw);background:rgba(11,22,40,.82);backdrop-filter:blur(14px);border:1px solid rgba(241,227,196,.35);border-radius:24px;padding:14px;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.35)}\n.hero-renan img{width:100%;height:180px;object-fit:cover;object-position:center 22%;border-radius:16px;display:block}\n.hero-renan .cap{color:#F1E3C4;margin-top:12px}\n.hero-renan h2{color:#fff;font-size:27px;line-height:1.05;margin:5px 0 4px}\n.hero-renan .role{color:rgba(255,255,255,.86);font-size:13.5px;line-height:1.4}\n.hero-renan .phrase{margin:9px 0 0;color:rgba(255,255,255,.92);font-size:14px;line-height:1.45}\n.hero-renan .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}\n.hero-renan .actions a{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}\n.hero-renan .wa{background:#1E8E5A;color:#fff}\n.hero-renan .see{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.55)}\n@media(max-width:900px){\n.hero .wrap{padding-bottom:300px}\n.hero-renan{left:16px;right:16px;top:auto;bottom:64px;transform:none;width:auto;display:grid;grid-template-columns:96px 1fr;column-gap:14px;align-items:start;padding:12px}\n.hero-renan img{grid-row:1/5;width:96px;height:128px;border-radius:14px}\n.hero-renan .cap{margin-top:2px}\n.hero-renan h2{font-size:23px}\n.hero-renan .phrase{display:none}\n.hero-renan .actions{grid-column:1/3;margin-top:11px}\n.hero-renan .actions a{flex:1}\n.hero .credit{display:none}\n}\n</style>\n<aside class=\"hero-renan\" id=\"heroRenan\" aria-label=\"Apresenta\u00e7\u00e3o de Renan Martins\">\n  <img id=\"heroRenanFoto\" alt=\"Renan Martins, corretor de im\u00f3veis em Itapo\u00e1/SC\" width=\"800\" height=\"1000\">\n  <div class=\"cap\">Quem vai te atender</div>\n  <h2>Renan Martins</h2>\n  <div class=\"role\">Corretor da Cleverson Im\u00f3veis em Itapo\u00e1/SC \u00b7 CRECI 77906F</div>\n  <p class=\"phrase\">Te ajudo a comprar seu im\u00f3vel em Itapo\u00e1 com tabela atualizada e fluxo de pagamento explicado, da primeira conversa \u00e0s chaves.</p>\n  <div class=\"actions\">\n    <a class=\"wa\" href=\"https://wa.me/5547992011013?text=Ol%C3%A1%20Renan%2C%20vim%20pelo%20seu%20site%20e%20quero%20conhecer%20im%C3%B3veis%20em%20Itapo%C3%A1.\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>\n    <a class=\"see\" href=\"#empreendimentos\">Ver im\u00f3veis</a>\n  </div>\n</aside>\n";
+    const BTN = "<a class=\"btn ghost\" id=\"btnMeConheca\" href=\"#sobre-mim\" style=\"background:#F1E3C4;color:#13233F;border-color:#F1E3C4\">Me conhe\u00e7a \u2193</a>";
+    const VER_EMP = "<a class=\"btn ghost\" href=\"#empreendimentos\">Ver empreendimentos</a>";
+    const ABOUT_OLD = "<div class=\"wrap sec\">\n    <div class=\"about\">";
+    const ABOUT_NEW = "<div class=\"wrap sec\" id=\"sobre-mim\" style=\"scroll-margin-top:80px\">\n    <div class=\"about\">";
+    const ROUTE_OLD = "else if(h==='serie-coberturas')";
+    const ROUTE_NEW = "else if(h==='sobre-mim'){v='inicio';setTimeout(()=>{const el=document.getElementById('sobre-mim');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},60);}\n else if(h==='serie-coberturas')";
+    const FOTO_MINI = "const _fotoSobre=document.querySelector('.logo-panel img'),_fotoMini=$('#heroRenanFoto');if(_fotoSobre&&_fotoMini)_fotoMini.src=_fotoSobre.src;\n";
     const OLD_SET = "let i=0;const A=$('#heroA'),B=$('#heroB');const set=(el,k)=>{el.style.backgroundImage=`url('${im(HERO[k][0],1920,1200)}')`;$('#heroCredit').textContent=HERO[k][1]+' \u00b7 imagem ilustrativa';};\n set(A,0);\n if(!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(()=>{i=(i+1)%HERO.length;const show=A.classList.contains('off')?A:B,hide=show===A?B:A;set(show,i);show.classList.remove('off');hide.classList.add('off');},6500);";
-    const MINI_SET = "const _fotoSobre=document.querySelector('.logo-panel img'),_fotoMini=$('#heroRenanFoto');if(_fotoSobre&&_fotoMini)_fotoMini.src=_fotoSobre.src;\nlet i=0;const A=$('#heroA'),B=$('#heroB');const set=(el,k)=>{el.style.backgroundImage=`url('${im(HERO[k][0],1920,1200)}')`;$('#heroCredit').textContent=HERO[k][1]+' \u00b7 imagem ilustrativa';};\n set(A,0);\n if(!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(()=>{i=(i+1)%HERO.length;const show=A.classList.contains('off')?A:B,hide=show===A?B:A;set(show,i);show.classList.remove('off');hide.classList.add('off');},6500);";
     const PREV_JS = new RegExp("let i=0;const A=\\$\\('#heroA'\\),B=\\$\\('#heroB'\\);\\n const fotoRenan=[\\s\\S]*?if\\(dots\\)dots\\.querySelectorAll\\('button'\\)\\.forEach\\(\\(d,j\\)=>d\\.addEventListener\\('click',\\(\\)=>\\{go\\(j\\);restart\\(\\);\\}\\)\\);");
     const antes = h;
     h = h.replace("const HERO=[['__renan__','Renan Martins · Cleverson Imóveis · CRECI 77906F'],", "const HERO=[");
-    const blocoRe = /<!-- carrossel-renan(?:-mini)? -->[\s\S]*?(?=<span class="credit" id="heroCredit"><\/span>)/;
-    if (blocoRe.test(h)) {
-      h = h.replace(blocoRe, () => BLOCK);
-    } else if (h.includes('<span class="credit" id="heroCredit"></span>')) {
-      h = h.replace('<span class="credit" id="heroCredit"></span>', BLOCK + '    <span class="credit" id="heroCredit"></span>');
-    } else {
-      throw new Error("Âncora do hero sumiu, sincronização interrompida: miniatura do Renan");
+    h = h.replace(/<!-- carrossel-renan(?:-mini)? -->[\s\S]*?(?=<span class="credit" id="heroCredit"><\/span>)/, "");
+    h = h.replace(FOTO_MINI, "");
+    if (PREV_JS.test(h)) h = h.replace(PREV_JS, () => OLD_SET);
+    if (!h.includes("btnMeConheca")) {
+      if (!h.includes(VER_EMP)) throw new Error("Âncora do hero sumiu, sincronização interrompida: botão Me conheça");
+      h = h.replace(VER_EMP, VER_EMP + "\n        " + BTN);
     }
-    if (PREV_JS.test(h)) {
-      h = h.replace(PREV_JS, () => MINI_SET);
-    } else if (h.includes("_fotoMini")) {
-      // já está no formato aprovado
-    } else if (h.includes(OLD_SET)) {
-      h = h.replace(OLD_SET, () => MINI_SET);
-    } else if (!h.includes("_fotoMini")) {
-      throw new Error("Âncora do JS do carrossel sumiu, sincronização interrompida: miniatura do Renan");
+    if (!h.includes('id="sobre-mim"')) {
+      if (!h.includes(ABOUT_OLD)) throw new Error("Âncora da seção sobre sumiu, sincronização interrompida: botão Me conheça");
+      h = h.replace(ABOUT_OLD, ABOUT_NEW);
     }
-    if (h.includes("__renan__") || h.includes("heroDots")) {
-      throw new Error("Slide grande do Renan voltou ao carrossel, sincronização interrompida");
+    if (!h.includes("h==='sobre-mim'")) {
+      if (!h.includes(ROUTE_OLD)) throw new Error("Âncora da rota sumiu, sincronização interrompida: botão Me conheça");
+      h = h.replace(ROUTE_OLD, ROUTE_NEW);
+    }
+    if (h.includes("heroRenan") || h.includes("__renan__") || h.includes("heroDots")) {
+      throw new Error("Miniatura/slide do Renan voltou ao carrossel, sincronização interrompida");
     }
     if (h !== antes) {
       fs.writeFileSync(p, h);
-      console.log("Carrossel só de empreendimentos + miniatura do Renan garantidos na home.");
+      console.log("Carrossel só de empreendimentos + botão Me conheça garantidos na home.");
     }
   }
 }
