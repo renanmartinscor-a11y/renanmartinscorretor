@@ -136,11 +136,11 @@ ${image ? `<meta property="og:image" content="${image}">` : ""}
 <main class="w">
 ${body}
 </main>
-<div class="avf"><div class="w"><p><b>Valores e disponibilidade podem mudar sem aviso prévio.</b> As informações seguem as tabelas das incorporadoras na data indicada. Antes de decidir, consulte o Renan para confirmar preço, unidade e condições atualizadas.</p><a class="btn" href="${wa("Olá Renan, quero confirmar valores e disponibilidade.")}">Consultar valores atualizados</a></div></div>
+<div class="avf"><div class="w"><p><b>Atendimento pessoal.</b> Me chama no WhatsApp e eu te apresento as opções que combinam com você.</p><a class="btn" href="${wa("Olá Renan, quero confirmar valores e disponibilidade.")}">Falar com o Renan</a></div></div>
 <footer><div class="w">
 <p><b>Renan Martins · Corretor de Imóveis em Itapoá/SC</b> · CRECI 77906F<br>Cleverson Imóveis LTDA · CRECI-J 6734-J · Av. 780 André Rodrigues de Freitas, 287 · Itapema do Norte, Itapoá/SC</p>
-<p>WhatsApp <a href="${wa("Olá Renan, vim pelo seu site.")}">(47) 99201-1013</a> · <a href="https://www.instagram.com/r.martinscorretor/">@r.martinscorretor</a> · <a href="/">Site completo</a> · <a href="/imoveis/">Todos os empreendimentos</a> · <a href="/guia-itapoa.html">Guia de Itapoá</a></p>
-<p class="aviso" style="color:#C9D3E2">Valores, disponibilidade e condições conforme as tabelas das incorporadoras na data indicada. Podem mudar sem aviso prévio. Imagens ilustrativas.</p>
+<p>WhatsApp <a href="${wa("Olá Renan, vim pelo seu site.")}">(47) 99201-1013</a> · <a href="https://www.instagram.com/r.martinscorretor/">@r.martinscorretor</a> · <a href="/">Site completo</a> · <a href="/guia-itapoa.html">Guia de Itapoá</a></p>
+<p class="aviso" style="color:#C9D3E2">Renan Fernandes de Bittencourt Martins — Corretor de Imóveis | CRECI-SC 77906F. Site pessoal de apresentação e atendimento comercial. Todos os imóveis divulgados pertencem à carteira da Cleverson Imóveis (CV Imóveis, CRECI-J 9468-J), responsável pela intermediação. Valores e disponibilidade sujeitos a alteração sem aviso prévio.</p>
 </div></footer>
 <script src="/js/lead.js" defer></script>
 </body>
