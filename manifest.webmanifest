@@ -1,7 +1,7 @@
 {
   "name": "Renan Martins · Corretor de Imóveis",
   "short_name": "Renan Martins",
-  "description": "Imóveis em Itapoá/SC com Renan Martins, corretor da Cleverson Imóveis.",
+  "description": "Perfil de Renan Martins, corretor da Cleverson Imóveis em Itapoá/SC: apresentação, vídeos e sobre Itapoá.",
   "lang": "pt-BR",
   "id": "/",
   "start_url": "/?source=pwa",
@@ -26,9 +26,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Imóveis em Itapoá",
-      "short_name": "Imóveis",
-      "url": "/#imoveis",
+      "name": "Me conheça",
+      "short_name": "Me conheça",
+      "url": "/#sobre-mim",
       "icons": [
         {
           "src": "/logo/icon-512.png",

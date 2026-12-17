@@ -815,3 +815,83 @@ console.log("Páginas protegidas conferidas: apresentação Open Sea do Gustavo 
   if (idx.includes("entra direto")) throw new Error("Texto antigo de cadastro direto voltou, sincronização interrompida.");
   console.log("Área do Corretor restrita conferida: dono, já cadastrados e aprovados.");
 }
+
+// ---------- 9. Perfil pessoal: imóveis só na Área do Corretor restrita ----------
+// Pedido do Renan (17/12/2026): o site público é o perfil de apresentação
+// dele (apresentação, vídeos, sobre Itapoá, contato). Imóveis, tabelas e
+// preços NÃO aparecem ao público; continuam completos na Área do Corretor
+// restrita (apresentações, materiais, CRM, Contabilidade), que esta seção
+// não toca. Roda por último, depois de gerar os dados da área restrita,
+// para a sincronização do Wix nunca republicar imóveis no público.
+{
+  const p = path.join(ROOT, "index.html");
+  let h = fs.readFileSync(p, "utf8");
+  const CSS = `<style id="perfil-pessoal">/* Perfil pessoal: imóveis só na Área do Corretor restrita */\n#buscar,#homeVenda,#v-empreendimentos,#v-emp,#v-unidades,#v-simulador,.serie-price{display:none!important}\n.sec:has(>#featuredCards){display:none!important}\n</style>`;
+  if (!h.includes('id="perfil-pessoal"')) h = h.replace("</head>", CSS + "\n</head>");
+  h = h.replace(/<title>.*?<\/title>/s, "<title>Renan Martins · Corretor de Imóveis em Itapoá/SC · Cleverson Imóveis</title>");
+  const meta = (re, val) => { h = h.replace(re, (m, a, b) => a + val + b); };
+  meta(/(<meta name="description" content=")[^"]*(")/, "Renan Martins, corretor de imóveis em Itapoá/SC (CRECI 77906F), na Cleverson Imóveis. Conheça o Renan, veja os vídeos e saiba mais sobre Itapoá.");
+  meta(/(<meta property="og:title" content=")[^"]*(")/, "Renan Martins · Corretor de Imóveis em Itapoá/SC");
+  meta(/(<meta property="og:description" content=")[^"]*(")/, "Perfil do Renan Martins, corretor da Cleverson Imóveis em Itapoá/SC: apresentação, vídeos e sobre Itapoá.");
+  meta(/(<meta name="twitter:title" content=")[^"]*(")/, "Renan Martins · Corretor de Imóveis em Itapoá/SC");
+  meta(/(<meta name="twitter:description" content=")[^"]*(")/, "Perfil do Renan Martins, corretor da Cleverson Imóveis em Itapoá/SC: apresentação, vídeos e sobre Itapoá.");
+  for (const v of ["empreendimentos", "unidades", "simulador"])
+    h = h.replace(new RegExp(`\\s*<a href="#${v}" data-v="${v}">[^<]*</a>`), "");
+  h = h.replace("Seu imóvel em Itapoá, com tabela e fluxo na mão.", "Prazer, eu sou o Renan Martins.");
+  h = h.replace(/Sou o Renan, corretor de imóveis em Itapoá\. Te apresento[^<]*/,
+    "Corretor de imóveis em Itapoá pela Cleverson Imóveis. Aqui você me conhece, vê meus vídeos e descobre a cidade. Para falar de imóveis, me chama no WhatsApp — te atendo pessoalmente, da primeira conversa às chaves.");
+  h = h.replace('<a class="btn ghost" href="#empreendimentos">Ver empreendimentos</a>',
+    '<a class="btn ghost" href="#sobre-mim">Me conheça</a>');
+  h = h.replace('<a class="hero-down" href="#buscar" aria-label="Rolar para a busca">',
+    '<a class="hero-down" href="#serie-coberturas" aria-label="Rolar para os vídeos">');
+  h = h.replace(/<div class="serie-price">.*?<\/div>/s, "");
+  h = h.replace("do Ocean Beach 501 (R$ 1.690.000), continua", "do Ocean Beach 501, continua")
+       .replace("<b>Episódio 2</b> · Novo · R$ 1.600.000", "<b>Episódio 2</b> · Novo")
+       .replace("<b>Episódio 1</b> · Ocean Beach 501 · R$ 1.690.000", "<b>Episódio 1</b> · Ocean Beach 501")
+       .replace("Cobertura · 94 m² + 90 m² de terraço · R$ 1.600.000", "Cobertura · 94 m² + 90 m² de terraço");
+  h = h.replace("Chegue e more: imóveis prontos", "Itapoá por dentro, em vídeo")
+       .replace("Dê o play e veja por dentro. Gostou? Me chama que eu te mostro pessoalmente.", "Dê o play e conheça Itapoá comigo.")
+       .replace("Conte o que você procura. A mensagem sai pronta para o meu WhatsApp, com os imóveis que você marcou como favoritos.",
+         "Conte o que você procura. A mensagem sai pronta para o meu WhatsApp e eu te atendo pessoalmente.")
+       .replace("Trabalho com lançamentos na planta, imóveis prontos e oportunidades para morar, veranear ou investir, sempre com tabela atualizada e o fluxo de pagamento explicado parcela por parcela.",
+         "Atendo quem quer comprar em Itapoá com acompanhamento pessoal, da primeira conversa às chaves.")
+       .replace("Valores, disponibilidade e condições conforme as tabelas das incorporadoras na data indicada. Podem mudar sem aviso prévio. Imagens dos empreendimentos são ilustrativas.",
+         "Perfil pessoal do Renan Martins. Imóveis e tabelas são apresentados pessoalmente, no atendimento.");
+  h = h.replace(/<nav aria-label="Imóveis por empreendimento".*?<\/nav>/s, "");
+  const GUARD = `<script>/* perfil-pessoal: rotas de imóveis fora do público */\n(function(){function g(){var x=(location.hash||'').slice(1);if(['empreendimentos','unidades','simulador'].indexOf(x)>=0||x.indexOf('emp-')===0||x.indexOf('unidade-')===0){location.hash='inicio';}}window.addEventListener('hashchange',g);g();})();\n</script>`;
+  if (!h.includes("perfil-pessoal: rotas")) h = h.replace("</body>", GUARD + "\n</body>");
+  if (h.includes('data-v="empreendimentos"') || h.includes("Ver empreendimentos"))
+    throw new Error("Perfil pessoal: link de imóveis voltou ao público, sincronização interrompida.");
+  fs.writeFileSync(p, h);
+
+  // Página do nome: fora a lista de imóveis
+  const pr = path.join(ROOT, "renan-martins", "index.html");
+  if (fs.existsSync(pr)) {
+    let r = fs.readFileSync(pr, "utf8");
+    r = r.replace(/<h2>Imóveis que eu trabalho<\/h2>.*?<p><a href="\/imoveis\/">.*?<\/p>/s,
+      '<p><a href="/#serie-coberturas">Meus vídeos</a> · <a href="/guia-itapoa.html">Guia de Itapoá</a></p>')
+      .replace("Trabalho com lançamentos na planta, imóveis prontos e oportunidades para morar, veranear ou investir, sempre com a tabela atualizada e o fluxo de pagamento explicado parcela por parcela.",
+        "Atendo quem quer comprar em Itapoá com acompanhamento pessoal, da primeira conversa às chaves.")
+      .replace("Lançamentos, apartamentos na planta e imóveis prontos.", "Apresentação, vídeos e sobre Itapoá.");
+    fs.writeFileSync(pr, r);
+  }
+
+  // URLs públicas antigas de imóveis: redirecionam para o perfil, sem
+  // apagar os dados (eles seguem na Área do Corretor/apresentações).
+  const STUB = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">\n<title>Renan Martins · Corretor de Imóveis em Itapoá/SC</title>\n<meta name="robots" content="noindex,nofollow">\n<meta http-equiv="refresh" content="0;url=/">\n<link rel="canonical" href="https://renanmartinscorretor.com.br/">\n</head><body><p>Os imóveis não ficam mais expostos no site. <a href="/">Conheça o Renan Martins</a> ou fale com ele no <a href="https://wa.me/5547992011013">WhatsApp</a>.</p>\n<script>location.replace('/');</script></body></html>\n`;
+  const imDir = path.join(ROOT, "imoveis");
+  let stubs = 0;
+  const walk = (d) => { for (const n of fs.readdirSync(d)) { const f = path.join(d, n);
+    if (fs.statSync(f).isDirectory()) walk(f);
+    else if (n === "index.html") { fs.writeFileSync(f, STUB); stubs++; } } };
+  if (fs.existsSync(imDir)) walk(imDir);
+
+  // Sitemap e robots só do perfil pessoal
+  const urlsP = [SITE + "/", SITE + "/renan-martins/", SITE + "/guia-itapoa.html"];
+  fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    urlsP.map((u) => `  <url><loc>${u}</loc></url>`).join("\n") + `\n</urlset>\n`);
+  fs.writeFileSync(path.join(ROOT, "robots.txt"),
+    `User-agent: *\nAllow: /\nDisallow: /corretores/\nDisallow: /crm/\nDisallow: /imoveis/\nDisallow: /apresentacao/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  console.log("Perfil pessoal garantido: imóveis fora do público (" + stubs + " URLs redirecionadas), área restrita intacta.");
+}
