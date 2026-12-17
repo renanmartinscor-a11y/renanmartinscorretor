@@ -855,9 +855,12 @@ console.log("Páginas protegidas conferidas: apresentação Open Sea do Gustavo 
          "Conte o que você procura. A mensagem sai pronta para o meu WhatsApp e eu te atendo pessoalmente.")
        .replace("Trabalho com lançamentos na planta, imóveis prontos e oportunidades para morar, veranear ou investir, sempre com tabela atualizada e o fluxo de pagamento explicado parcela por parcela.",
          "Atendo quem quer comprar em Itapoá com acompanhamento pessoal, da primeira conversa às chaves.")
-       .replace("Valores, disponibilidade e condições conforme as tabelas das incorporadoras na data indicada. Podem mudar sem aviso prévio. Imagens dos empreendimentos são ilustrativas.",
-         "Perfil pessoal do Renan Martins. Imóveis e tabelas são apresentados pessoalmente, no atendimento.");
+       .replace("Renan Fernandes de Bittencourt Martins — Corretor de Imóveis | CRECI-SC 77906F. Site pessoal de apresentação e atendimento comercial. Todos os imóveis divulgados pertencem à carteira da Cleverson Imóveis (CV Imóveis, CRECI-J 9468-J), responsável pela intermediação. Valores e disponibilidade sujeitos a alteração sem aviso prévio.",
+         "Renan Fernandes de Bittencourt Martins — Corretor de Imóveis | CRECI-SC 77906F. Site pessoal de apresentação e atendimento comercial. Todos os imóveis divulgados pertencem à carteira da Cleverson Imóveis (CV Imóveis, CRECI-J 9468-J), responsável pela intermediação. Valores e disponibilidade sujeitos a alteração sem aviso prévio.");
   h = h.replace(/<nav aria-label="Imóveis por empreendimento".*?<\/nav>/s, "");
+  h = h.replace(/<div class="aviso-final" role="note">[\s\S]*?<\/div>\s*<footer>/,
+    '<div class="aviso-final" role="note"><div class="wrap"><p><b>Atendimento pessoal.</b> Me chama no WhatsApp e eu te apresento as opções que combinam com você.</p><a class="btn" href="https://wa.me/5547992011013?text=Ol%C3%A1%20Renan%2C%20vim%20pelo%20seu%20site." target="_blank" rel="noopener">Falar com o Renan</a></div></div>\n<footer>');
+
   const GUARD = `<script>/* perfil-pessoal: rotas de imóveis fora do público */\n(function(){function g(){var x=(location.hash||'').slice(1);if(['empreendimentos','unidades','simulador'].indexOf(x)>=0||x.indexOf('emp-')===0||x.indexOf('unidade-')===0){location.hash='inicio';}}window.addEventListener('hashchange',g);g();})();\n</script>`;
   if (!h.includes("perfil-pessoal: rotas")) h = h.replace("</body>", GUARD + "\n</body>");
   if (h.includes('data-v="empreendimentos"') || h.includes("Ver empreendimentos"))
