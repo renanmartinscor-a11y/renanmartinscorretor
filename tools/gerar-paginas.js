@@ -727,10 +727,11 @@ document.addEventListener("click",function(e){if(!e.target.closest("#menu")&&!e.
 }
 
 
-// ---------- 6f. Botão "Me conheça" no hero da home ----------
+// ---------- 6f. Item "Me conheça" no menu da home ----------
 // Correção do Renan (16/12/2026): tirar a miniatura/card dele do carrossel
-// e deixar o carrossel como estava antes (só empreendimentos). No hero fica
-// o botão "Me conheça", que rola suavemente até a seção "Quem vai te
+// e deixar o carrossel como estava antes (só empreendimentos), sem card
+// dele no hero. No menu principal fica o item "Me conheça", que rola
+// suavemente até a seção "Quem vai te
 // atender" (id sobre-mim), onde a foto redimensionada dele continua.
 // Se a sincronização do Wix regenerar o index sem o botão/âncora/rota ou
 // com miniatura/slide dele de volta, corrige; sem âncoras, falha.
@@ -738,8 +739,9 @@ document.addEventListener("click",function(e){if(!e.target.closest("#menu")&&!e.
   const p = path.join(ROOT, "index.html");
   if (fs.existsSync(p)) {
     let h = fs.readFileSync(p, "utf8");
-    const BTN = "<a class=\"btn ghost\" id=\"btnMeConheca\" href=\"#sobre-mim\" style=\"background:#F1E3C4;color:#13233F;border-color:#F1E3C4\">Me conhe\u00e7a \u2193</a>";
-    const VER_EMP = "<a class=\"btn ghost\" href=\"#empreendimentos\">Ver empreendimentos</a>";
+    const HERO_BTN = "<a class=\"btn ghost\" id=\"btnMeConheca\" href=\"#sobre-mim\" style=\"background:#F1E3C4;color:#13233F;border-color:#F1E3C4\">Me conhe\u00e7a \u2193</a>";
+    const MENU_ITEM = "<a href=\"#sobre-mim\" id=\"menuMeConheca\">Me conhe\u00e7a</a>";
+    const CONTATO = "<a href=\"#contato\" data-v=\"contato\">Contato</a>";
     const ABOUT_OLD = "<div class=\"wrap sec\">\n    <div class=\"about\">";
     const ABOUT_NEW = "<div class=\"wrap sec\" id=\"sobre-mim\" style=\"scroll-margin-top:80px\">\n    <div class=\"about\">";
     const ROUTE_OLD = "else if(h==='serie-coberturas')";
@@ -752,9 +754,10 @@ document.addEventListener("click",function(e){if(!e.target.closest("#menu")&&!e.
     h = h.replace(/<!-- carrossel-renan(?:-mini)? -->[\s\S]*?(?=<span class="credit" id="heroCredit"><\/span>)/, "");
     h = h.replace(FOTO_MINI, "");
     if (PREV_JS.test(h)) h = h.replace(PREV_JS, () => OLD_SET);
-    if (!h.includes("btnMeConheca")) {
-      if (!h.includes(VER_EMP)) throw new Error("Âncora do hero sumiu, sincronização interrompida: botão Me conheça");
-      h = h.replace(VER_EMP, VER_EMP + "\n        " + BTN);
+    h = h.replace("\n        " + HERO_BTN, "").replace(HERO_BTN, "");
+    if (!h.includes("menuMeConheca")) {
+      if (!h.includes(CONTATO)) throw new Error("Âncora do menu sumiu, sincronização interrompida: item Me conheça");
+      h = h.replace(CONTATO, MENU_ITEM + "\n      " + CONTATO);
     }
     if (!h.includes('id="sobre-mim"')) {
       if (!h.includes(ABOUT_OLD)) throw new Error("Âncora da seção sobre sumiu, sincronização interrompida: botão Me conheça");
@@ -764,12 +767,12 @@ document.addEventListener("click",function(e){if(!e.target.closest("#menu")&&!e.
       if (!h.includes(ROUTE_OLD)) throw new Error("Âncora da rota sumiu, sincronização interrompida: botão Me conheça");
       h = h.replace(ROUTE_OLD, ROUTE_NEW);
     }
-    if (h.includes("heroRenan") || h.includes("__renan__") || h.includes("heroDots")) {
+    if (h.includes("btnMeConheca") || h.includes("heroRenan") || h.includes("__renan__") || h.includes("heroDots")) {
       throw new Error("Miniatura/slide do Renan voltou ao carrossel, sincronização interrompida");
     }
     if (h !== antes) {
       fs.writeFileSync(p, h);
-      console.log("Carrossel só de empreendimentos + botão Me conheça garantidos na home.");
+      console.log("Carrossel só de empreendimentos + Me conheça no menu garantidos na home.");
     }
   }
 }
