@@ -672,6 +672,12 @@ header.top nav.menu a.menu-corretor{margin-top:6px;border-top:1px solid rgba(255
 <style id="perfil-pessoal">/* Perfil pessoal: imóveis só na Área do Corretor restrita */
 #buscar,#homeVenda,#v-empreendimentos,#v-emp,#v-unidades,#v-simulador,.serie-price{display:none!important}
 .sec:has(>#featuredCards){display:none!important}
+.rodape-itapoa{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 auto 34px}
+.rodape-itapoa figure{margin:0;border-radius:16px;overflow:hidden;position:relative;background:#13233F}
+.rodape-itapoa img{width:100%;height:150px;object-fit:cover;display:block}
+.rodape-itapoa figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;color:#fff;font-size:13px;font-weight:600;background:linear-gradient(transparent,rgba(6,18,36,.78))}
+.rodape-credito{max-width:1200px;margin:14px auto 0;padding:0 20px;text-align:center;font-size:11px;opacity:.65}
+@media(max-width:800px){.rodape-itapoa{grid-template-columns:1fr 1fr}.rodape-itapoa img{height:118px}}
 </style>
 </head>
 <body>
@@ -1013,13 +1019,20 @@ header.top nav.menu a.menu-corretor{margin-top:6px;border-top:1px solid rgba(255
 
 <div class="aviso-final" role="note"><div class="wrap"><p><b>Atendimento pessoal.</b> Me chama no WhatsApp e eu te apresento as opções que combinam com você.</p><a class="btn" href="https://wa.me/5547992011013?text=Ol%C3%A1%20Renan%2C%20vim%20pelo%20seu%20site." target="_blank" rel="noopener">Falar com o Renan</a></div></div>
 <footer>
+<div class="wrap rodape-itapoa" aria-label="Imagens de Itapoá">
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Itapoa-3_-Pedra.jpg/1280px-Itapoa-3_-Pedra.jpg" alt="Terceira Pedra e praia de Itapema do Norte, em Itapoá" loading="lazy"><figcaption>Itapema do Norte · Três Pedras</figcaption></figure>
+<figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Itapo%C3%A1%20(SC)%20-%20Barra%20do%20Sa%C3%AD%20-%20panoramio.jpg?width=1000" alt="Praia da Barra do Saí, em Itapoá" loading="lazy"><figcaption>Barra do Saí</figcaption></figure>
+<figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Itapo%C3%A1%20(SC)%20-%20Praia%20Central%20-%20panoramio.jpg?width=1000" alt="Praia Central de Itapoá" loading="lazy"><figcaption>Praia Central</figcaption></figure>
+<figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Itapo%C3%A1%20SC%20-%20panoramio.jpg?width=1000" alt="Vista da orla de Itapoá" loading="lazy"><figcaption>Orla de Itapoá</figcaption></figure>
+</div>
   <div class="wrap">
     <div><img src="/logo/logo-completo.png" alt="Renan Martins, Corretor de Imóveis" style="width:210px;max-width:100%;height:auto;display:block"><p style="margin-top:18px">Corretor de imóveis em Itapoá/SC · CRECI 77906F<br>Cleverson Imóveis LTDA · CRECI-J 6734-J</p></div>
     <div><b>Contato</b><p style="margin-top:8px"><a href="https://wa.me/5547992011013" target="_blank" rel="noopener">WhatsApp (47) 99201-1013</a><br><a href="https://www.instagram.com/r.martinscorretor/" target="_blank" rel="noopener">@r.martinscorretor</a><br>Av. 780 André Rodrigues de Freitas, 287 · Itapema do Norte, Itapoá/SC</p></div>
-    <div><b>Aviso</b><p style="margin-top:8px">Valores, disponibilidade e condições conforme as tabelas das incorporadoras na data indicada. Podem mudar sem aviso prévio. Imagens dos empreendimentos são ilustrativas.</p></div>
+    <div><b>Aviso</b><p style="margin-top:8px">Renan Fernandes de Bittencourt Martins — Corretor de Imóveis | CRECI-SC 77906F. Site pessoal de apresentação e atendimento comercial. Todos os imóveis divulgados pertencem à carteira da Cleverson Imóveis (CV Imóveis, CRECI-J 9468-J), responsável pela intermediação. Valores e disponibilidade sujeitos a alteração sem aviso prévio.</p></div>
   </div>
 <!--seo-links--><!--/seo-links-->
-<p style="text-align:center;font-size:12px;opacity:.7;margin:8px 0 0"><a href="/corretores/" rel="nofollow" style="color:inherit">Área do Corretor</a></p></footer>
+<p style="text-align:center;font-size:12px;opacity:.7;margin:8px 0 0"><a href="/corretores/" rel="nofollow" style="color:inherit">Área do Corretor</a></p><p class="rodape-credito">Fotos de Itapoá: <a href="https://commons.wikimedia.org/wiki/Category:Itapo%C3%A1" target="_blank" rel="noopener">Wikimedia Commons</a>, licenças livres.</p>
+</footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeria"><button class="btn line sm x" id="lbX" type="button">Fechar</button><button class="nav prev" id="lbP" aria-label="Anterior">‹</button><img id="lbImg" alt=""><button class="nav next" id="lbN" aria-label="Próxima">›</button><div class="cnt" id="lbC"></div></div>
 <div class="cmpbar" id="cmpBar"><div class="wrap"><span class="cap">Comparar</span><div class="chips" id="cmpChips"></div><button class="btn sm" id="cmpOpen" type="button">Comparar agora</button><button class="btn line sm" id="cmpClear" type="button">Limpar</button></div></div>

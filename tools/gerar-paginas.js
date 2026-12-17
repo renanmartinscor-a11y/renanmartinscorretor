@@ -861,6 +861,24 @@ console.log("Páginas protegidas conferidas: apresentação Open Sea do Gustavo 
   h = h.replace(/<div class="aviso-final" role="note">[\s\S]*?<\/div>\s*<footer>/,
     '<div class="aviso-final" role="note"><div class="wrap"><p><b>Atendimento pessoal.</b> Me chama no WhatsApp e eu te apresento as opções que combinam com você.</p><a class="btn" href="https://wa.me/5547992011013?text=Ol%C3%A1%20Renan%2C%20vim%20pelo%20seu%20site." target="_blank" rel="noopener">Falar com o Renan</a></div></div>\n<footer>');
 
+  const RODAPE_CSS = ".rodape-itapoa{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 auto 34px}\n.rodape-itapoa figure{margin:0;border-radius:16px;overflow:hidden;position:relative;background:#13233F}\n.rodape-itapoa img{width:100%;height:150px;object-fit:cover;display:block}\n.rodape-itapoa figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;color:#fff;font-size:13px;font-weight:600;background:linear-gradient(transparent,rgba(6,18,36,.78))}\n.rodape-credito{max-width:1200px;margin:14px auto 0;padding:0 20px;text-align:center;font-size:11px;opacity:.65}\n@media(max-width:800px){.rodape-itapoa{grid-template-columns:1fr 1fr}.rodape-itapoa img{height:118px}}\n";
+  const RODAPE_STRIP = "<div class=\"wrap rodape-itapoa\" aria-label=\"Imagens de Itapo\u00e1\">\n<figure><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Itapoa-3_-Pedra.jpg/1280px-Itapoa-3_-Pedra.jpg\" alt=\"Terceira Pedra e praia de Itapema do Norte, em Itapo\u00e1\" loading=\"lazy\"><figcaption>Itapema do Norte \u00b7 Tr\u00eas Pedras</figcaption></figure>\n<figure><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Itapo%C3%A1%20(SC)%20-%20Barra%20do%20Sa%C3%AD%20-%20panoramio.jpg?width=1000\" alt=\"Praia da Barra do Sa\u00ed, em Itapo\u00e1\" loading=\"lazy\"><figcaption>Barra do Sa\u00ed</figcaption></figure>\n<figure><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Itapo%C3%A1%20(SC)%20-%20Praia%20Central%20-%20panoramio.jpg?width=1000\" alt=\"Praia Central de Itapo\u00e1\" loading=\"lazy\"><figcaption>Praia Central</figcaption></figure>\n<figure><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Itapo%C3%A1%20SC%20-%20panoramio.jpg?width=1000\" alt=\"Vista da orla de Itapo\u00e1\" loading=\"lazy\"><figcaption>Orla de Itapo\u00e1</figcaption></figure>\n</div>\n";
+  const RODAPE_CREDIT = "<p class=\"rodape-credito\">Fotos de Itapo\u00e1: <a href=\"https://commons.wikimedia.org/wiki/Category:Itapo%C3%A1\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>, licen\u00e7as livres.</p>\n";
+  // Rodapé sem imóveis: imagens de Itapoá (Wikimedia Commons, licenças livres)
+  if (!h.includes(".rodape-itapoa{")) {
+    const iCss = h.indexOf('id="perfil-pessoal"');
+    const jCss = h.indexOf("</style>", iCss);
+    if (iCss >= 0 && jCss > iCss) h = h.slice(0, jCss) + RODAPE_CSS + h.slice(jCss);
+  }
+  if (!h.includes('class="wrap rodape-itapoa"'))
+    h = h.replace("<footer>\n  <div class=\"wrap\">", "<footer>\n" + RODAPE_STRIP + "  <div class=\"wrap\">");
+  if (!h.includes("rodape-credito"))
+    h = h.replace("Área do Corretor</a></p></footer>", "Área do Corretor</a></p>" + RODAPE_CREDIT + "</footer>");
+  h = h.replace("Valores, disponibilidade e condições conforme as tabelas das incorporadoras na data indicada. Podem mudar sem aviso prévio. Imagens dos empreendimentos são ilustrativas.",
+    "Renan Fernandes de Bittencourt Martins — Corretor de Imóveis | CRECI-SC 77906F. Site pessoal de apresentação e atendimento comercial. Todos os imóveis divulgados pertencem à carteira da Cleverson Imóveis (CV Imóveis, CRECI-J 9468-J), responsável pela intermediação. Valores e disponibilidade sujeitos a alteração sem aviso prévio.");
+  if (!h.includes('class="wrap rodape-itapoa"') || h.includes("Imóveis por empreendimento"))
+    throw new Error("Rodapé: imagens de Itapoá sumiram ou imóveis voltaram, sincronização interrompida.");
+
   const GUARD = `<script>/* perfil-pessoal: rotas de imóveis fora do público */\n(function(){function g(){var x=(location.hash||'').slice(1);if(['empreendimentos','unidades','simulador'].indexOf(x)>=0||x.indexOf('emp-')===0||x.indexOf('unidade-')===0){location.hash='inicio';}}window.addEventListener('hashchange',g);g();})();\n</script>`;
   if (!h.includes("perfil-pessoal: rotas")) h = h.replace("</body>", GUARD + "\n</body>");
   if (h.includes('data-v="empreendimentos"') || h.includes("Ver empreendimentos"))
