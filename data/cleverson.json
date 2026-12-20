@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizado": "2026-12-20T01:29:03.776Z",
+ "atualizado": "2026-12-20T22:20:17.094Z",
  "fonte": "https://cleversonimoveis.com.br",
  "imoveis": [
   {
@@ -2666,26 +2666,36 @@
     "Construtora": "Vamaj",
     "Data de Entrega": "Dezembro/2026",
     "Área Útil": "88 m²",
-    "Última atualização do imóvel": "30/11/2026 11:05:50",
+    "Última atualização do imóvel": "20/12/2026 15:42:39",
     "Endereço": "Rua 940 Progresso , N°: 140 , Villagio Pérola Residence , Villagio Pérola Residence",
     "Bairro": "Itapema do Norte",
     "Cidade": "Itapoá",
     "Estado": "Santa Catarina, Brasil"
    },
    "fotosOrigem": [
-    "https://img.apresenta.me/M7UtVktPLcjSMzE2SDRKTTKySDFIMovPSSzITM7LLCrQtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
-    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpqQVZeibGBolGqUlGFikGSWbxOYkFmcl5mUUF_hamJpbmZkb66XmZKTmZpUm2mWqWBuamtskA.jpeg",
-    "https://img.apresenta.me/M7EtVktPLcjSMzE2SDRKTTKySDFIMovPSSzITM7LLCrQtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
-    "https://img.apresenta.me/M7YtVktPLcjSMzE2SDRKTTKySDFIMovPSSzITM7LLCrQtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
-    "https://img.apresenta.me/BcFJCsAgDADA3_RYJXU95C3FDYmIDS3F73emkGywhu4NSC-0JuMwp07YMoaqs7tmEi6LH1HBmugdqr64Tv4yMUTtLZUf.jpeg",
-    "https://img.apresenta.me/M7QtVktPLcjSMzE2SDRKTTKySDFIMovPSSzITM7LLCrQtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
-    "https://img.apresenta.me/M7AtVktPLcjSMzE2SDRKTTKySDFIMovPSSzITM7LLCrQtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
-    "https://img.apresenta.me/M7UtVksvyNIzMDNKMUuzMDNPMUgyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7UtVksvyNJLNjdPtUyzMDNPMUgyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7UtVksvyNIzMUuzTE6zMDNPMUgyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLS7E0NkkzNzSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl6aSmWxiZp5oZGFkZJZvHFqemJuZn6FqYmluZmRvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
+    "https://img.apresenta.me/M7EtVksvyNJLS7E0NkkzNzSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7YtVksvyNJLS7E0NkkzNzSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/S7YtKFczNbHNL1czsi1WSy-I0ktLsTQ2STM3NLIwSjKLL05NT8zN1LcwNbE0NzPST8-LTMnJLE2yzVSzNDA3tU0GAA.jpg",
+    "https://img.apresenta.me/M7QtVksvyNJLS7E0NkkzNzSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7AtVksvyNJLS7E0NkkzNzSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLTTVJTk01NzSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzN001NEozNzSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzTkk2MUszNzSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLMTW1tEgzNzSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLtjAzSEozNzSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzNjUzTkkzNzSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLMTIxTkszNzSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLNjJPMzSwMDSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzMjZMMzawMDSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLsUgyMTOwMDSyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
     "https://img.apresenta.me/M7UtVksvyNJLM04xSk2zMDNPMUgyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
     "https://img.apresenta.me/M7UtVktPLcjSMzNPskhNszAzTzFIMosvTk1PzM3UtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
-    "https://img.apresenta.me/M7UtVktPLcjSs0gzNTRNTTKySDFIMosvTk1PzM3UtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg"
+    "https://img.apresenta.me/M7UtVktPLcjSs0gzNTRNTTKySDFIMosvTk1PzM3UtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
+    "https://img.apresenta.me/M7UtVktPLcjSMzE2SDRKTTKySDFIMovPSSzITM7LLCrQtzA1sTQ3M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
+    "https://img.apresenta.me/M7UtVksvyNKzsDROMzC2MDKyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLTTRPNTa2MDKyMEoyiy9OTU-MzdS3MDWxNDcz0k-Py0zJySxNss1UszQwN7VNBgA.jpg"
    ],
    "fotos": [
     "/fotos/villagio-perola/01.jpg",
@@ -2700,7 +2710,17 @@
     "/fotos/villagio-perola/10.jpg",
     "/fotos/villagio-perola/11.jpg",
     "/fotos/villagio-perola/12.jpg",
-    "/fotos/villagio-perola/13.jpg"
+    "/fotos/villagio-perola/13.jpg",
+    "/fotos/villagio-perola/14.jpg",
+    "/fotos/villagio-perola/15.jpg",
+    "/fotos/villagio-perola/16.jpg",
+    "/fotos/villagio-perola/17.jpg",
+    "/fotos/villagio-perola/18.jpg",
+    "/fotos/villagio-perola/19.jpg",
+    "/fotos/villagio-perola/20.jpg",
+    "/fotos/villagio-perola/21.jpg",
+    "/fotos/villagio-perola/22.jpg",
+    "/fotos/villagio-perola/23.jpg"
    ],
    "capa": "/fotos/villagio-perola/capa.jpg"
   },
@@ -3976,64 +3996,6 @@
    "capa": "/fotos/jazz-residencial-costa-nobre/capa.jpg"
   },
   {
-   "slug": "residencial-vila-da-gloria",
-   "id": "residencial-vila-da-gloria",
-   "nome": "Residencial Vila da Glória",
-   "descricao": "VILA DA GLÓRIA RESIDENCIAL - FRENTE MAR!\n \nUm empreendimento que une localização, amplitude e conforto, a poucos passos do mar.\nCom apartamentos de 3 dormitórios, sendo 1 suíte, oferece plantas espaçosas de 112,94 m² a 127,73 m², além de opções Giardino de até 150,68 m². Ambientes integrados, sacadas com churrasqueira e excelente aproveitamento dos espaços proporcionam praticidade e bem-estar.\n \nLAZER NA COBERTURA:\n\n\nPiscina com deck;\n\n\nSalão de festas;\n\n\nRooftop com vista para o mar e a serra;\n\n\nLounge externo;\n\n\nPlayground;\n\n\nHorta vertical.\n\n\n \n \nPrevisão de entrega: Outubro de 2028.\nRegistro de Incorporação: R-2 da matrícula nº 42.456 – Registro de Imóveis de Itapoá/SC.",
-   "preco": 1067328.7,
-   "quartos": 3,
-   "banheiros": 1,
-   "endereco": "Rua 2521 Pajurá 209",
-   "cidade": "Itapoá",
-   "bairro": "",
-   "geo": {
-    "lat": -26.1707593,
-    "lng": -48.5853701
-   },
-   "comodidades": [],
-   "publicado": "2026-11-17T14:59:46-03:00",
-   "campos": {
-    "Referência": "192",
-    "Tipo de Imóvel": "Residencial » Apartamento",
-    "Estágio do Imóvel": "Em Construção",
-    "Quartos": "3 (sendo 1 suíte)",
-    "Sala": "1",
-    "Banheiro": "1",
-    "Estado de Conservação": "em construção",
-    "Construtora": "Sc/Pr",
-    "Data de Entrega": "Outubro/2028",
-    "Apartamentos por Andar": "4",
-    "Quantidade de Torres/Blocos": "1",
-    "Última atualização do imóvel": "10/12/2026 10:13:35",
-    "Endereço": "Rua 2521 Pajurá , N°: 209 , Residencial Vila da Glória",
-    "Cidade": "Itapoá",
-    "Estado": "Santa Catarina, Brasil"
-   },
-   "fotosOrigem": [
-    "https://img.apresenta.me/M7UtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl6BslpRgZp5qaJiYZJZvE5iQWZyXmZRQX6hkampqZmRvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
-    "https://img.apresenta.me/M7EtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7YtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/BcFRCoAgDADQ2_wzdTSlj50ldKIsxEYRXr-3hG0B7XwvQH6h27V5aehbopxDiefIpjL1MReQiCK6PrUO-QorHD4Ryw8.jpg",
-    "https://img.apresenta.me/M7QtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7AtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7UtVksvyNJLMU4zSUoxTbJMNEwyiy9OTU-MzdQ3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7UtVksvyNIzNDc1MEwzN01MNEwyiy9OTU-MzdQ3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg"
-   ],
-   "fotos": [
-    "/fotos/residencial-vila-da-gloria/01.jpg",
-    "/fotos/residencial-vila-da-gloria/02.jpg",
-    "/fotos/residencial-vila-da-gloria/03.jpg",
-    "/fotos/residencial-vila-da-gloria/04.jpg",
-    "/fotos/residencial-vila-da-gloria/05.jpg",
-    "/fotos/residencial-vila-da-gloria/06.jpg",
-    "/fotos/residencial-vila-da-gloria/07.jpg",
-    "/fotos/residencial-vila-da-gloria/08.jpg",
-    "/fotos/residencial-vila-da-gloria/09.jpg"
-   ],
-   "capa": "/fotos/residencial-vila-da-gloria/capa.jpg"
-  },
-  {
    "slug": "miramont",
    "id": "miramont",
    "nome": "Miramont",
@@ -4363,6 +4325,64 @@
     "/fotos/sobrado-centro-de-itapoa/28.jpg"
    ],
    "capa": "/fotos/sobrado-centro-de-itapoa/capa.jpg"
+  },
+  {
+   "slug": "residencial-vila-da-gloria",
+   "id": "residencial-vila-da-gloria",
+   "nome": "Residencial Vila da Glória",
+   "descricao": "VILA DA GLÓRIA RESIDENCIAL - FRENTE MAR!\n \nUm empreendimento que une localização, amplitude e conforto, a poucos passos do mar.\nCom apartamentos de 3 dormitórios, sendo 1 suíte, oferece plantas espaçosas de 112,94 m² a 127,73 m², além de opções Giardino de até 150,68 m². Ambientes integrados, sacadas com churrasqueira e excelente aproveitamento dos espaços proporcionam praticidade e bem-estar.\n \nLAZER NA COBERTURA:\n\n\nPiscina com deck;\n\n\nSalão de festas;\n\n\nRooftop com vista para o mar e a serra;\n\n\nLounge externo;\n\n\nPlayground;\n\n\nHorta vertical.\n\n\n**RESIDENCIAL VILA DA GLÓRIA – ITAPOÁ**\nTabela de preços – Novembro/2026\n101 - Área: 127,73 m² Garagem: 25 m² R$ 1.473.343,00\n102 - Área: 119,24 m² Garagem: 25 m² R$ 1.293.327,00\n103 - Área: 116,83 m² Garagem: 12,50 m² R$ 1.159.328,00\n104 - Área: 112,94 m² Garagem: 12,50 m² R$ 1.152.328,00\n201 - Área: 127,73 m² Garagem: 12,50 m² R$ 1.375.549,00\n203 - Área: 116,83 m² Garagem: 12,50 m² R$ 1.188.486,00\n204 - Área: 112,94 m² Garagem: 12,50 m² R$ 1.130.398,00\n304 - Área: 112,94 m² Garagem: 12,50 m² R$ 1.158.306,00\n401 - Área: 127,73 m² Garagem: 25 m² R$ 1.502.535,00\n403 - Área: 116,83 m² Garagem: 25 m² R$ 1.306.502,00\n404 - Área: 112,94 m² Garagem: 12,50 m² R$ 1.186.346,00\n503 - Área: 116,83 m² Garagem: 25 m² R$ 1.335.315,00\n504 - Área: 112,94 m² Garagem: 25 m² R$ 1.273.826,00\n \n3 quartos, sendo 1 suíte. Opções com garden privativo.\n*Diferenciais:*- 3 quartos, sendo 1 suíte.- Vagas de garagem conforme unidade.- Unidades com opções de garden privativo.\n \n \nPrevisão de entrega: Outubro de 2028.\nRegistro de Incorporação: R-2 da matrícula nº 42.456 – Registro de Imóveis de Itapoá/SC.",
+   "preco": 1130398,
+   "quartos": 3,
+   "banheiros": 1,
+   "endereco": "Rua 2521 Pajurá 209",
+   "cidade": "Itapoá",
+   "bairro": "",
+   "geo": {
+    "lat": -26.1707593,
+    "lng": -48.5853701
+   },
+   "comodidades": [],
+   "publicado": "2026-11-17T14:59:46-03:00",
+   "campos": {
+    "Referência": "192",
+    "Tipo de Imóvel": "Residencial » Apartamento",
+    "Estágio do Imóvel": "Em Construção",
+    "Quartos": "3 (sendo 1 suíte)",
+    "Sala": "1",
+    "Banheiro": "1",
+    "Estado de Conservação": "em construção",
+    "Construtora": "Sc/Pr",
+    "Data de Entrega": "Outubro/2028",
+    "Apartamentos por Andar": "4",
+    "Quantidade de Torres/Blocos": "1",
+    "Última atualização do imóvel": "20/12/2026 10:48:50",
+    "Endereço": "Rua 2521 Pajurá , N°: 209 , Residencial Vila da Glória",
+    "Cidade": "Itapoá",
+    "Estado": "Santa Catarina, Brasil"
+   },
+   "fotosOrigem": [
+    "https://img.apresenta.me/M7UtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl6BslpRgZp5qaJiYZJZvE5iQWZyXmZRQX6hkampqZmRvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
+    "https://img.apresenta.me/M7EtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7YtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/BcFRCoAgDADQ2_wzdTSlj50ldKIsxEYRXr-3hG0B7XwvQH6h27V5aehbopxDiefIpjL1MReQiCK6PrUO-QorHD4Ryw8.jpg",
+    "https://img.apresenta.me/M7QtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7AtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLMU4zSUoxTbJMNEwyiy9OTU-MzdQ3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzNDc1MEwzN01MNEwyiy9OTU-MzdQ3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg"
+   ],
+   "fotos": [
+    "/fotos/residencial-vila-da-gloria/01.jpg",
+    "/fotos/residencial-vila-da-gloria/02.jpg",
+    "/fotos/residencial-vila-da-gloria/03.jpg",
+    "/fotos/residencial-vila-da-gloria/04.jpg",
+    "/fotos/residencial-vila-da-gloria/05.jpg",
+    "/fotos/residencial-vila-da-gloria/06.jpg",
+    "/fotos/residencial-vila-da-gloria/07.jpg",
+    "/fotos/residencial-vila-da-gloria/08.jpg",
+    "/fotos/residencial-vila-da-gloria/09.jpg"
+   ],
+   "capa": "/fotos/residencial-vila-da-gloria/capa.jpg"
   },
   {
    "slug": "ilha-da-paz",
