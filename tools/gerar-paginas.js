@@ -916,3 +916,61 @@ console.log("Páginas protegidas conferidas: apresentação Open Sea do Gustavo 
     `User-agent: *\nAllow: /\nDisallow: /corretores/\nDisallow: /crm/\nDisallow: /imoveis/\nDisallow: /apresentacao/\n\nSitemap: ${SITE}/sitemap.xml\n`);
   console.log("Perfil pessoal garantido: imóveis fora do público (" + stubs + " URLs redirecionadas), área restrita intacta.");
 }
+
+
+// ---------- 6h. Série Coberturas: Episódio 3 — Cobertura do Unik (embed YouTube Fq-W00ncCDU, mesmo padrão dos eps 1 e 2, SEM preço) ----------
+{
+  const p = path.join(ROOT, "index.html");
+  let h = fs.readFileSync(p, "utf8");
+  if (h.includes('id="serieModal"') && !h.includes("/* serie-ep3 */")) {
+    const YT3 = "https://i.ytimg.com/vi/Fq-W00ncCDU/hqdefault.jpg";
+    const WA3 = "https://wa.me/5547992011013?text=" + encodeURIComponent("Olá Renan, vi o episódio 3 da série da melhor cobertura de Itapoá (Cobertura do Unik) e quero conhecer essa cobertura.");
+    h = h.replace("</head>", `<style>/* serie-ep3 */
+.serie-thumbs{grid-template-columns:repeat(3,1fr)}
+@media (min-width:701px){.serie-grid{grid-template-columns:minmax(0,1fr) 500px}}
+@media (max-width:700px){.serie-thumbs{grid-template-columns:repeat(3,1fr);max-width:340px}}
+</style>
+</head>`);
+    h = h.replace("Série em vídeo · Episódio 2 no ar", "Série em vídeo · Episódio 3 no ar");
+    h = h.replace('<p class="serie-ep">Episódio 2 · Cobertura com terraço privativo e jacuzzi</p>',
+      '<p class="serie-ep">Episódio 3 · Cobertura do Unik</p>');
+    h = h.replace('<p class="serie-text">94 m² de apartamento + 90 m² de terraço privativo com área de festas, jacuzzi e churrasqueira, vista mar. Dê o play e veja a segunda candidata por dentro — o episódio 1, do Ocean Beach 501, continua ao lado.</p>',
+      '<p class="serie-text">Cobertura em obra com 4 suítes em dois pisos, piscina privativa, churrasqueira e vista mar permanente. Dê o play e veja a terceira candidata por dentro — os episódios 1 e 2 continuam ao lado.</p>');
+    h = h.replace(/<div class="serie-stats" aria-label="Características da cobertura do episódio 2">[\s\S]*?<\/div>/,
+      `<div class="serie-stats" aria-label="Características da cobertura do episódio 3">
+            <span>4 suítes</span>
+            <span>Dois pisos · piscina privativa</span>
+            <span>Churrasqueira · vista mar permanente</span>
+          </div>`);
+    h = h.replace(/<div class="serie-actions">[\s\S]*?<\/div>/,
+      `<div class="serie-actions">
+            <button class="btn" type="button" data-serie-open-ep3>▶ Ver episódio 3</button>
+            <button class="btn line" type="button" data-serie-open-ep2>▶ Episódio 2</button>
+            <button class="btn line" type="button" data-serie-open>▶ Episódio 1</button>
+            <a class="btn line" href="${WA3}" target="_blank" rel="noopener">Quero conhecer</a>
+          </div>`);
+    h = h.replace('<p class="serie-caption"><b>Episódio 2</b> · Novo</p>',
+      '<p class="serie-caption"><b>Episódio 2</b> · Terraço privativo e jacuzzi</p>');
+    h = h.replace(/(<div class="serie-thumbs">\s*)/,
+      `$1<div class="serie-video">
+            <button class="serie-thumb" type="button" data-serie-open-ep3 aria-label="Assistir ao episódio 3 em tela cheia">
+              <img src="${YT3}" alt="Episódio 3: Cobertura do Unik" loading="lazy">
+              <span class="serie-play" aria-hidden="true">▶</span>
+            </button>
+            <p class="serie-caption"><b>Episódio 3</b> · Novo</p>
+          </div>
+          `);
+    h = h.replace('<strong id="serieModalTitle">Episódio 2 · Cobertura com terraço privativo</strong>',
+      '<strong id="serieModalTitle">Episódio 3 · Cobertura do Unik</strong>');
+    h = h.replace('<button class="serie-ep-btn on" type="button" data-serie-episode data-video-id="po24-72gqYA"',
+      `<button class="serie-ep-btn on" type="button" data-serie-episode data-video-id="Fq-W00ncCDU" data-title="Episódio 3 · Cobertura do Unik">
+            <img src="${YT3}" alt="" loading="lazy">
+            <span><small>Episódio 3</small><b>Cobertura do Unik · 4 suítes · vista mar</b></span>
+          </button>
+          <button class="serie-ep-btn" type="button" data-serie-episode data-video-id="po24-72gqYA"`);
+    h = h.replace("document.querySelectorAll('[data-serie-open-ep2]').forEach(function(b){b.addEventListener('click',function(){open(modal.querySelector('[data-video-id=\"po24-72gqYA\"]'));});});",
+      "document.querySelectorAll('[data-serie-open-ep2]').forEach(function(b){b.addEventListener('click',function(){open(modal.querySelector('[data-video-id=\"po24-72gqYA\"]'));});});\n    document.querySelectorAll('[data-serie-open-ep3]').forEach(function(b){b.addEventListener('click',function(){open(modal.querySelector('[data-video-id=\"Fq-W00ncCDU\"]'));});});");
+    fs.writeFileSync(p, h);
+    console.log("Série Coberturas: episódio 3 (Unik) injetado no index.html");
+  }
+}
