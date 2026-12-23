@@ -159,7 +159,7 @@ main{max-width:1080px;margin:0 auto;padding:22px 18px 60px}
   document.addEventListener('keydown',function(e){ if(lb.hidden) return; if(e.key==='Escape') lb.hidden=true; if(e.key==='ArrowLeft') show(i-1); if(e.key==='ArrowRight') show(i+1); });
   document.getElementById('vidPlay').addEventListener('click',function(){
     var box=document.getElementById('vidBox'); this.querySelector('span:last-child').textContent='Carregando o vídeo…';
-    fetch('video.b64').then(function(r){return r.text();}).then(function(t){
+    Promise.all([fetch('video-1.b64').then(function(r){return r.text();}),fetch('video-2.b64').then(function(r){return r.text();})]).then(function(pp){var t=pp.join('');
       var bin=atob(t.replace(/\s/g,'')), arr=new Uint8Array(bin.length);
       for(var k=0;k<bin.length;k++) arr[k]=bin.charCodeAt(k);
       var url=URL.createObjectURL(new Blob([arr],{type:'video/mp4'}));

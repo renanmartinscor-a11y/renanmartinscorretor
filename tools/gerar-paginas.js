@@ -982,7 +982,7 @@ console.log("Páginas protegidas conferidas: apresentação Open Sea do Gustavo 
 // Área do dono sumirem, a sincronização falha e nada é publicado.
 {
   const base = path.join(ROOT, "corretores", "ap-mobiliado-850");
-  for (const rel of ["index.html", "fotos-1.js", "fotos-2.js", "fotos-3.js", "video.b64"]) {
+  for (const rel of ["index.html", "fotos-1.js", "fotos-2.js", "fotos-3.js", "video-1.b64", "video-2.b64"]) {
     const p = path.join(base, rel);
     if (!fs.existsSync(p) || fs.statSync(p).size < 10000) {
       throw new Error("Página do ap de R$ 850 mil sumiu, sincronização interrompida: " + rel);
