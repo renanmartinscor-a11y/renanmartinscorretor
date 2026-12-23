@@ -974,3 +974,28 @@ console.log("Páginas protegidas conferidas: apresentação Open Sea do Gustavo 
     console.log("Série Coberturas: episódio 3 (Unik) injetado no index.html");
   }
 }
+
+// ---------- 10. Página restrita do ap mobiliado de R$ 850 mil ----------
+// Pedido do Renan (23/12/2026): fotos do Drive na Área do Corretor restrita,
+// página própria do ap de R$ 850 mil com galeria, vídeo e ficha confirmada.
+// Não aparece no site público. Se a página, as fotos, o vídeo ou o link na
+// Área do dono sumirem, a sincronização falha e nada é publicado.
+{
+  const base = path.join(ROOT, "corretores", "ap-mobiliado-850");
+  for (const rel of ["index.html", "fotos-1.js", "fotos-2.js", "fotos-3.js", "video.b64"]) {
+    const p = path.join(base, rel);
+    if (!fs.existsSync(p) || fs.statSync(p).size < 10000) {
+      throw new Error("Página do ap de R$ 850 mil sumiu, sincronização interrompida: " + rel);
+    }
+  }
+  const pc = path.join(ROOT, "corretores", "index.html");
+  let idx = fs.readFileSync(pc, "utf8");
+  if (!idx.includes("/corretores/ap-mobiliado-850/")) {
+    const marca = '<div class="card dcard">\n        <div class="dh"><h3>Acessos e compartilhamentos</h3>';
+    const card = `<!-- ap-mobiliado-850 -->\n      <div class="card dcard">\n        <div class="dh"><h3>Apartamento mobiliado · R$ 850 mil</h3><a class="btn s" href="/corretores/ap-mobiliado-850/">Abrir fotos e ficha</a></div>\n        <p class="note" style="margin-bottom:0">Itapema do Norte, a ±300 m do mar — 34 fotos e vídeo do apartamento, só para você. Não aparece no site público.</p>\n      </div>\n\n      `;
+    if (!idx.includes(marca)) throw new Error("Âncora do card do ap de R$ 850 mil sumiu em corretores/index.html, sincronização interrompida.");
+    idx = idx.replace(marca, card + marca);
+    fs.writeFileSync(pc, idx);
+  }
+  console.log("Página restrita do ap mobiliado de R$ 850 mil conferida (galeria, vídeo e link na Área do dono).");
+}
