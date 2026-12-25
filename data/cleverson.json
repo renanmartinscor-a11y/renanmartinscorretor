@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizado": "2026-12-24T19:15:01.121Z",
+ "atualizado": "2026-12-25T18:58:31.027Z",
  "fonte": "https://cleversonimoveis.com.br",
  "imoveis": [
   {
@@ -501,7 +501,16 @@
     "Garagem"
    ],
    "publicado": "2026-07-16T11:15:16-03:00",
-   "campos": {},
+   "campos": {
+    "Referência": "150",
+    "Tipo de Imóvel": "Residencial » Casa",
+    "Quartos": "2 (sendo 1 suíte)",
+    "Banheiros": "2",
+    "Vaga": "1",
+    "Área Privada": "56 m²",
+    "Última atualização do imóvel": "22/07/2026 10:25:56",
+    "Estado": ", Brasil"
+   },
    "fotosOrigem": [
     "https://img.apresenta.me/M7UtVksvyNIzNjE2TjQxN0_1ME00i89JLMhMzsssKtA3NDexMDMy0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
     "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl6xibGxokm5uapFqaJZvE5iQWZyXmZRQX6huYmFmZGRvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
