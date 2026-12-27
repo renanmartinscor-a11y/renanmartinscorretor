@@ -51,10 +51,26 @@ function lerDados(s) {
   };
   vm.createContext(ctx);
   vm.runInContext(s.slice(a, b + mark.length) + "\n;globalThis.__D={EMPS,UNITS};", ctx, { timeout: 5000 });
+  /* POIS_ALL fica logo depois do marcador (fora da faixa que a injeção extra-emps apaga): lê à parte */
+  try {
+    const i2 = s.indexOf("const POIS_ALL=", b);
+    const j2 = i2 >= 0 ? s.indexOf(";\n", i2) : -1;
+    if (i2 >= 0 && j2 > i2) { vm.runInContext(s.slice(i2, j2 + 1) + "\n;globalThis.__D.POIS_ALL=POIS_ALL;", ctx, { timeout: 5000 }); }
+  } catch (e) { console.log("POIS_ALL não lido:", e.message); }
+  if (!ctx.__D.POIS_ALL) ctx.__D.POIS_ALL = {};
   return ctx.__D;
 }
 
-const { EMPS, UNITS } = lerDados(html);
+const { EMPS, UNITS, POIS_ALL } = lerDados(html);
+
+// ---------- 1b. Proteção: todo empreendimento precisa de pontos próximos ----------
+// Mapa + pontos de interesse próximos em TODOS os empreendimentos e imóveis
+// (pedido do Renan em 27/12/2026). Se a sincronização apagar os POIS de
+// algum empreendimento, a geração falha em vez de publicar sem.
+{
+  const semPois = EMPS.filter((e) => { const P = POIS_ALL[e.id]; return !P || (!P.pois.length && !P.praia_m); }).map((e) => e.id);
+  if (semPois.length) throw new Error("POIS: empreendimentos sem pontos de interesse próximos: " + semPois.join(", ") + " — sincronização interrompida.");
+}
 
 // ---------- 2. Utilidades ----------
 const esc = (t) => String(t == null ? "" : t)
@@ -70,6 +86,16 @@ const entregaTxt = (e) => {
 const img = (id, w, h) => /^(\/|http)/.test(id) ? (id.startsWith("/") ? SITE + id : id) : "https://static.wixstatic.com/media/ad50e8_" + id + "~mv2.jpg/v1/fill/w_" + w + ",h_" + h + ",al_c,q_80,enc_auto/foto.jpg";
 const wa = (t) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
 const slug = (e) => e.id;
+const fmtDist = (m) => (m == null ? "" : m < 1000 ? "± " + Math.round(m / 10) * 10 + " m" : "± " + (m / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " km");
+const poisHTML = (id, nome) => {
+  const P = POIS_ALL[id]; if (!P || (!P.pois.length && !P.praia_m)) return "";
+  const itens = [];
+  if (P.praia_m) itens.push({ catLabel: "Praia", nome: "Praia e calçadão", m: P.praia_m });
+  P.pois.forEach((p) => itens.push(p));
+  itens.sort((a, b) => a.m - b.m);
+  const lis = itens.slice(0, 12).map((p) => `<li><span class="pc">${esc(p.catLabel)}</span> ${esc(p.nome)} <b>${esc(fmtDist(p.m))}</b></li>`).join("");
+  return `<h2>Pontos de interesse próximos</h2><p class="lead">Tudo pertinho do ${esc(nome)}:</p><ul class="pois">${lis}</ul><p class="aviso">Distâncias aproximadas em linha reta, levantadas em mapas públicos (OpenStreetMap).</p>`;
+};
 const local = (e) => [e.bairro && e.bairro !== e.cidade ? e.bairro : "", e.cidade + "/SC"].filter(Boolean).join(", ");
 const tipos = (us) => {
   const set = [...new Set(us.map((u) => String(u.quartos || "").split("·")[0].trim()).filter(Boolean))];
@@ -201,6 +227,7 @@ ${us.length ? `<div><dt>Unidades disponíveis</dt><dd>${us.length}</dd></div>` :
 </dl>`;
   b += `<a class="btn" href="${wa("Olá Renan, vi no seu site o " + e.nome + " e quero saber mais.")}">Quero saber mais pelo WhatsApp</a>`;
   b += `<a class="btn l" href="/#emp-${e.id}">Ver fluxo de pagamento e simulador</a>`;
+  b += poisHTML(e.id, e.nome);
 
   if (us.length) {
     b += `<h2>Unidades disponíveis</h2><div class="tw"><table><thead><tr><th>Unidade</th><th>Tipologia</th><th>Área privativa</th><th>Posição</th><th>Valor</th></tr></thead><tbody>`;
@@ -330,6 +357,7 @@ const VENDA = [];
       b += `<h2>Ficha do imóvel</h2><dl class="kv">` + ficha.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("") + `</dl>`;
       if (it.comodidades && it.comodidades.length) b += `<h2>Comodidades</h2><ul class="cols">` + it.comodidades.map((x) => `<li>${esc(x)}</li>`).join("") + `</ul>`;
       if (it.geo) b += `<p><a href="https://www.google.com/maps?q=${it.geo.lat},${it.geo.lng}" target="_blank" rel="noopener">Ver localização aproximada no mapa ↗</a></p>`;
+      b += poisHTML(it.id, g.nome);
       if (fotos.length > 1) b += `<h2>Todas as fotos (${fotos.length})</h2><div class="gridf">` + fotos.map((f, n) => `<button data-i="${n}" aria-label="Ampliar foto ${n + 1}"><img src="${f}" alt="${esc(g.nome)} · foto ${n + 1}" loading="lazy"></button>`).join("") + `</div>`;
       b += `<p class="aviso">Imóvel do portfólio da Cleverson Imóveis LTDA (CRECI-J 6734-J), atendimento do corretor Renan Martins (CRECI 77906F). Valor e disponibilidade podem mudar sem aviso prévio.</p>`;
       if (fotos.length) b += `<div class="lb" id="lb" hidden><button class="lbx" aria-label="Fechar">×</button><button class="lbp" aria-label="Foto anterior">‹</button><img alt=""><button class="lbn" aria-label="Próxima foto">›</button><span class="lbc"></span></div>
@@ -525,14 +553,14 @@ const PESSOA = {
   fs.writeFileSync(path.join(ROOT, "data", "corretores.json"), JSON.stringify({ gerado: new Date().toISOString(), emps, units }));
   // Apresentação rápida (só o que já está no site)
   const apEmps = EMPS.map((e) => ({ id: e.id, resumo: e.resumo || "", ficha: e.ficha || [], lazer: e.lazer || [], dif: e.dif || [],
-    condicoes: e.condicoes || [], plantas: e.plantas || [],
+    condicoes: e.condicoes || [], plantas: e.plantas || [], pois: POIS_ALL[e.id] || null,
     fotos: (e.imgs || []).filter((i) => !(e.plantas || []).some((p) => p[0] === i)).map((i) => img(i, 1600, 1000)) }));
   const apVenda = VENDA.map((g) => {
     const c = g.it.campos || {};
     const info = ["Tipo de Imóvel", "Estágio do Imóvel", "Quartos", "Banheiros", "Vagas", "Área Privada", "Área Útil", "Área Total", "Terreno"]
       .filter((k) => c[k]).map((k) => [k, String(c[k]).replace(/^.*»\s*/, "")]);
     return { id: "v-" + g.it.id, nome: g.nome, tipo: g.tipo, local: g.local, endereco: g.it.endereco || "", valor: Number(g.it.preco) || 0,
-      descricao: g.it.descricao || "", info, comodidades: g.it.comodidades || [], fotos: g.it.fotos || [], url: g.url.replace(SITE, "") };
+      descricao: g.it.descricao || "", info, comodidades: g.it.comodidades || [], fotos: g.it.fotos || [], pois: POIS_ALL[g.it.id] || null, url: g.url.replace(SITE, "") };
   });
   fs.writeFileSync(path.join(ROOT, "data", "apresentacao.json"), JSON.stringify({ gerado: new Date().toISOString(), emps: apEmps, venda: apVenda }));
 
@@ -861,23 +889,31 @@ console.log("Páginas protegidas conferidas: apresentação Open Sea do Gustavo 
   h = h.replace(/<div class="aviso-final" role="note">[\s\S]*?<\/div>\s*<footer>/,
     '<div class="aviso-final" role="note"><div class="wrap"><p><b>Atendimento pessoal.</b> Me chama no WhatsApp e eu te apresento as opções que combinam com você.</p><a class="btn" href="https://wa.me/5547992011013?text=Ol%C3%A1%20Renan%2C%20vim%20pelo%20seu%20site." target="_blank" rel="noopener">Falar com o Renan</a></div></div>\n<footer>');
 
-  const RODAPE_CSS = ".rodape-itapoa{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 auto 34px}\n.rodape-itapoa figure{margin:0;border-radius:16px;overflow:hidden;position:relative;background:#13233F}\n.rodape-itapoa img{width:100%;height:150px;object-fit:cover;display:block}\n.rodape-itapoa figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;color:#fff;font-size:13px;font-weight:600;background:linear-gradient(transparent,rgba(6,18,36,.78))}\n.rodape-credito{max-width:1200px;margin:14px auto 0;padding:0 20px;text-align:center;font-size:11px;opacity:.65}\n@media(max-width:800px){.rodape-itapoa{grid-template-columns:1fr 1fr}.rodape-itapoa img{height:118px}}\n";
-  const RODAPE_STRIP = "<div class=\"wrap rodape-itapoa\" aria-label=\"Imagens de Itapo\u00e1\">\n<figure><img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Itapoa-3_-Pedra.jpg/1280px-Itapoa-3_-Pedra.jpg\" alt=\"Terceira Pedra e praia de Itapema do Norte, em Itapo\u00e1\" loading=\"lazy\"><figcaption>Itapema do Norte \u00b7 Tr\u00eas Pedras</figcaption></figure>\n<figure><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Itapo%C3%A1%20(SC)%20-%20Barra%20do%20Sa%C3%AD%20-%20panoramio.jpg?width=1000\" alt=\"Praia da Barra do Sa\u00ed, em Itapo\u00e1\" loading=\"lazy\"><figcaption>Barra do Sa\u00ed</figcaption></figure>\n<figure><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Itapo%C3%A1%20(SC)%20-%20Praia%20Central%20-%20panoramio.jpg?width=1000\" alt=\"Praia Central de Itapo\u00e1\" loading=\"lazy\"><figcaption>Praia Central</figcaption></figure>\n<figure><img src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Itapo%C3%A1%20SC%20-%20panoramio.jpg?width=1000\" alt=\"Vista da orla de Itapo\u00e1\" loading=\"lazy\"><figcaption>Orla de Itapo\u00e1</figcaption></figure>\n</div>\n";
+  const RODAPE_CSS = ".rodape-credito{max-width:1200px;margin:14px auto 0;padding:0 20px;text-align:center;font-size:11px;opacity:.65}\n";
+  const HERO_ITAPOA = "const HERO=[['https://commons.wikimedia.org/wiki/Special:FilePath/Itapoa-3_-Pedra.jpg?width=1920','Itapema do Norte \u00b7 Tr\u00eas Pedras'],['https://commons.wikimedia.org/wiki/Special:FilePath/Itapo%C3%A1%20(SC)%20-%20Barra%20do%20Sa%C3%AD%20-%20panoramio.jpg?width=1920','Barra do Sa\u00ed'],['https://commons.wikimedia.org/wiki/Special:FilePath/Itapo%C3%A1%20(SC)%20-%20Praia%20Central%20-%20panoramio.jpg?width=1920','Praia Central'],['https://commons.wikimedia.org/wiki/Special:FilePath/Itapo%C3%A1%20SC%20-%20panoramio.jpg?width=1920','Orla de Itapo\u00e1']];";
   const RODAPE_CREDIT = "<p class=\"rodape-credito\">Fotos de Itapo\u00e1: <a href=\"https://commons.wikimedia.org/wiki/Category:Itapo%C3%A1\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>, licen\u00e7as livres.</p>\n";
-  // Rodapé sem imóveis: imagens de Itapoá (Wikimedia Commons, licenças livres)
-  if (!h.includes(".rodape-itapoa{")) {
+  // Carrossel do topo só com fotos de Itapoá; rodapé sem faixa de fotos
+  h = h.replace(/const HERO=\[.*?\];/s, HERO_ITAPOA);
+  h = h.replace("$('#heroCredit').textContent=HERO[k][1]+' · imagem ilustrativa';",
+    "$('#heroCredit').textContent=HERO[k][1]+' · Itapoá/SC';");
+  h = h.replace(/<div class="wrap rodape-itapoa"[\s\S]*?<\/div>\n/, "");
+  h = h.replace(/\.rodape-itapoa\{[^}]*\}\n?/g, "")
+       .replace(/\.rodape-itapoa figure\{[^}]*\}\n?/g, "")
+       .replace(/\.rodape-itapoa img\{[^}]*\}\n?/g, "")
+       .replace(/\.rodape-itapoa figcaption\{[^}]*\}\n?/g, "")
+       .replace(/@media\(max-width:800px\)\{\.rodape-itapoa\{[^}]*\}\.rodape-itapoa img\{[^}]*\}\}\n?/, "");
+  if (!h.includes(".rodape-credito{")) {
     const iCss = h.indexOf('id="perfil-pessoal"');
     const jCss = h.indexOf("</style>", iCss);
     if (iCss >= 0 && jCss > iCss) h = h.slice(0, jCss) + RODAPE_CSS + h.slice(jCss);
   }
-  if (!h.includes('class="wrap rodape-itapoa"'))
-    h = h.replace("<footer>\n  <div class=\"wrap\">", "<footer>\n" + RODAPE_STRIP + "  <div class=\"wrap\">");
   if (!h.includes("rodape-credito"))
     h = h.replace("Área do Corretor</a></p></footer>", "Área do Corretor</a></p>" + RODAPE_CREDIT + "</footer>");
   h = h.replace("Valores, disponibilidade e condições conforme as tabelas das incorporadoras na data indicada. Podem mudar sem aviso prévio. Imagens dos empreendimentos são ilustrativas.",
     "Renan Fernandes de Bittencourt Martins — Corretor de Imóveis | CRECI-SC 77906F. Site pessoal de apresentação e atendimento comercial. Todos os imóveis divulgados pertencem à carteira da Cleverson Imóveis (CV Imóveis, CRECI-J 9468-J), responsável pela intermediação. Valores e disponibilidade sujeitos a alteração sem aviso prévio.");
-  if (!h.includes('class="wrap rodape-itapoa"') || h.includes("Imóveis por empreendimento"))
-    throw new Error("Rodapé: imagens de Itapoá sumiram ou imóveis voltaram, sincronização interrompida.");
+  if (h.includes('class="wrap rodape-itapoa"') || h.includes("Infinity · Inovace") ||
+      !h.includes("Itapema do Norte · Três Pedras") || h.includes("Imóveis por empreendimento"))
+    throw new Error("Carrossel: fotos de Itapoá sumiram, empreendimento voltou ou faixa no rodapé, sincronização interrompida.");
 
   const GUARD = `<script>/* perfil-pessoal: rotas de imóveis fora do público */\n(function(){function g(){var x=(location.hash||'').slice(1);if(['empreendimentos','unidades','simulador'].indexOf(x)>=0||x.indexOf('emp-')===0||x.indexOf('unidade-')===0){location.hash='inicio';}}window.addEventListener('hashchange',g);g();})();\n</script>`;
   if (!h.includes("perfil-pessoal: rotas")) h = h.replace("</body>", GUARD + "\n</body>");
@@ -915,87 +951,4 @@ console.log("Páginas protegidas conferidas: apresentação Open Sea do Gustavo 
   fs.writeFileSync(path.join(ROOT, "robots.txt"),
     `User-agent: *\nAllow: /\nDisallow: /corretores/\nDisallow: /crm/\nDisallow: /imoveis/\nDisallow: /apresentacao/\n\nSitemap: ${SITE}/sitemap.xml\n`);
   console.log("Perfil pessoal garantido: imóveis fora do público (" + stubs + " URLs redirecionadas), área restrita intacta.");
-}
-
-
-// ---------- 6h. Série Coberturas: Episódio 3 — Cobertura do Unik (embed YouTube Fq-W00ncCDU, mesmo padrão dos eps 1 e 2, SEM preço) ----------
-{
-  const p = path.join(ROOT, "index.html");
-  let h = fs.readFileSync(p, "utf8");
-  if (h.includes('id="serieModal"') && !h.includes("/* serie-ep3 */")) {
-    const YT3 = "https://i.ytimg.com/vi/Fq-W00ncCDU/hqdefault.jpg";
-    const WA3 = "https://wa.me/5547992011013?text=" + encodeURIComponent("Olá Renan, vi o episódio 3 da série da melhor cobertura de Itapoá (Cobertura do Unik) e quero conhecer essa cobertura.");
-    h = h.replace("</head>", `<style>/* serie-ep3 */
-.serie-thumbs{grid-template-columns:repeat(3,1fr)}
-@media (min-width:701px){.serie-grid{grid-template-columns:minmax(0,1fr) 500px}}
-@media (max-width:700px){.serie-thumbs{grid-template-columns:repeat(3,1fr);max-width:340px}}
-</style>
-</head>`);
-    h = h.replace("Série em vídeo · Episódio 2 no ar", "Série em vídeo · Episódio 3 no ar");
-    h = h.replace('<p class="serie-ep">Episódio 2 · Cobertura com terraço privativo e jacuzzi</p>',
-      '<p class="serie-ep">Episódio 3 · Cobertura do Unik</p>');
-    h = h.replace('<p class="serie-text">94 m² de apartamento + 90 m² de terraço privativo com área de festas, jacuzzi e churrasqueira, vista mar. Dê o play e veja a segunda candidata por dentro — o episódio 1, do Ocean Beach 501, continua ao lado.</p>',
-      '<p class="serie-text">Cobertura em obra com 4 suítes em dois pisos, piscina privativa, churrasqueira e vista mar permanente. Dê o play e veja a terceira candidata por dentro — os episódios 1 e 2 continuam ao lado.</p>');
-    h = h.replace(/<div class="serie-stats" aria-label="Características da cobertura do episódio 2">[\s\S]*?<\/div>/,
-      `<div class="serie-stats" aria-label="Características da cobertura do episódio 3">
-            <span>4 suítes</span>
-            <span>Dois pisos · piscina privativa</span>
-            <span>Churrasqueira · vista mar permanente</span>
-          </div>`);
-    h = h.replace(/<div class="serie-actions">[\s\S]*?<\/div>/,
-      `<div class="serie-actions">
-            <button class="btn" type="button" data-serie-open-ep3>▶ Ver episódio 3</button>
-            <button class="btn line" type="button" data-serie-open-ep2>▶ Episódio 2</button>
-            <button class="btn line" type="button" data-serie-open>▶ Episódio 1</button>
-            <a class="btn line" href="${WA3}" target="_blank" rel="noopener">Quero conhecer</a>
-          </div>`);
-    h = h.replace('<p class="serie-caption"><b>Episódio 2</b> · Novo</p>',
-      '<p class="serie-caption"><b>Episódio 2</b> · Terraço privativo e jacuzzi</p>');
-    h = h.replace(/(<div class="serie-thumbs">\s*)/,
-      `$1<div class="serie-video">
-            <button class="serie-thumb" type="button" data-serie-open-ep3 aria-label="Assistir ao episódio 3 em tela cheia">
-              <img src="${YT3}" alt="Episódio 3: Cobertura do Unik" loading="lazy">
-              <span class="serie-play" aria-hidden="true">▶</span>
-            </button>
-            <p class="serie-caption"><b>Episódio 3</b> · Novo</p>
-          </div>
-          `);
-    h = h.replace('<strong id="serieModalTitle">Episódio 2 · Cobertura com terraço privativo</strong>',
-      '<strong id="serieModalTitle">Episódio 3 · Cobertura do Unik</strong>');
-    h = h.replace('<button class="serie-ep-btn on" type="button" data-serie-episode data-video-id="po24-72gqYA"',
-      `<button class="serie-ep-btn on" type="button" data-serie-episode data-video-id="Fq-W00ncCDU" data-title="Episódio 3 · Cobertura do Unik">
-            <img src="${YT3}" alt="" loading="lazy">
-            <span><small>Episódio 3</small><b>Cobertura do Unik · 4 suítes · vista mar</b></span>
-          </button>
-          <button class="serie-ep-btn" type="button" data-serie-episode data-video-id="po24-72gqYA"`);
-    h = h.replace("document.querySelectorAll('[data-serie-open-ep2]').forEach(function(b){b.addEventListener('click',function(){open(modal.querySelector('[data-video-id=\"po24-72gqYA\"]'));});});",
-      "document.querySelectorAll('[data-serie-open-ep2]').forEach(function(b){b.addEventListener('click',function(){open(modal.querySelector('[data-video-id=\"po24-72gqYA\"]'));});});\n    document.querySelectorAll('[data-serie-open-ep3]').forEach(function(b){b.addEventListener('click',function(){open(modal.querySelector('[data-video-id=\"Fq-W00ncCDU\"]'));});});");
-    fs.writeFileSync(p, h);
-    console.log("Série Coberturas: episódio 3 (Unik) injetado no index.html");
-  }
-}
-
-// ---------- 10. Página restrita do ap mobiliado de R$ 850 mil ----------
-// Pedido do Renan (23/12/2026): fotos do Drive na Área do Corretor restrita,
-// página própria do ap de R$ 850 mil com galeria, vídeo e ficha confirmada.
-// Não aparece no site público. Se a página, as fotos, o vídeo ou o link na
-// Área do dono sumirem, a sincronização falha e nada é publicado.
-{
-  const base = path.join(ROOT, "corretores", "ap-mobiliado-850");
-  for (const rel of ["index.html", "fotos-1.js", "fotos-2.js", "fotos-3.js", "video-1.b64", "video-2.b64"]) {
-    const p = path.join(base, rel);
-    if (!fs.existsSync(p) || fs.statSync(p).size < 10000) {
-      throw new Error("Página do ap de R$ 850 mil sumiu, sincronização interrompida: " + rel);
-    }
-  }
-  const pc = path.join(ROOT, "corretores", "index.html");
-  let idx = fs.readFileSync(pc, "utf8");
-  if (!idx.includes("/corretores/ap-mobiliado-850/")) {
-    const marca = '<div class="card dcard">\n        <div class="dh"><h3>Acessos e compartilhamentos</h3>';
-    const card = `<!-- ap-mobiliado-850 -->\n      <div class="card dcard">\n        <div class="dh"><h3>Apartamento mobiliado · R$ 850 mil</h3><a class="btn s" href="/corretores/ap-mobiliado-850/">Abrir fotos e ficha</a></div>\n        <p class="note" style="margin-bottom:0">Itapema do Norte, a ±300 m do mar — 34 fotos e vídeo do apartamento, só para você. Não aparece no site público.</p>\n      </div>\n\n      `;
-    if (!idx.includes(marca)) throw new Error("Âncora do card do ap de R$ 850 mil sumiu em corretores/index.html, sincronização interrompida.");
-    idx = idx.replace(marca, card + marca);
-    fs.writeFileSync(pc, idx);
-  }
-  console.log("Página restrita do ap mobiliado de R$ 850 mil conferida (galeria, vídeo e link na Área do dono).");
 }
