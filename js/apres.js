@@ -75,6 +75,62 @@ function slidesFotos(fotos, S, titulo) {
   S.push(`<section class="sl grade" data-sec="Fotos"><div class="k">${esc(titulo)} · ${L.length} foto${L.length > 1 ? "s" : ""} <span class="dica">toque na foto para ampliar</span></div>
     <div class="gr${L.length < 3 ? " n" + L.length : ""}">${L.map((f, k) => `<button type="button" class="gi" data-foto="${k}" style="background-image:url('${esc(f)}')" aria-label="Ampliar foto ${k + 1}"></button>`).join("")}</div></section>`);
 }
+/* ---------------- localização: mapa + pontos de interesse próximos ----------------
+   Dados: campo "pois" de /data/apresentacao.json ({praia_m, pois:[{catLabel, nome, m}]},
+   levantados do OpenStreetMap) e o endereço do cadastro (corretores.json p/ empreendimentos,
+   campo endereco/local p/ imóveis avulsos). Não há lat/lon nos dados: o mapa é o embed do
+   Google Maps pela query do endereço (funciona sem chave de API). */
+const fmtDist = (m) => (m == null ? "" : m < 1000 ? "± " + Math.round(m / 10) * 10 + " m" : "± " + (m / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " km");
+/* endereços de mapa conferidos para os empreendimentos cujo cadastro está "a confirmar" ou genérico demais
+   (mesmas queries usadas no detalhe do site) */
+const MAPQ_APRES = {
+  bossa: "Rua 960 Mariana Michels Borges, 233, Itapema do Norte, Itapoá - SC",
+  infinity: "Rua 771 Otávio Cipriano, 183, Itapema do Norte, Itapoá - SC",
+  viamare: "Rua 450 Avelino Antônio Vieira, 1629, Barra do Saí, Itapoá - SC",
+  lithos: "Rua Lindóia, 280, Itapema do Norte, Itapoá - SC",
+  miramont: "Rua 971 Garoupas, Itapoá - SC",
+  "terra-e-mar": "Av. Beira Mar 03, 1604, Itapoá - SC",
+  "di-trevi": "Rua 620 João Luiz Armacollo, 254, Itapema do Norte, Itapoá - SC",
+  "dona-alzira": "Rua 1050 Abrahão Bittencourt Neto, 404, Paese, Itapoá - SC",
+  "ouro-preto": "Rua Raquel de Queiroz, 196, Itapoá - SC",
+};
+const endValido = (end) => !!end && !/a confirmar/i.test(end);
+function queryMapaEmp(e) {
+  if (MAPQ_APRES[e.id]) return MAPQ_APRES[e.id];
+  if (endValido(e.endereco)) return e.endereco.split("·")[0].trim() + ", " + e.bairro + ", " + e.cidade + " - SC";
+  return e.nome + ", " + e.bairro + ", " + e.cidade + " - SC";
+}
+function queryMapaVenda(v) {
+  if (v.endereco) return v.endereco.trim() + (v.local ? ", " + v.local : "") + " - SC";
+  /* sem endereço, mas com pontos levantados: unidade dentro de empreendimento conhecido —
+     busca pelo nome + local. Sem endereço E sem pontos: sem mapa (não cria o slide). */
+  const temPois = v.pois && ((v.pois.pois || []).length || v.pois.praia_m);
+  if (!temPois) return "";
+  const nome = String(v.nome || "").split("|")[0].trim();
+  return nome && v.local ? nome + ", " + v.local + " - SC" : "";
+}
+function poisDe(i) {
+  const P = i.k === "v" ? i.v.pois : i.x && i.x.pois;
+  return P && ((P.pois || []).length || P.praia_m) ? P : null;
+}
+function poisHTMLApres(P, nome) {
+  const itens = [];
+  if (P.praia_m) itens.push({ catLabel: "Praia", nome: "Praia e calçadão", m: P.praia_m });
+  (P.pois || []).forEach((p) => itens.push(p));
+  itens.sort((a, b) => a.m - b.m);
+  return `<div class="poisbox"><p class="lead" style="margin-top:6px">Pontos de interesse próximos · tudo pertinho de ${esc(nome)}:</p>
+    <ul class="poislist">${itens.slice(0, 12).map((p) => `<li><span class="poicat">${esc(p.catLabel)}</span><span class="poinome">${esc(p.nome)}</span><b class="poidist">${fmtDist(p.m)}</b></li>`).join("")}</ul>
+    <p class="aviso" style="margin-top:10px">Distâncias aproximadas em linha reta, a partir do endereço do imóvel. Fonte: OpenStreetMap.</p></div>`;
+}
+/* Empilha o slide "Localização" quando há pontos de interesse OU endereço/mapa utilizável. */
+function pushLocalizacao(S, i, nome, query, endTxt) {
+  const P = poisDe(i);
+  if (!P && !query) return;
+  const mapa = query ? `<div class="mapa"><iframe title="Mapa da localização de ${esc(nome)}" src="https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <p style="margin-top:10px"><a class="b3d" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}" target="_blank" rel="noopener">Abrir no Google Maps</a></p>` : "";
+  S.push(`<section class="sl loc" data-sec="Localização"><div class="k">Localização</div><h2>Onde fica</h2>
+    ${endTxt ? `<p>${esc(endTxt)}</p>` : ""}${mapa}${P ? poisHTMLApres(P, nome) : ""}</section>`);
+}
 function slidesEmpBase(i, S) {
   const e = i.e, x = i.x, fotos = x.fotos || [];
   if (x.resumo || (x.ficha || []).length)
@@ -97,6 +153,7 @@ export function slides(i, unitId, perfil) {
       ${v.comodidades.length ? `<p style="margin-top:14px">${v.comodidades.map(esc).join(" · ")}</p>` : ""}</section>`);
     slidesFotos(v.fotos, S, "Fotos · " + v.nome);
     if (v.descricao) S.push(`<section class="sl" data-sec="Descrição"><div class="k">Descrição</div><h2>${esc(v.nome)}</h2><p style="white-space:pre-line;font-size:clamp(15px,1.5vw,18px)">${esc(v.descricao)}</p></section>`);
+    pushLocalizacao(S, i, v.nome, queryMapaVenda(v), v.endereco ? v.endereco + (v.local ? " · " + v.local : "") : v.local || "");
     S.push(slideContato(perfil));
     return S;
   }
@@ -121,6 +178,7 @@ export function slides(i, unitId, perfil) {
       ${u.planta ? `<div class="uplanta"><button type="button" class="pimg" data-planta="${esc(u.planta.full || u.planta.img)}" aria-label="Ampliar planta"><img src="${esc(u.planta.img)}" alt="Planta da unidade ${esc(u.un)}" loading="lazy"></button><p class="aviso">Planta${u.planta.legenda ? " · " + esc(u.planta.legenda) : ""} · imagem ilustrativa · toque para ampliar</p><a class="b3d" href="${esc(link3D(u.planta.full || u.planta.img, u.area, e.nome + " · unidade " + u.un))}" target="_blank" rel="noopener">🧊 Ver maquete 3D e andar por dentro</a></div>` : ""}</div></section>`);
     S.push(...slidesFluxos(u, `Pagamento · unidade ${u.un} (${brl(u.valor)})`));
     slidesEmpBase(i, S);
+    pushLocalizacao(S, i, e.nome, queryMapaEmp(e), endValido(e.endereco) ? e.endereco : e.bairro + ", " + e.cidade);
     S.push(slideContato(perfil));
     return S;
   }
@@ -128,6 +186,7 @@ export function slides(i, unitId, perfil) {
   S.push(`<section class="sl capa" data-sec="Início" ${bg(fotos[0] || "")}><span class="marca">Renan Martins · Corretor de Imóveis</span><div class="cx"><div class="k">${esc(e.incorp)} · ${esc(e.status)}</div><h1>${esc(e.nome)}</h1>
     <p>${esc(e.endereco || e.bairro + ", " + e.cidade)}</p><p class="big">${esc(i.preco)}${ent ? ` <span style="font-size:.55em;color:#fff">· ${esc(ent)}</span>` : ""}</p></div></section>`);
   slidesEmpBase(i, S);
+  pushLocalizacao(S, i, e.nome, queryMapaEmp(e), endValido(e.endereco) ? e.endereco : e.bairro + ", " + e.cidade);
   if (e._units.length) {
     const g = {}; e._units.forEach((z) => { (g[z.quartos] ||= []).push(z); });
     const linhas = Object.keys(g).sort().map((k) => { const v = g[k].map((z) => z.valor), a = g[k].map((z) => z.area).filter(Boolean);
@@ -344,6 +403,17 @@ const CSS = `#rmShow{position:fixed;inset:0;background:#13233F;color:#fff;z-inde
 @media(max-width:800px){#rmShow .gr{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px;gap:8px}#rmShow .ucols{display:flex;flex-direction:column;gap:16px;overflow-y:auto}#rmShow .udados,#rmShow .uplanta{flex:none;overflow:visible}#rmShow .uplanta .pimg{height:52vh;flex:none}#rmShow .zm .zb{width:40px;height:56px;font-size:28px}}
 #rmShow .sl.planta .pimg{flex:1;min-height:0;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:12px;margin-top:10px}
 #rmShow .sl.planta .pimg img{max-width:100%;max-height:100%;object-fit:contain}
+#rmShow .sl.loc.on{justify-content:flex-start}
+#rmShow .mapa{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#0B1528}
+#rmShow .mapa iframe{display:block;width:100%;height:min(44vh,400px);border:0}
+#rmShow .poisbox{margin-top:18px}
+#rmShow .poisbox .lead{font-size:clamp(16px,1.8vw,21px)}
+#rmShow .poislist{list-style:none;columns:1;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+#rmShow .poislist li{display:flex;align-items:baseline;gap:10px;border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:7px}
+#rmShow .poicat{flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#E3C98F;background:rgba(227,201,143,.14);border-radius:999px;padding:2px 8px}
+#rmShow .poinome{flex:1;font-size:15.5px}
+#rmShow .poidist{color:#E3C98F;font-size:14.5px;white-space:nowrap}
+@media(max-width:800px){#rmShow .poislist{grid-template-columns:1fr}}
 #rmShow .sl.planta.on{justify-content:flex-start}
 #rmShow .cred{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;color:#C9D3E3}
 #rmShow .cred img{height:34px}#rmShow .cred a{color:#E3C98F}
