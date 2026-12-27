@@ -30,11 +30,65 @@ const WA = "5547992011013";
   }
   h0 = h0.replace("const im=(id,w,h)=>W+id+", "const im=(id,w,h)=>/^(\\/|http)/.test(id)?id:W+id+");
   h0 = h0.replace("const imFull=id=>W+id+", "const imFull=id=>/^(\\/|http)/.test(id)?id:W+id+");
+  /* POIS/POIS_ALL: o index.html baixado do Wix NÃO traz os pontos de interesse
+     próximos (nem POIS nem POIS_ALL) — sem isto, a leitura abaixo acha nada e a
+     proteção 1b interrompe a sincronização. Injeta a partir dos arquivos do
+     repositório (tools/pois-all.json e tools/pois.json, mesmo padrão do
+     extra-emps), logo depois do marcador dos EMPS, posição que as remoções
+     acima não apagam. Só injeta se a constante ainda não estiver no arquivo. */
+  {
+    const MARKP = "EMPS.forEach(e=>{e.imgs=IMGS[e.id]||[];});";
+    const inj = (nome, arq) => {
+      if (new RegExp("const\\s+" + nome + "\\s*=").test(h0) || !h0.includes(MARKP)) return;
+      try {
+        const dados = fs.readFileSync(path.join(ROOT, "tools", arq), "utf8").trim();
+        h0 = h0.replace(MARKP, MARKP + "\nconst " + nome + "=" + dados + ";");
+        console.log("POIS: " + nome + " injetado no index.html a partir de tools/" + arq + ".");
+      } catch (e) { console.log("POIS: tools/" + arq + " não encontrado; " + nome + " não injetado."); }
+    };
+    inj("POIS_ALL", "pois-all.json");
+    inj("POIS", "pois.json");
+  }
   fs.writeFileSync(path.join(ROOT, "index.html"), h0);
 }
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 
 // ---------- 1. Ler os dados do site ----------
+/* Extração robusta de uma constante-objeto ("const NOME={...}") do index.html:
+   procura em QUALQUER posição do arquivo (não depende de marcador) e lê o
+   objeto JSON completo por balanceamento de chaves, respeitando strings e
+   escapes — imune a ";\n" dentro de textos e a formatação do arquivo. */
+function extrairConstJSON(s, nome) {
+  const m = new RegExp("const\\s+" + nome + "\\s*=").exec(s);
+  if (!m) return null;
+  const i = s.indexOf("{", m.index + m[0].length);
+  if (i < 0) return null;
+  let depth = 0, str = false, esc = false;
+  for (let n = i; n < s.length; n++) {
+    const c = s[n];
+    if (str) {
+      if (esc) esc = false;
+      else if (c === "\\") esc = true;
+      else if (c === '"') str = false;
+    } else if (c === '"') str = true;
+    else if (c === "{") depth++;
+    else if (c === "}") {
+      depth--;
+      if (!depth) {
+        try { return JSON.parse(s.slice(i, n + 1)); }
+        catch (e) { console.log(nome + ": JSON inválido no index.html:", e.message); return null; }
+      }
+    }
+  }
+  return null;
+}
+/* Fallback: dados de POIS_ALL guardados no repositório (tools/pois-all.json),
+   para quando o index.html baixado do Wix vier sem os pontos próximos. */
+function lerPoisArquivo() {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "pois-all.json"), "utf8")); }
+  catch (e) { return null; }
+}
+
 function lerDados(s) {
   const a = s.indexOf(">", s.lastIndexOf("<script", s.indexOf("const EMPS"))) + 1;
   const mark = "EMPS.forEach(e=>{e.imgs=IMGS[e.id]||[];});";
@@ -51,13 +105,18 @@ function lerDados(s) {
   };
   vm.createContext(ctx);
   vm.runInContext(s.slice(a, b + mark.length) + "\n;globalThis.__D={EMPS,UNITS};", ctx, { timeout: 5000 });
-  /* POIS_ALL fica logo depois do marcador (fora da faixa que a injeção extra-emps apaga): lê à parte */
-  try {
-    const i2 = s.indexOf("const POIS_ALL=", b);
-    const j2 = i2 >= 0 ? s.indexOf(";\n", i2) : -1;
-    if (i2 >= 0 && j2 > i2) { vm.runInContext(s.slice(i2, j2 + 1) + "\n;globalThis.__D.POIS_ALL=POIS_ALL;", ctx, { timeout: 5000 }); }
-  } catch (e) { console.log("POIS_ALL não lido:", e.message); }
-  if (!ctx.__D.POIS_ALL) ctx.__D.POIS_ALL = {};
+  /* POIS_ALL: extração robusta (qualquer posição, objeto JSON completo por
+     balanceamento de chaves). Se o index.html não trouxer os dados — caso do
+     arquivo baixado do Wix, que não tem POIS_ALL — usa o fallback do
+     repositório, tools/pois-all.json. Sem nenhuma das fontes, fica {} e a
+     proteção 1b interrompe a geração com o motivo, como foi desenhado. */
+  let poisAll = extrairConstJSON(s, "POIS_ALL");
+  if (!poisAll || !Object.keys(poisAll).length) {
+    poisAll = lerPoisArquivo();
+    if (poisAll) console.log("POIS_ALL: index.html sem os dados; usando tools/pois-all.json (" + Object.keys(poisAll).length + " itens).");
+    else console.log("POIS_ALL: não achei no index.html nem em tools/pois-all.json.");
+  }
+  ctx.__D.POIS_ALL = poisAll || {};
   return ctx.__D;
 }
 
