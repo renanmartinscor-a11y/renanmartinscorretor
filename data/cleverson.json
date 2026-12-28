@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizado": "2026-12-27T12:53:28.133Z",
+ "atualizado": "2026-12-28T12:22:45.998Z",
  "fonte": "https://cleversonimoveis.com.br",
  "imoveis": [
   {
@@ -1103,6 +1103,63 @@
     "/fotos/brisa-beach-club/18.jpg"
    ],
    "capa": "/fotos/brisa-beach-club/capa.jpg"
+  },
+  {
+   "slug": "veneto",
+   "id": "veneto",
+   "nome": "Residencial Vêneto",
+   "descricao": "Residencial Vêneto – Lançamento em Itapoá/SC\n\nConheça o Residencial Vêneto, um lançamento pensado para quem busca conforto, privacidade e praticidade no dia a dia, a aproximadamente 280 metros da praia, em uma das regiões mais valorizadas de Itapoá.\n\nO empreendimento conta com apenas 2 unidades por andar, proporcionando mais privacidade e tranquilidade aos moradores. As unidades possuem de 66,94 m² a 78,61 m², com planta funcional e ambientes integrados.\n\nCaracterísticas do apartamento:\n• 2 quartos, sendo 1 suíte\n• Segundo quarto com espaço para 2 camas de solteiro, beliches ou cama de solteiro com escrivaninha\n• Living integrado, com sala, cozinha e estar\n• Sacada ampla com churrasqueira, integrada ao living\n• 2 banheiros, sendo o da suíte e o social\n• Área de serviço separada da área social\n\nA obra já foi iniciada, com projetos e fundação concluídos e estrutura em andamento. A entrega está prevista para dezembro de 2027.\n\nCondição comercial:\n20% de entrada, 30% durante a construção, com reajuste pelo CUB-SC, e 50% após a entrega das chaves, com reajuste pelo IGPM + 0,8%. Entre em contato para receber a planta, a tabela atualizada e as unidades disponíveis.",
+   "preco": 463680,
+   "quartos": 2,
+   "banheiros": 1,
+   "endereco": "Rua 561 São João Maria Vianney 1124",
+   "cidade": "Itapoá",
+   "bairro": "Cambiju",
+   "geo": {
+    "lat": -26.0597313,
+    "lng": -48.6133633
+   },
+   "comodidades": [
+    "Garagem"
+   ],
+   "publicado": "2026-12-17T15:09:43-03:00",
+   "campos": {
+    "Referência": "214",
+    "Tipo de Imóvel": "Residencial » Apartamento",
+    "Estágio do Imóvel": "Em Construção",
+    "Quartos": "2 (sendo 1 suíte)",
+    "Sala": "1",
+    "Banheiro": "1",
+    "Vaga": "1",
+    "Área Total": "79 m²",
+    "Área Útil": "67 m²",
+    "Última atualização do imóvel": "27/12/2026 17:07:42",
+    "Endereço": "Rua 561 São João Maria Vianney , N°: 1124 , Residencial Vêneto",
+    "Bairro": "Cambiju",
+    "Cidade": "Itapoá",
+    "Estado": "Santa Catarina, Brasil"
+   },
+   "fotosOrigem": [
+    "https://img.apresenta.me/M7UtVksvyNJLSUw2NjE3MzUyMUoyi08tziwqKEotyUvVNzewtDA0N9JPz8tMycksTbLNVLM0MDe1TQYA.jpg",
+    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl6KYnJxibmZqZGJkZJZvGpxZlFBUWpJXmp_uYGlhaG5kb66XmZKTmZpUm2mWqWBuamtskA.jpg",
+    "https://img.apresenta.me/M7EtVksvyNJLSUw2NjE3MzUyMUoyi08tziwqKEotyUvVNzewtDA0N9JPz8tMycksTbLNVLM0MDe1TQYA.jpg",
+    "https://img.apresenta.me/M7YtVksvyNJLSUw2NjE3MzUyMUoyi08tziwqKEotyUvVNzewtDA0N9JPz8tMycksTbLNVLM0MDe1TQYA.jpg",
+    "https://img.apresenta.me/BcFJDoAgDADA3-QoWIHKoW8xsoTUGCSg4fvORG4TrOFnAvKA0q4lnXEz5CwaDO7IQ3rr_a1Zkfb7SqhKlXTLF1jAa7Icfw.jpg",
+    "https://img.apresenta.me/M7QtVksvyNJLSUw2NjE3MzUyMUoyi08tziwqKEotyUvVNzewtDA0N9JPz8tMycksTbLNVLM0MDe1TQYA.jpg",
+    "https://img.apresenta.me/M7AtVksvyNJLSUw2NjE3MzUyMUoyi08tziwqKEotyUvVNzewtDA0N9JPz8tMycksTbLNVLM0MDe1TQYA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzTzJKMjU3MzUyMUoyiy9OTU-MzdQ3N7C0MDQ30k-Py0zJySxNss1UszQwN7VNBgA.jpg"
+   ],
+   "fotos": [
+    "/fotos/veneto/01.jpg",
+    "/fotos/veneto/02.jpg",
+    "/fotos/veneto/03.jpg",
+    "/fotos/veneto/04.jpg",
+    "/fotos/veneto/05.jpg",
+    "/fotos/veneto/06.jpg",
+    "/fotos/veneto/07.jpg",
+    "/fotos/veneto/08.jpg"
+   ],
+   "capa": "/fotos/veneto/capa.jpg"
   },
   {
    "slug": "casa-de-esquina-mobiliada",
