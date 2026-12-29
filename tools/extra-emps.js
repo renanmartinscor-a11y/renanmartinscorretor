@@ -218,6 +218,42 @@ MAPQ_EXTRA['ouro-preto'] = 'Rua Raquel de Queiroz, 196, Itapoá - SC';
 
 /* Plantas humanizadas dos produtos Rôgga (Drive de marketing da Rôgga), com maquete 3D automática */
 const PL_EXTRA = {
+"babitonga": [
+[
+"https://ld9litoral.com.br/wp-content/uploads/2026/10/babitonga-beach-club-planta-tipo-01-51m2.jpg",
+"Planta humanizada · Tipo 01 · 51,53 m²"
+],
+[
+"https://ld9litoral.com.br/wp-content/uploads/2026/10/babitonga-beach-club-planta-tipo-02-51m2.jpg",
+"Planta humanizada · Tipo 02 · 51,59 m²"
+],
+[
+"https://ld9litoral.com.br/wp-content/uploads/2026/10/babitonga-beach-club-planta-giardino-tipo-01-68m2-942x1024.jpg",
+"Planta humanizada · Giardino Tipo 01"
+],
+[
+"https://ld9litoral.com.br/wp-content/uploads/2026/10/babitonga-beach-club-planta-giardino-tipo-02-65m2.jpg",
+"Planta humanizada · Giardino Tipo 02"
+]
+],
+"infinity": [
+[
+"https://static.wixstatic.com/media/ad50e8_50ceec4328d34959af59a7df3e7a2606~mv2.png/v1/fit/w_1200,h_1200,q_85,enc_auto/planta.png",
+"Planta humanizada · Apto 101 Garden"
+],
+[
+"https://static.wixstatic.com/media/ad50e8_f87bcde5ddb74a5291504d901f472301~mv2.png/v1/fit/w_1200,h_1200,q_85,enc_auto/planta.png",
+"Planta humanizada · Apto 201 Garden"
+],
+[
+"https://static.wixstatic.com/media/ad50e8_0b7a2821a45e45ffa08c1c5f8a712575~mv2.png/v1/fit/w_1200,h_1200,q_85,enc_auto/planta.png",
+"Planta humanizada · Aptos final 01 (301 a 1001)"
+],
+[
+"https://static.wixstatic.com/media/ad50e8_bc564d693774491996681d809c801b1f~mv2.png/v1/fit/w_1200,h_1200,q_85,enc_auto/planta.png",
+"Planta humanizada · Aptos final 02 (202 a 1002)"
+]
+],
 "amanay": [
 [
 "https://static.wixstatic.com/media/ad50e8_f0ccfed78b8140cdbc55b173dd9e8eec~mv2.png/v1/fit/w_1600,h_1200,q_85,enc_auto/planta.jpg",
@@ -386,4 +422,55 @@ for (const eid of Object.keys(UNITS_ROGGA_FIX)) {
 for (const eid of Object.keys(EMPS_ROGGA_FIX)) {
   const e = EMPS.find((x) => x.id === eid);
   if (e) Object.assign(e, EMPS_ROGGA_FIX[eid]);
+}
+
+/* ===== Correção Babitonga (29/12/2026) =====
+   Os materiais da Rôgga divergem na distância da praia (100 m × 270 m): até o
+   Renan confirmar, NÃO afirmar distância nenhuma — fica só o endereço
+   (Rua 2560 Senhor Bom Jesus, 317). Por isso o "· 100 m da praia" sai do
+   endereço e o "a 100 m da praia" sai do resumo. A linha de Entrega
+   (30/04/2030, tabela Rôgga ref. 01/12/2026) entra na ficha. E cada unidade
+   ganha a planta certa (Tipo 01/02 e Giardinos), que o gerador aproveita em
+   data/corretores.json para a apresentação da unidade. */
+{
+  const e = EMPS.find((x) => x.id === "babitonga");
+  if (e) {
+    e.endereco = String(e.endereco || "").replace(/\s*·\s*\d+\s*m da praia\s*$/, "");
+    e.resumo = String(e.resumo || "").replace(/,?\s*a \d+\s*m da praia\.?\s*$/, ".");
+    if (!(e.ficha || []).some((f) => f[0] === "Entrega")) e.ficha = (e.ficha || []).concat([["Entrega", "30/04/2030"]]);
+  }
+  const PLB = {
+    T01: ["https://ld9litoral.com.br/wp-content/uploads/2026/10/babitonga-beach-club-planta-tipo-01-51m2.jpg", "Planta humanizada · Tipo 01 · 51,53 m²"],
+    T02: ["https://ld9litoral.com.br/wp-content/uploads/2026/10/babitonga-beach-club-planta-tipo-02-51m2.jpg", "Planta humanizada · Tipo 02 · 51,59 m²"],
+    G01: ["https://ld9litoral.com.br/wp-content/uploads/2026/10/babitonga-beach-club-planta-giardino-tipo-01-68m2-942x1024.jpg", "Planta humanizada · Giardino Tipo 01"],
+    G02: ["https://ld9litoral.com.br/wp-content/uploads/2026/10/babitonga-beach-club-planta-giardino-tipo-02-65m2.jpg", "Planta humanizada · Giardino Tipo 02"],
+  };
+  for (const u of UNITS) {
+    if (u.emp !== "babitonga") continue;
+    const t = /Tipo 01/.test(u.posTorre || "") ? "01" : /Tipo 02/.test(u.posTorre || "") ? "02" : null;
+    if (!t) continue;
+    const p = PLB[(/Giardino/.test(u.quartos || "") ? "G" : "T") + t];
+    if (p) u.planta = { img: p[0], full: p[0], legenda: p[1] };
+  }
+}
+
+/* ===== Correção Infinity (29/12/2026) =====
+   Fonte oficial: "INFINITY - tabela dez 2026.pdf" (Inovace), enviada pelo Renan —
+   substitui a Tabela Black November. Pela tabela dez/2026:
+   - DISPONÍVEIS (13): 101, 201, 202, 301, 302, 401, 402, 601, 602, 701, 702, 901, 902
+     (valores já cadastrados, conferidos um a um contra o PDF).
+   - RESERVADAS: 501, 502, 801, 802, 1001, 1002 e coberturas 1101/1102 (13º andar).
+     Dessas, só a 802 estava no cadastro como disponível (R$ 1.811.747,50): sai das
+     unidades à venda, no padrão do site (reservada/vendida não entra nas disponíveis).
+   - Referência da tabela atualizada para dezembro/2026. Entrega: novembro/2030
+     (cadastro já está 2030-11). Correção INCC/FGV e IGPM + 1,0% após as chaves: já consta.
+   - Vagas avulsas 15 (térreo) e 34 (piso superior), R$ 85.000,00 cada: já constam
+     na ficha do empreendimento ("Vagas avulsas"), sem formato novo.
+   - Plantas: PL_EXTRA acima, com as 4 plantas oficiais do material do site
+     (101 Garden, 201 Garden, final 01 e final 02) — o cadastro do empreendimento
+     estava com plantas vazio e o slide de Plantas não era montado. */
+{
+  for (let i = UNITS.length - 1; i >= 0; i--) if (UNITS[i].emp === "infinity" && String(UNITS[i].un) === "802") UNITS.splice(i, 1);
+  const e = EMPS.find((x) => x.id === "infinity");
+  if (e) e.tabela = "Tabela dezembro/2026 · Inovace";
 }

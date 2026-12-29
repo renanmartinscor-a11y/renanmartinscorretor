@@ -131,6 +131,21 @@ function pushLocalizacao(S, i, nome, query, endTxt) {
   S.push(`<section class="sl loc" data-sec="Localização"><div class="k">Localização</div><h2>Onde fica</h2>
     ${endTxt ? `<p>${esc(endTxt)}</p>` : ""}${mapa}${P ? poisHTMLApres(P, nome) : ""}</section>`);
 }
+/* Slide "Vistas por andar" (só Infinity): página interativa oficial das vistas do
+   empreendimento (drone na altura exata de cada pavimento), incorporada no mesmo
+   padrão do embed do Google Maps do slide Localização. A navegação por andar e
+   direção acontece dentro do quadro (↑ ↓ troca o pavimento, ← → muda a direção,
+   Vista Leste em todos os pavimentos); o botão abre a mesma página em tela cheia,
+   onde a experiência é completa. */
+const VISTAS_URL = "https://vistasinfinity.netlify.app/";
+function pushVistas(S, e) {
+  if (!e || e.id !== "infinity") return;
+  S.push(`<section class="sl loc" data-sec="Vistas"><div class="k">Vistas por andar · ${esc(e.nome)}</div><h2>A vista de cada pavimento</h2>
+    <p>Imagens feitas com drone na altura exata de cada andar. <b>Toque ou clique dentro do quadro</b> e navegue: <b>↑ ↓</b> troca o pavimento e <b>← →</b> muda a direção — Vista Leste em todos os pavimentos.</p>
+    <div class="mapa vframe"><iframe title="Vistas por andar do Infinity" src="${VISTAS_URL}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <p style="margin-top:10px"><a class="b3d" href="${VISTAS_URL}" target="_blank" rel="noopener">⛶ Abrir as vistas em tela cheia</a></p>
+    <p class="aviso">Em tela cheia, a navegação por andar e direção é completa.</p></section>`);
+}
 function slidesEmpBase(i, S) {
   const e = i.e, x = i.x, fotos = x.fotos || [];
   if (x.resumo || (x.ficha || []).length)
@@ -138,7 +153,7 @@ function slidesEmpBase(i, S) {
       ${(x.ficha || []).length ? `<table>${x.ficha.map(([a, b]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join("")}</table>` : ""}</section>`);
   slidesFotos(fotos, S, "Fotos · " + e.nome);
   if ((x.plantas || []).length) S.push(`<section class="sl grade" data-sec="Plantas"><div class="k">Plantas · ${esc(e.nome)} <span class="dica">toque na planta para ampliar</span></div>
-    <div class="gr pls">${x.plantas.map(([u, l], k) => `<div class="gpw"><button type="button" class="gp" data-pl="${k}" aria-label="Ampliar ${esc(l)}"><img src="${esc(u)}" alt="${esc(l)}" loading="lazy"><span>${esc(l)}</span></button>${/Pavimento|Implanta/i.test(l) ? "" : `<a class="b3d" href="${esc(link3D(u, 0, e.nome + " · " + l))}" target="_blank" rel="noopener">🧊 Ver em 3D</a>`}</div>`).join("")}</div>
+    <div class="gr pls">${x.plantas.map(([u, l], k) => `<div class="gpw"><button type="button" class="gp" data-pl="${k}" aria-label="Ampliar ${esc(l)}"><img src="${esc(u)}" alt="${esc(l)}" loading="lazy"><span>${esc(l)}</span></button>${(/Pavimento|Implanta/i.test(l) || link3D(u, 0, "") === "#") ? "" : `<a class="b3d" href="${esc(link3D(u, 0, e.nome + " · " + l))}" target="_blank" rel="noopener">🧊 Ver em 3D</a>`}</div>`).join("")}</div>
     <p class="aviso">Plantas humanizadas ilustrativas fornecidas pela construtora; móveis e acabamentos são sugestões de decoração.</p></section>`);
   if ((x.lazer || []).length) S.push(`<section class="sl" data-sec="Lazer"><div class="k">Lazer</div><h2>Lazer completo</h2>${lista(x.lazer)}</section>`);
   if ((x.dif || []).length) S.push(`<section class="sl"><div class="k">Diferenciais</div><h2>Diferenciais</h2>${lista(x.dif)}</section>`);
@@ -175,10 +190,11 @@ export function slides(i, unitId, perfil) {
       ${ent ? `<tr><td><b>Entrega</b></td><td>${esc(ent)}</td></tr>` : ""}
       <tr><td><b>Valor</b></td><td><b>${brl(u.valor)}</b></td></tr></table>
       <p class="aviso">${esc(e.tabela)}${e.correcao ? " · " + esc(e.correcao) : ""} · Valores podem mudar sem aviso prévio.</p></div>
-      ${u.planta ? `<div class="uplanta"><button type="button" class="pimg" data-planta="${esc(u.planta.full || u.planta.img)}" aria-label="Ampliar planta"><img src="${esc(u.planta.img)}" alt="Planta da unidade ${esc(u.un)}" loading="lazy"></button><p class="aviso">Planta${u.planta.legenda ? " · " + esc(u.planta.legenda) : ""} · imagem ilustrativa · toque para ampliar</p><a class="b3d" href="${esc(link3D(u.planta.full || u.planta.img, u.area, e.nome + " · unidade " + u.un))}" target="_blank" rel="noopener">🧊 Ver maquete 3D e andar por dentro</a></div>` : ""}</div></section>`);
+      ${u.planta ? `<div class="uplanta"><button type="button" class="pimg" data-planta="${esc(u.planta.full || u.planta.img)}" aria-label="Ampliar planta"><img src="${esc(u.planta.img)}" alt="Planta da unidade ${esc(u.un)}" loading="lazy"></button><p class="aviso">Planta${u.planta.legenda ? " · " + esc(u.planta.legenda) : ""} · imagem ilustrativa · toque para ampliar</p>${link3D(u.planta.full || u.planta.img, u.area, "") === "#" ? "" : `<a class="b3d" href="${esc(link3D(u.planta.full || u.planta.img, u.area, e.nome + " · unidade " + u.un))}" target="_blank" rel="noopener">🧊 Ver maquete 3D e andar por dentro</a>`}</div>` : ""}</div></section>`);
     S.push(...slidesFluxos(u, `Pagamento · unidade ${u.un} (${brl(u.valor)})`));
     slidesEmpBase(i, S);
     pushLocalizacao(S, i, e.nome, queryMapaEmp(e), endValido(e.endereco) ? e.endereco : e.bairro + ", " + e.cidade);
+    pushVistas(S, e);
     S.push(slideContato(perfil));
     return S;
   }
@@ -187,9 +203,13 @@ export function slides(i, unitId, perfil) {
     <p>${esc(e.endereco || e.bairro + ", " + e.cidade)}</p><p class="big">${esc(i.preco)}${ent ? ` <span style="font-size:.55em;color:#fff">· ${esc(ent)}</span>` : ""}</p></div></section>`);
   slidesEmpBase(i, S);
   pushLocalizacao(S, i, e.nome, queryMapaEmp(e), endValido(e.endereco) ? e.endereco : e.bairro + ", " + e.cidade);
+  pushVistas(S, e);
   if (e._units.length) {
     const g = {}; e._units.forEach((z) => { (g[z.quartos] ||= []).push(z); });
-    const linhas = Object.keys(g).sort().map((k) => { const v = g[k].map((z) => z.valor), a = g[k].map((z) => z.area).filter(Boolean);
+    /* Infinity: unidades listadas uma a uma, com o valor de cada uma (tabela dez/2026). */
+    const linhas = e.id === "infinity"
+      ? e._units.slice().sort((a, b) => parseInt(a.un, 10) - parseInt(b.un, 10)).map((z) => `<tr><td><b>Apto ${esc(z.un)}</b></td><td>${esc(z.pos || "")}</td><td>${z.area ? m2(z.area) + " m²" : ""}</td><td class="v">${brl(z.valor)}</td></tr>`).join("")
+      : Object.keys(g).sort().map((k) => { const v = g[k].map((z) => z.valor), a = g[k].map((z) => z.area).filter(Boolean);
       return `<tr><td>${esc(k)}</td><td>${a.length ? m2(Math.min(...a)) + (Math.max(...a) > Math.min(...a) ? " a " + m2(Math.max(...a)) : "") + " m²" : ""}</td><td class="v">${g[k].length} disp.</td><td class="v">a partir de ${brl(Math.min(...v))}</td></tr>`; }).join("");
     S.push(`<section class="sl" data-sec="Valores"><div class="k">Unidades e valores</div><h2>Opções disponíveis</h2><table class="vl">${linhas}</table><p class="aviso">${esc(e.tabela)} · Valores podem mudar sem aviso prévio.</p></section>`);
     const m = e._units.slice().sort((a, b) => a.valor - b.valor)[0];
@@ -406,6 +426,7 @@ const CSS = `#rmShow{position:fixed;inset:0;background:#13233F;color:#fff;z-inde
 #rmShow .sl.loc.on{justify-content:flex-start}
 #rmShow .mapa{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#0B1528}
 #rmShow .mapa iframe{display:block;width:100%;height:min(44vh,400px);border:0}
+#rmShow .mapa.vframe iframe{height:min(66vh,600px)}
 #rmShow .poisbox{margin-top:18px}
 #rmShow .poisbox .lead{font-size:clamp(16px,1.8vw,21px)}
 #rmShow .poislist{list-style:none;columns:1;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}

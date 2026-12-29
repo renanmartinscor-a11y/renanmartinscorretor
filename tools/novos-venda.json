@@ -1,0 +1,143 @@
+{
+ "origem": "Imóveis novos da Cleverson ainda não vindos na sincronização do Wix; injetados por tools/gerar-paginas.js (seção 3b) quando faltam no data/cleverson.json — dedup por id e por Referência.",
+ "imoveis": [
+  {
+   "slug": "london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo",
+   "id": "london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo",
+   "nome": "London Tower – Apartamento 404 com garden de 64 m² e pé-direito duplo",
+   "descricao": "London Tower – Apartamento 404\nApartamento 404 com 85 m² de apartamento + 64 m² de garden com pé-direito duplo (149 m² no total).\nValor de venda: R$ 1.550.000,00\nEntrada: R$ 464.479,53\nSaldo com a construtora: R$ 1.085.520,47\nFluxo de pagamento:\n• 15 mensais de R$ 3.437,51 (jan/2027 a mar/2028)\n• 3 intermediárias de R$ 26.354,29 (fev/2027, ago/2027 e fev/2028)\n• 21 mensais de R$ 6.875,03 (abr/2028 a dez/2029)\n• 3 intermediárias de R$ 38.958,51 (ago/2028, fev/2029 e ago/2029)\n• Chaves: R$ 693.643,69 em 31/12/2029\nParcelas corrigidas pelo CUB-SC.\nNas fotos: fachada principal, térreo comercial, vista aérea, área de convívio, brinquedoteca, playground, espaço pet, hall principal, salão de festas e academia.",
+   "preco": 1550000,
+   "quartos": 0,
+   "banheiros": 0,
+   "endereco": "Av. 780 André Rodrigues de Freitas, 248",
+   "cidade": "Itapoá",
+   "bairro": "Jardim Pérola do Atlântico",
+   "geo": {
+    "lat": -26.074085,
+    "lng": -48.605278
+   },
+   "comodidades": [],
+   "publicado": "2026-12-28T15:44:58-03:00",
+   "campos": {
+    "Referência": "227",
+    "Tipo de Imóvel": "Residencial » Apartamento",
+    "Área Total": "149 m²",
+    "Área Privada": "149 m²",
+    "Área Útil": "85 m²",
+    "Endereço": "Av. 780 André Rodrigues de Freitas, 248",
+    "Bairro": "Jardim Pérola do Atlântico",
+    "Cidade": "Itapoá",
+    "Estado": "Santa Catarina, Brasil"
+   },
+   "fotosOrigem": [
+    "https://img.apresenta.me/M7UtVksvyNJLMjCyME80Sk00Mk4yi89JLMhMzsssKtC3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl6SQZGFuaJRqmJRsZJZvE5iQWZyXmZRQX6lmbGpkbmRvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
+    "https://img.apresenta.me/M7EtVksvyNJLMjCyME80Sk00Mk4yi89JLMhMzsssKtC3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7YtVksvyNJLMjCyME80Sk00Mk4yi89JLMhMzsssKtC3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/BcFRCoAgDADQ2_wzZTaXHztLqIUsxEYRXr-3qtgEWuWegPJCs2spHjfOeGYMJe49m9ahj7kUAyGja0OPrl8RheSZpP4.jpg",
+    "https://img.apresenta.me/M7QtVksvyNJLMjCyME80Sk00Mk4yi89JLMhMzsssKtC3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7AtVksvyNJLMjCyME80Sk00Mk4yi89JLMhMzsssKtC3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzTDY3t0g0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLNEs2skw0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLSU41Skw0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNKzNLJITUw0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzTEs0SUo0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzMTBOSko0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzt0gyTE40Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzNkxNTE40Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLSTQ0TEk0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLSTIwT0k0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg"
+   ],
+   "fotos": [
+    "https://img.apresenta.me/M7UtVksvyNJLMjCyME80Sk00Mk4yi89JLMhMzsssKtC3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl6SQZGFuaJRqmJRsZJZvE5iQWZyXmZRQX6lmbGpkbmRvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
+    "https://img.apresenta.me/M7EtVksvyNJLMjCyME80Sk00Mk4yi89JLMhMzsssKtC3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7YtVksvyNJLMjCyME80Sk00Mk4yi89JLMhMzsssKtC3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/BcFRCoAgDADQ2_wzZTaXHztLqIUsxEYRXr-3qtgEWuWegPJCs2spHjfOeGYMJe49m9ahj7kUAyGja0OPrl8RheSZpP4.jpg",
+    "https://img.apresenta.me/M7QtVksvyNJLMjCyME80Sk00Mk4yi89JLMhMzsssKtC3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7AtVksvyNJLMjCyME80Sk00Mk4yi89JLMhMzsssKtC3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzTDY3t0g0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLNEs2skw0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLSU41Skw0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNKzNLJITUw0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzTEs0SUo0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzMTBOSko0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzt0gyTE40Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzNkxNTE40Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLSTQ0TEk0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLSTIwT0k0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg"
+   ],
+   "capa": "https://img.apresenta.me/M7UtVksvyNJLMjCyME80Sk00Mk4yi89JLMhMzsssKtC3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg"
+  },
+  {
+   "slug": "revenda-apartamento-302-edificio-milao-itapoa",
+   "id": "revenda-apartamento-302-edificio-milao-itapoa",
+   "nome": "Revenda – Apartamento 302 no Edifício Milão – 2 suítes, face norte",
+   "descricao": "UNIDADE DE REVENDA – APARTAMENTO 302 | EDIFÍCIO MILÃO\nOportunidade de revenda no Edifício Milão, empreendimento da Zanardi Empreendimentos em Itapoá/SC. A construtora vendeu 100% das unidades na planta; esta é uma unidade de revenda, com saldo devedor junto à construtora nas condições abaixo. Não se trata de venda direta da construtora.\nENDEREÇO\nRua Ceará, nº 2382, esquina com a Rua 550, Balneário Rainha do Mar, Itapoá/SC.\nO APARTAMENTO 302\n• 101,50 m²\n• 2 suítes\n• 1 vaga de garagem\n• Face norte\n• Entrega prevista para dezembro de 2029\nCONDIÇÕES DA REVENDA\nValor total: R$ 730.000,00\nEntrada: R$ 150.000,00\n48 parcelas mensais de R$ 3.750,00\n4 reforços de R$ 25.000,00\nNas chaves: R$ 300.000,00\nCorreção pelo CUB.\nO EMPREENDIMENTO\nEdifício residencial com área de lazer na cobertura, incluindo piscina, academia, salão de festas e espaço gourmet, além de hall de entrada, brinquedoteca, sala de jogos e coworking, conforme material da construtora.\nEntre os diferenciais divulgados estão fachada 100% revestida, fechadura eletrônica, infraestrutura para carregamento de carro elétrico e box individual.\nImagens meramente ilustrativas, do material de divulgação do empreendimento. Condições sujeitas à confirmação e à análise da construtora.",
+   "preco": 730000,
+   "quartos": 2,
+   "banheiros": 2,
+   "endereco": "Rua Ceará, 2382, Apartamento 302, Edifício Milão, esquina com a Rua 550",
+   "cidade": "Itapoá",
+   "bairro": "CENTRO",
+   "geo": {
+    "lat": -26.04640361,
+    "lng": -48.61291919
+   },
+   "comodidades": [
+    "Garagem"
+   ],
+   "publicado": "2026-12-28T14:58:00-03:00",
+   "campos": {
+    "Referência": "226",
+    "Tipo de Imóvel": "Residencial » Apartamento",
+    "Estágio do Imóvel": "Em Construção",
+    "Quartos": "2 (sendo 2 suítes)",
+    "Banheiros": "2",
+    "Vagas": "1",
+    "Data de Entrega": "Dezembro/2029",
+    "Número do Andar": "3",
+    "Área Privada": "102 m²",
+    "Endereço": "Rua Ceará, 2382, Apartamento 302, Edifício Milão, esquina com a Rua 550",
+    "Bairro": "CENTRO",
+    "Cidade": "Itapoá",
+    "Estado": "Santa Catarina, Brasil"
+   },
+   "fotosOrigem": [
+    "https://img.apresenta.me/M7UtVksvyNIzN081NbAwMk40Mk4yi89JLMhMzsssKtA3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl65uappgYWRsaJRsZJZvE5iQWZyXmZRQX6xmaWJkbmRvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
+    "https://img.apresenta.me/M7EtVksvyNIzN081NbAwMk40Mk4yi89JLMhMzsssKtA3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7YtVksvyNIzN081NbAwMk40Mk4yi89JLMhMzsssKtA3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/BcFJDoAgDADA3-QopCyVQ99iWAypIdhoDN93prIuCJ7vBcgvdL02ojPYHV1GV_Ixskqd8qhxMXkkNH1KG-IVFkiWAtcf.jpg",
+    "https://img.apresenta.me/M7QtVksvyNIzN081NbAwMk40Mk4yi89JLMhMzsssKtA3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7AtVksvyNIzN081NbAwMk40Mk4yi89JLMhMzsssKtA3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzNk4zN7QwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzSTQxNrIwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzsDBLMbIwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzSUoyNbYwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLMTRNNrYwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLSjZNM7EwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzTzJLM7UwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLMUxKMrMwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg"
+   ],
+   "fotos": [
+    "https://img.apresenta.me/M7UtVksvyNIzN081NbAwMk40Mk4yi89JLMhMzsssKtA3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl65uappgYWRsaJRsZJZvE5iQWZyXmZRQX6xmaWJkbmRvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
+    "https://img.apresenta.me/M7EtVksvyNIzN081NbAwMk40Mk4yi89JLMhMzsssKtA3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7YtVksvyNIzN081NbAwMk40Mk4yi89JLMhMzsssKtA3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/BcFJDoAgDADA3-QopCyVQ99iWAypIdhoDN93prIuCJ7vBcgvdL02ojPYHV1GV_Ixskqd8qhxMXkkNH1KG-IVFkiWAtcf.jpg",
+    "https://img.apresenta.me/M7QtVksvyNIzN081NbAwMk40Mk4yi89JLMhMzsssKtA3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7AtVksvyNIzN081NbAwMk40Mk4yi89JLMhMzsssKtA3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzNk4zN7QwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzSTQxNrIwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzsDBLMbIwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzSUoyNbYwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLMTRNNrYwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLSjZNM7EwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzTzJLM7UwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLMUxKMrMwMk40Mk4yiy9OTU-MzdQ3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg"
+   ],
+   "capa": "https://img.apresenta.me/M7UtVksvyNIzN081NbAwMk40Mk4yi89JLMhMzsssKtA3NrM0MTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg"
+  }
+ ]
+}

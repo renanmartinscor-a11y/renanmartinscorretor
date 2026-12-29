@@ -122,6 +122,13 @@ function lerDados(s) {
 
 const { EMPS, UNITS, POIS_ALL } = lerDados(html);
 
+/* Correção Babitonga (29/12/2026): os materiais da Rôgga divergem na distância
+   da praia (100 m × 270 m) e o Renan não confirmou nenhuma — remover o
+   praia_m do Babitonga para o slide Localização NÃO afirmar distância da
+   praia. Endereço, mapa e os demais pontos próximos ficam. Vale para
+   qualquer fonte do POIS_ALL (index.html ou tools/pois-all.json). */
+if (POIS_ALL.babitonga) delete POIS_ALL.babitonga.praia_m;
+
 // ---------- 1b. Proteção: todo empreendimento precisa de pontos próximos ----------
 // Mapa + pontos de interesse próximos em TODOS os empreendimentos e imóveis
 // (pedido do Renan em 27/12/2026). Se a sincronização apagar os POIS de
@@ -342,6 +349,26 @@ const VENDA = [];
   try { cat = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "cleverson.json"), "utf8")); } catch (e) {}
   // Valor claramente inválido para venda (ex.: R$ 1.200) vira "valor a consultar"
   if (cat && cat.imoveis) for (const it of cat.imoveis) if (!(Number(it.preco) >= 10000)) it.preco = 0;
+  /* Imóveis novos ainda não vindos na sincronização (tools/novos-venda.json,
+     mesmo padrão do extra-emps/POIS): injeta no catálogo os que faltarem.
+     Dedup por id E por Referência (campos) — quando a fonte passar a trazer
+     o imóvel, a versão da fonte fica e nada duplica. Idempotente. */
+  if (cat && cat.imoveis) {
+    try {
+      const nv = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "novos-venda.json"), "utf8"));
+      const lista = Array.isArray(nv) ? nv : nv.imoveis || [];
+      const idsTem = new Set(cat.imoveis.map((x) => x.id));
+      const refsTem = new Set(cat.imoveis.map((x) => (x.campos || {})["Referência"]).filter(Boolean));
+      let add = 0;
+      for (const it of lista) {
+        if (!it || !it.id || idsTem.has(it.id)) continue;
+        const ref = (it.campos || {})["Referência"];
+        if (ref && refsTem.has(ref)) continue;
+        cat.imoveis.push(it); idsTem.add(it.id); if (ref) refsTem.add(ref); add++;
+      }
+      console.log("NOVOS-VENDA: " + add + " imóvel(is) novo(s) injetado(s) de tools/novos-venda.json (catálogo com " + cat.imoveis.length + ").");
+    } catch (e) { console.log("NOVOS-VENDA: tools/novos-venda.json não lido (" + e.message + "); seguindo só com o catálogo da fonte."); }
+  }
   const dirVenda = path.join(dirImoveis, "venda");
   if (cat && cat.imoveis && cat.imoveis.length) {
     fs.mkdirSync(dirVenda, { recursive: true });
@@ -604,7 +631,7 @@ const PESSOA = {
   } catch (e) { console.log("Plantas não lidas:", e.message); }
   const units = UNITS.map((u) => { let pl = null; try { pl = plantaDe(u); } catch (e) {}
     return { id: u.emp + "-" + u.key, emp: u.emp, un: u.un, quartos: u.quartos, area: u.area, vaga: u.vaga || "",
-    pos: u.pos || "", valor: u.valor, mar: u.mar || null, fluxos: u.fluxos, planta: pl ? { img: pl[0].t, full: pl[0].f, legenda: pl[1] } : null }; });
+    pos: u.pos || "", valor: u.valor, mar: u.mar || null, fluxos: u.fluxos, planta: pl ? { img: pl[0].t, full: pl[0].f, legenda: pl[1] } : (u.planta ? { img: u.planta.img, full: u.planta.full, legenda: u.planta.legenda } : null) }; });
   /* Tabelas só para a Área do Corretor/apresentação (não aparecem no site público) */
   try { const op = require("./ouro-preto-tabela.js"); const e = emps.find((x) => x.id === "ouro-preto");
     if (e) { Object.assign(e, op.emp); units.push(...op.units); } } catch (err) { console.log("Tabela Ouro Preto não lida:", err.message); }
@@ -669,7 +696,7 @@ for (const f of ["index.html", "guia-itapoa.html"]) {
     const B1 = '<a href="${p[0].f}" target="_blank" rel="noopener">Ampliar ↗</a></figcaption></figure>`;}';
     if (h.includes(B1)) h = h.replace(B1, '<a href="${p[0].f}" target="_blank" rel="noopener">Ampliar ↗</a><a class="b3d" href="${link3D(p[0].f,u.area,(EMP[u.emp]?EMP[u.emp].nome+\' · \':\'\')+\'unidade \'+u.un)}" target="_blank" rel="noopener">🧊 Ver em 3D</a></figcaption></figure>`;}\n/* plantas-3d */function link3D(url,a,t){const m=String(url).match(/ad50e8_[0-9a-f]{32}~mv2\\.\\w+/);return m?\'/3d/?p=\'+encodeURIComponent(m[0])+(a?\'&a=\'+a:\'\')+\'&t=\'+encodeURIComponent(t||\'\'):\'#\';}');
     const B2 = "$('#empDetail').innerHTML=h;";
-    if (h.includes(B2)) h = h.replace(B2, "if((e.plantas||[]).length)h+=`<div class=\"box\" style=\"margin-top:28px\"><h3>Plantas em 3D</h3><p class=\"lead\" style=\"margin-top:6px\">Maquete ilustrativa: gire, veja de cima e ande por dentro com o joystick.</p><div class=\"pl3d\">${e.plantas.filter(p=>!/Pavimento|Implanta/i.test(p[1])).map(p=>`<a class=\"b3d\" href=\"${link3D(p[0],0,e.nome+' · '+p[1])}\" target=\"_blank\" rel=\"noopener\">🧊 ${p[1]}</a>`).join('')}</div></div>`;\n " + B2);
+    if (h.includes(B2)) h = h.replace(B2, "if((e.plantas||[]).length)h+=`<div class=\"box\" style=\"margin-top:28px\"><h3>Plantas em 3D</h3><p class=\"lead\" style=\"margin-top:6px\">Maquete ilustrativa: gire, veja de cima e ande por dentro com o joystick.</p><div class=\"pl3d\">${e.plantas.filter(p=>!/Pavimento|Implanta/i.test(p[1])&&link3D(p[0],0,'')!=='#').map(p=>`<a class=\"b3d\" href=\"${link3D(p[0],0,e.nome+' · '+p[1])}\" target=\"_blank\" rel=\"noopener\">🧊 ${p[1]}</a>`).join('')}</div></div>`;\n " + B2);
     h = h.replace(/<\/head>/, '<style>/* plantas-3d */.b3d{display:inline-block;margin:6px 6px 0 0;background:#C29A4E;color:#13233F!important;font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px;text-decoration:none}.planta figcaption .b3d{margin-left:10px}.pl3d{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}</style></head>');
   }
   // Carrossel de fotos do topo: Barra Soul no meio da rotação
