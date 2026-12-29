@@ -1,0 +1,291 @@
+{
+ "gerado": "2026-12-29T17:30:39.872Z",
+ "empreendimento": "infinity",
+ "pisos": [
+  {
+   "n": 3,
+   "h": "8,00"
+  },
+  {
+   "n": 4,
+   "h": "9,60"
+  },
+  {
+   "n": 5,
+   "h": "14,50"
+  },
+  {
+   "n": 6,
+   "h": "17,75"
+  },
+  {
+   "n": 7,
+   "h": "21,00"
+  },
+  {
+   "n": 8,
+   "h": "24,25"
+  },
+  {
+   "n": 9,
+   "h": "27,50"
+  },
+  {
+   "n": 10,
+   "h": "30,75"
+  },
+  {
+   "n": 11,
+   "h": "34,00"
+  },
+  {
+   "n": 12,
+   "h": "37,25"
+  },
+  {
+   "n": 13,
+   "h": "40,50"
+  },
+  {
+   "n": 14,
+   "h": "43,75"
+  }
+ ],
+ "direcoes": [
+  {
+   "k": "oeste",
+   "label": "Oeste",
+   "sub": "Serra do Mar e cidade"
+  },
+  {
+   "k": "norte",
+   "label": "Norte",
+   "sub": "Orla norte"
+  },
+  {
+   "k": "nordeste",
+   "label": "Nordeste",
+   "sub": "Mar aberto e costão"
+  },
+  {
+   "k": "leste",
+   "label": "Leste",
+   "sub": "Mar aberto"
+  }
+ ],
+ "obs": {
+  "3": "garden e lazer",
+  "13": "duplex · piso inferior",
+  "14": "duplex · piso superior e terraço"
+ },
+ "nomes": {
+  "13": "Cobertura",
+  "14": "Mirante da cobertura"
+ },
+ "grade": {
+  "3": {
+   "oeste": {
+    "rumo": 283,
+    "arquivo": "p03-oeste.jpg"
+   },
+   "norte": {
+    "rumo": 12,
+    "arquivo": "p03-norte.jpg"
+   },
+   "nordeste": null,
+   "leste": {
+    "rumo": 100,
+    "arquivo": "p03-leste.jpg"
+   }
+  },
+  "4": {
+   "oeste": {
+    "rumo": 284,
+    "arquivo": "p04-oeste.jpg"
+   },
+   "norte": {
+    "rumo": 13,
+    "arquivo": "p04-norte.jpg"
+   },
+   "nordeste": null,
+   "leste": {
+    "rumo": 98,
+    "arquivo": "p04-leste.jpg"
+   }
+  },
+  "5": {
+   "oeste": null,
+   "norte": {
+    "rumo": 345,
+    "arquivo": "p05-norte.jpg"
+   },
+   "nordeste": {
+    "rumo": 31,
+    "arquivo": "p05-nordeste.jpg"
+   },
+   "leste": {
+    "rumo": 101,
+    "arquivo": "p05-leste.jpg"
+   }
+  },
+  "6": {
+   "oeste": null,
+   "norte": {
+    "rumo": 345,
+    "arquivo": "p06-norte.jpg"
+   },
+   "nordeste": {
+    "rumo": 34,
+    "arquivo": "p06-nordeste.jpg"
+   },
+   "leste": {
+    "rumo": 100,
+    "arquivo": "p06-leste.jpg"
+   }
+  },
+  "7": {
+   "oeste": {
+    "rumo": 281,
+    "arquivo": "p07-oeste.jpg"
+   },
+   "norte": {
+    "rumo": 349,
+    "arquivo": "p07-norte.jpg"
+   },
+   "nordeste": {
+    "rumo": 36,
+    "arquivo": "p07-nordeste.jpg"
+   },
+   "leste": {
+    "rumo": 99,
+    "arquivo": "p07-leste.jpg"
+   }
+  },
+  "8": {
+   "oeste": {
+    "rumo": 280,
+    "arquivo": "p08-oeste.jpg"
+   },
+   "norte": {
+    "rumo": 347,
+    "arquivo": "p08-norte.jpg"
+   },
+   "nordeste": {
+    "rumo": 31,
+    "arquivo": "p08-nordeste.jpg"
+   },
+   "leste": {
+    "rumo": 97,
+    "arquivo": "p08-leste.jpg"
+   }
+  },
+  "9": {
+   "oeste": {
+    "rumo": 280,
+    "arquivo": "p09-oeste.jpg"
+   },
+   "norte": {
+    "rumo": 350,
+    "arquivo": "p09-norte.jpg"
+   },
+   "nordeste": {
+    "rumo": 40,
+    "arquivo": "p09-nordeste.jpg"
+   },
+   "leste": {
+    "rumo": 100,
+    "arquivo": "p09-leste.jpg"
+   }
+  },
+  "10": {
+   "oeste": {
+    "rumo": 280,
+    "arquivo": "p10-oeste.jpg"
+   },
+   "norte": {
+    "rumo": 347,
+    "arquivo": "p10-norte.jpg"
+   },
+   "nordeste": {
+    "rumo": 40,
+    "arquivo": "p10-nordeste.jpg"
+   },
+   "leste": {
+    "rumo": 100,
+    "arquivo": "p10-leste.jpg"
+   }
+  },
+  "11": {
+   "oeste": {
+    "rumo": 280,
+    "arquivo": "p11-oeste.jpg"
+   },
+   "norte": {
+    "rumo": 349,
+    "arquivo": "p11-norte.jpg"
+   },
+   "nordeste": {
+    "rumo": 40,
+    "arquivo": "p11-nordeste.jpg"
+   },
+   "leste": {
+    "rumo": 98,
+    "arquivo": "p11-leste.jpg"
+   }
+  },
+  "12": {
+   "oeste": {
+    "rumo": 279,
+    "arquivo": "p12-oeste.jpg"
+   },
+   "norte": {
+    "rumo": 343,
+    "arquivo": "p12-norte.jpg"
+   },
+   "nordeste": {
+    "rumo": 38,
+    "arquivo": "p12-nordeste.jpg"
+   },
+   "leste": {
+    "rumo": 98,
+    "arquivo": "p12-leste.jpg"
+   }
+  },
+  "13": {
+   "oeste": {
+    "rumo": 279,
+    "arquivo": "p13-oeste.jpg"
+   },
+   "norte": {
+    "rumo": 349,
+    "arquivo": "p13-norte.jpg"
+   },
+   "nordeste": {
+    "rumo": 41,
+    "arquivo": "p13-nordeste.jpg"
+   },
+   "leste": {
+    "rumo": 99,
+    "arquivo": "p13-leste.jpg"
+   }
+  },
+  "14": {
+   "oeste": {
+    "rumo": 282,
+    "arquivo": "p14-oeste.jpg"
+   },
+   "norte": {
+    "rumo": 350,
+    "arquivo": "p14-norte.jpg"
+   },
+   "nordeste": {
+    "rumo": 35,
+    "arquivo": "p14-nordeste.jpg"
+   },
+   "leste": {
+    "rumo": 99,
+    "arquivo": "p14-leste.jpg"
+   }
+  }
+ }
+}
