@@ -1051,3 +1051,61 @@ console.log("Páginas protegidas conferidas: apresentação Open Sea do Gustavo 
     `User-agent: *\nAllow: /\nDisallow: /corretores/\nDisallow: /crm/\nDisallow: /imoveis/\nDisallow: /apresentacao/\n\nSitemap: ${SITE}/sitemap.xml\n`);
   console.log("Perfil pessoal garantido: imóveis fora do público (" + stubs + " URLs redirecionadas), área restrita intacta.");
 }
+
+// ---------- 11. Vistas do Infinity NATIVAS do site (29/12/2026) ----------
+// Pedido do Renan: as vistas por pavimento do Infinity rodam DENTRO da
+// apresentação, servidas do próprio domínio — nada de site externo.
+// As imagens viajam no repositório como base64 divididas em partes
+// tools/vistas-infinity-1.json … -4.json (o push do GitHub só aceita arquivos
+// de texto e recusou o arquivo único de 13,3 MB); aqui as partes são lidas em
+// ordem e juntadas, e viram arquivos reais em /vistas-infinity/ +
+// manifest.json com a grade andar × direção.
+// Proteção: se alguma parte sumir, vier duplicada ou o total for diferente de
+// 44 imagens, a geração FALHA em vez de publicar a apresentação do Infinity
+// sem as vistas.
+{
+  const dirToolsV = path.join(ROOT, "tools");
+  const partesV = fs.readdirSync(dirToolsV)
+    .filter((n) => /^vistas-infinity-\d+\.json$/.test(n)).sort();
+  if (!partesV.length)
+    throw new Error("Vistas do Infinity: nenhuma parte tools/vistas-infinity-*.json encontrada — sincronização interrompida.");
+  let dv = null;
+  const imagensV = {};
+  for (const p of partesV) {
+    const dp = JSON.parse(fs.readFileSync(path.join(dirToolsV, p), "utf8"));
+    if (!dv) dv = dp;
+    for (const [n, b64] of Object.entries(dp.imagens || {})) {
+      if (imagensV[n])
+        throw new Error("Vistas do Infinity: imagem duplicada nas partes: " + n);
+      imagensV[n] = b64;
+    }
+  }
+  const nomes = Object.keys(imagensV);
+  if (nomes.length !== 44)
+    throw new Error("Vistas do Infinity: pacote com " + nomes.length + " imagens (esperado 44) — sincronização interrompida.");
+  const dirV = path.join(ROOT, "vistas-infinity");
+  fs.mkdirSync(dirV, { recursive: true });
+  let bytes = 0;
+  for (const n of nomes) {
+    if (!/^p\d{2}-(oeste|norte|nordeste|leste)\.jpg$/.test(n))
+      throw new Error("Vistas do Infinity: nome inesperado no pacote: " + n);
+    const buf = Buffer.from(imagensV[n], "base64");
+    if (buf.length < 10000 || buf[0] !== 0xff || buf[1] !== 0xd8)
+      throw new Error("Vistas do Infinity: imagem inválida no pacote: " + n);
+    fs.writeFileSync(path.join(dirV, n), buf);
+    bytes += buf.length;
+  }
+  const grade = {};
+  for (const p of dv.pisos) {
+    grade[p.n] = {};
+    for (const d of dv.direcoes) {
+      const r = (dv.rumos[String(p.n)] || {})[d.k];
+      grade[p.n][d.k] = r == null ? null : { rumo: r, arquivo: "p" + String(p.n).padStart(2, "0") + "-" + d.k + ".jpg" };
+    }
+  }
+  fs.writeFileSync(path.join(dirV, "manifest.json"), JSON.stringify({
+    gerado: new Date().toISOString(), empreendimento: "infinity",
+    pisos: dv.pisos, direcoes: dv.direcoes, obs: dv.obs, nomes: dv.nomes, grade
+  }, null, 1));
+  console.log("Vistas do Infinity: " + nomes.length + " imagens gravadas em /vistas-infinity/ (" + (bytes / 1e6).toFixed(1) + " MB) + manifest.json.");
+}

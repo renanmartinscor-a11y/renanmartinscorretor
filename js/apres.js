@@ -131,20 +131,117 @@ function pushLocalizacao(S, i, nome, query, endTxt) {
   S.push(`<section class="sl loc" data-sec="Localização"><div class="k">Localização</div><h2>Onde fica</h2>
     ${endTxt ? `<p>${esc(endTxt)}</p>` : ""}${mapa}${P ? poisHTMLApres(P, nome) : ""}</section>`);
 }
-/* Slide "Vistas por andar" (só Infinity): página interativa oficial das vistas do
-   empreendimento (drone na altura exata de cada pavimento), incorporada no mesmo
-   padrão do embed do Google Maps do slide Localização. A navegação por andar e
-   direção acontece dentro do quadro (↑ ↓ troca o pavimento, ← → muda a direção,
-   Vista Leste em todos os pavimentos); o botão abre a mesma página em tela cheia,
-   onde a experiência é completa. */
-const VISTAS_URL = "https://vistasinfinity.netlify.app/";
+/* Slide "Vistas por andar" (só Infinity) — NATIVO da apresentação (29/12/2026,
+   pedido do Renan): as imagens de drone de cada pavimento/direção são servidas
+   do próprio domínio (/vistas-infinity/, geradas pelo tools/gerar-paginas.js a
+   partir de tools/vistas-infinity.json) e a navegação roda dentro do slide:
+   botões de andar (▲▼) e de direção, deslize no palco e, com o slide ativo,
+   ↑↓ troca o pavimento e ←→ muda a direção. Grade idêntica à fonte original:
+   pavimentos 3–14; Leste em todos; Oeste falta no 5º e no 6º; Nordeste falta
+   no 3º e no 4º. */
+const V_PISOS = [{ n: 3, h: "8,00" }, { n: 4, h: "9,60" }, { n: 5, h: "14,50" }, { n: 6, h: "17,75" }, { n: 7, h: "21,00" }, { n: 8, h: "24,25" }, { n: 9, h: "27,50" }, { n: 10, h: "30,75" }, { n: 11, h: "34,00" }, { n: 12, h: "37,25" }, { n: 13, h: "40,50" }, { n: 14, h: "43,75" }];
+const V_DIRS = [{ k: "oeste", label: "Oeste", sub: "Serra do Mar e cidade" }, { k: "norte", label: "Norte", sub: "Orla norte" }, { k: "nordeste", label: "Nordeste", sub: "Mar aberto e costão" }, { k: "leste", label: "Leste", sub: "Mar aberto" }];
+const V_PH = { 3: { oeste: 283, norte: 12, leste: 100 }, 4: { oeste: 284, norte: 13, leste: 98 }, 5: { norte: 345, nordeste: 31, leste: 101 }, 6: { norte: 345, nordeste: 34, leste: 100 }, 7: { oeste: 281, norte: 349, nordeste: 36, leste: 99 }, 8: { oeste: 280, norte: 347, nordeste: 31, leste: 97 }, 9: { oeste: 280, norte: 350, nordeste: 40, leste: 100 }, 10: { oeste: 280, norte: 347, nordeste: 40, leste: 100 }, 11: { oeste: 280, norte: 349, nordeste: 40, leste: 98 }, 12: { oeste: 279, norte: 343, nordeste: 38, leste: 98 }, 13: { oeste: 279, norte: 349, nordeste: 41, leste: 99 }, 14: { oeste: 282, norte: 350, nordeste: 35, leste: 99 } };
+const V_OBS = { 3: "garden e lazer", 13: "duplex · piso inferior", 14: "duplex · piso superior e terraço" };
+const V_NOME = { 13: "Cobertura", 14: "Mirante da cobertura" };
+const vFile = (f, d) => "/vistas-infinity/p" + String(f).padStart(2, "0") + "-" + d + ".jpg";
+const vDirOf = (k) => V_DIRS.find((d) => d.k === k);
+const vHOf = (n) => (V_PISOS.find((p) => p.n === n) || {}).h || "";
+function vAptos(f) {
+  if (f === 3) return "Apto 101";
+  const b = (f >= 13 ? 11 : f - 2) * 100;
+  const fmt = (v) => { const s = String(v); return s.length > 3 ? s.slice(0, -3) + "." + s.slice(-3) : s; };
+  return "Aptos " + fmt(b + 1) + " e " + fmt(b + 2);
+}
 function pushVistas(S, e) {
   if (!e || e.id !== "infinity") return;
-  S.push(`<section class="sl loc" data-sec="Vistas"><div class="k">Vistas por andar · ${esc(e.nome)}</div><h2>A vista de cada pavimento</h2>
-    <p>Imagens feitas com drone na altura exata de cada andar. <b>Toque ou clique dentro do quadro</b> e navegue: <b>↑ ↓</b> troca o pavimento e <b>← →</b> muda a direção — Vista Leste em todos os pavimentos.</p>
-    <div class="mapa vframe"><iframe title="Vistas por andar do Infinity" src="${VISTAS_URL}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-    <p style="margin-top:10px"><a class="b3d" href="${VISTAS_URL}" target="_blank" rel="noopener">⛶ Abrir as vistas em tela cheia</a></p>
-    <p class="aviso">Em tela cheia, a navegação por andar e direção é completa.</p></section>`);
+  S.push(`<section class="sl loc vistas" data-sec="Vistas" data-vistas="1"><div class="k">Vistas por andar · ${esc(e.nome)}</div><h2>A vista de cada pavimento</h2>
+    <p>Imagens feitas com drone na altura exata de cada andar. Use os botões de <b>andar</b> e <b>direção</b>, deslize sobre a foto ou, no teclado, <b>↑ ↓</b> troca o pavimento e <b>← →</b> muda a direção — Vista Leste em todos os pavimentos.</p>
+    <div class="vistabox">
+      <div class="vstage"><img class="vimg on" alt=""><img class="vimg" alt=""><button type="button" class="vzoom" aria-label="Ampliar a vista">⛶</button></div>
+      <div class="vcap"><div class="vcapbig"></div><div class="vcapmeta"></div></div>
+      <div class="vctrl">
+        <div class="vandar"><button type="button" class="vb vdown" aria-label="Descer um pavimento">▼</button><span class="vfloor"></span><button type="button" class="vb vup" aria-label="Subir um pavimento">▲</button></div>
+        <div class="vdirs">${V_DIRS.map((d) => `<button type="button" class="vb vdir" data-dir="${d.k}">${d.label}<span></span></button>`).join("")}</div>
+      </div>
+      <p class="vnote" hidden></p>
+    </div>
+    <p class="aviso">Fotos de drone na altura de cada pavimento, fornecidas pela incorporadora. Toque na foto para ampliar.</p></section>`);
+}
+/* Controlador do slide de vistas: um por seção renderizada. */
+function initVistas(sec) {
+  if (!sec || sec._vInit) return; sec._vInit = true;
+  const st = { floor: 14, dir: "leste", wanted: "leste" };
+  const imgs = [...sec.querySelectorAll(".vimg")];
+  let front = imgs[0], back = imgs[1];
+  const capBig = sec.querySelector(".vcapbig"), capMeta = sec.querySelector(".vcapmeta"),
+    floorEl = sec.querySelector(".vfloor"), noteEl = sec.querySelector(".vnote"),
+    upB = sec.querySelector(".vup"), downB = sec.querySelector(".vdown");
+  let noteTimer = null;
+  function preload() {
+    const f = st.floor, d = st.dir, list = [];
+    [f - 1, f + 1].forEach((n) => { if (V_PH[n] && V_PH[n][d] != null) list.push(vFile(n, d)); });
+    V_DIRS.forEach((x) => { if (V_PH[f][x.k] != null) list.push(vFile(f, x.k)); });
+    list.forEach((s) => { const i = new Image(); i.src = s; });
+  }
+  function render(note) {
+    const f = st.floor, d = st.dir, deg = V_PH[f][d], dd = vDirOf(d);
+    const src = vFile(f, d);
+    if (front.getAttribute("src") !== src) {
+      const el = back;
+      const swap = () => { el.onload = null; if (el !== back || el.getAttribute("src") !== src) return; back.classList.add("on"); front.classList.remove("on"); const t = front; front = back; back = t; };
+      el.onload = swap; el.alt = "Vista " + dd.label + " do " + f + "º pavimento do Infinity"; el.src = src;
+      if (el.complete && el.naturalWidth) swap();
+    }
+    capBig.innerHTML = esc(V_NOME[f] || f + "º pavimento") + " · <b>" + esc(dd.label) + "</b>";
+    capMeta.textContent = (V_NOME[f] ? f + "º pavimento  ·  " : "") + vAptos(f) + (V_OBS[f] ? " (" + V_OBS[f] + ")" : "") + "  ·  " + vHOf(f) + " m de altura  ·  rumo " + deg + "°";
+    floorEl.textContent = f + "º pavimento";
+    upB.disabled = f >= 14; downB.disabled = f <= 3;
+    sec.querySelectorAll(".vdir").forEach((b) => {
+      const k = b.dataset.dir, has = V_PH[f][k] != null;
+      b.disabled = !has; b.setAttribute("aria-pressed", String(k === d));
+      b.querySelector("span").textContent = has ? " " + V_PH[f][k] + "°" : " · sem foto";
+    });
+    clearTimeout(noteTimer);
+    if (note) { noteEl.textContent = note; noteEl.hidden = false; noteTimer = setTimeout(() => { noteEl.hidden = true; }, 3200); }
+    else noteEl.hidden = true;
+    preload();
+  }
+  function setFloor(n) {
+    if (!V_PH[n]) return;
+    st.floor = n;
+    const avail = V_PH[n];
+    let note = "";
+    if (avail[st.wanted] != null) st.dir = st.wanted;
+    else if (avail[st.dir] == null) {
+      const order = { oeste: ["norte", "nordeste", "leste"], norte: ["nordeste", "oeste", "leste"], nordeste: ["norte", "leste", "oeste"], leste: ["nordeste", "norte", "oeste"] }[st.wanted];
+      for (const k of order) if (avail[k] != null) { st.dir = k; break; }
+    }
+    if (st.dir !== st.wanted) note = "Sem foto " + vDirOf(st.wanted).label + " no " + n + "º pavimento";
+    render(note);
+  }
+  function setDir(k) { if (V_PH[st.floor][k] == null) return; st.wanted = k; st.dir = k; render(""); }
+  function dirStep(delta) {
+    const ks = V_DIRS.map((x) => x.k).filter((k) => V_PH[st.floor][k] != null);
+    const j = ks.indexOf(st.dir) + delta;
+    if (j >= 0 && j < ks.length) setDir(ks[j]);
+  }
+  upB.onclick = () => setFloor(st.floor + 1);
+  downB.onclick = () => setFloor(st.floor - 1);
+  sec.querySelectorAll(".vdir").forEach((b) => (b.onclick = () => setDir(b.dataset.dir)));
+  sec.querySelector(".vzoom").onclick = () => zmAbrir([vFile(st.floor, st.dir)], 0);
+  sec._vKey = (key) => {
+    if (key === "ArrowUp") { setFloor(st.floor + 1); return true; }
+    if (key === "ArrowDown") { setFloor(st.floor - 1); return true; }
+    if (key === "ArrowRight") { dirStep(1); return true; }
+    if (key === "ArrowLeft") { dirStep(-1); return true; }
+    return false;
+  };
+  sec._vSwipe = (dx, dy) => {
+    if (Math.abs(dx) > Math.abs(dy)) dirStep(dx < 0 ? 1 : -1);
+    else setFloor(st.floor + (dy < 0 ? 1 : -1));
+  };
+  render("");
 }
 function slidesEmpBase(i, S) {
   const e = i.e, x = i.x, fotos = x.fotos || [];
@@ -427,6 +524,25 @@ const CSS = `#rmShow{position:fixed;inset:0;background:#13233F;color:#fff;z-inde
 #rmShow .mapa{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#0B1528}
 #rmShow .mapa iframe{display:block;width:100%;height:min(44vh,400px);border:0}
 #rmShow .mapa.vframe iframe{height:min(66vh,600px)}
+#rmShow .vistabox{margin-top:14px}
+#rmShow .vstage{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#0B1528;aspect-ratio:16/9;max-height:52vh;margin:0 auto;width:100%}
+#rmShow .vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+#rmShow .vimg.on{opacity:1}
+#rmShow .vzoom{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;width:44px;height:44px;font-size:19px;cursor:pointer}
+#rmShow .vcap{margin-top:10px}
+#rmShow .vcapbig{font-family:Marcellus,Georgia,serif;font-size:clamp(19px,2.4vw,26px);color:#fff}
+#rmShow .vcapbig b{color:#E3C98F;font-weight:400}
+#rmShow .vcapmeta{font-size:13.5px;color:#C9D3E3;margin-top:2px}
+#rmShow .vctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:12px}
+#rmShow .vandar{display:flex;align-items:center;gap:8px}
+#rmShow .vfloor{font-weight:700;color:#E3C98F;min-width:118px;text-align:center;font-size:15px}
+#rmShow .vdirs{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+#rmShow .vb{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:10px 14px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+#rmShow .vb:disabled{opacity:.32;cursor:default}
+#rmShow .vb[aria-pressed="true"]{background:#C29A4E;border-color:#C29A4E;color:#13233F}
+#rmShow .vdir span{font-weight:400;opacity:.75;font-size:12px}
+#rmShow .vnote{margin-top:10px;background:rgba(227,201,143,.16);border:1px solid rgba(227,201,143,.4);color:#E3C98F;border-radius:10px;padding:8px 12px;font-size:14px}
+@media(max-width:700px){#rmShow .vfloor{min-width:96px;font-size:14px}#rmShow .vdirs{flex-basis:100%}#rmShow .vdir{flex:1;padding:10px 6px}}
 #rmShow .poisbox{margin-top:18px}
 #rmShow .poisbox .lead{font-size:clamp(16px,1.8vw,21px)}
 #rmShow .poislist{list-style:none;columns:1;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
@@ -527,16 +643,21 @@ function montar(opts) {
   document.addEventListener("keydown", (ev) => {
     if (EL.hidden) return;
     if (!q(".zm").hidden) { if (ev.key === "ArrowRight") zmIr(zmI + 1); else if (ev.key === "ArrowLeft") zmIr(zmI - 1); else if (ev.key === "Escape") zmFechar(); ev.preventDefault(); return; }
+    /* slide de vistas do Infinity ativo: ↑↓ = pavimento, ←→ = direção (não troca de slide) */
+    const slOn = EL.querySelector(".sl.on");
+    if (slOn && slOn.dataset.vistas && slOn._vKey && ev.key.indexOf("Arrow") === 0) { slOn._vKey(ev.key); ev.preventDefault(); return; }
     if (ev.key === "ArrowRight" || ev.key === " ") { ev.preventDefault(); ir(cur + 1); }
     if (ev.key === "ArrowLeft") ir(cur - 1);
     if (ev.key === "Escape" && q(".mnu").classList.contains("open")) { menu(false); return; }
     if (ev.key === "Escape" && !document.fullscreenElement && !opts.semFechar) fechar();
   });
   let x0 = null;
-  let y0 = null, multi = false;
-  q(".stage").addEventListener("touchstart", (ev) => { multi = ev.touches.length > 1; x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+  let y0 = null, multi = false, vT = false;
+  q(".stage").addEventListener("touchstart", (ev) => { multi = ev.touches.length > 1; x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; vT = !!(ev.target.closest && ev.target.closest(".vistabox")); }, { passive: true });
   q(".stage").addEventListener("touchmove", (ev) => { if (ev.touches.length > 1) multi = true; }, { passive: true });
   q(".stage").addEventListener("touchend", (ev) => { if (x0 == null) return; const dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0;
+    /* dentro do quadro de vistas do Infinity: deslize muda a vista (↔ direção, ↕ pavimento), nunca o slide */
+    if (vT) { vT = false; x0 = null; const slV = EL.querySelector(".sl.on"); if (!multi && slV && slV.dataset.vistas && slV._vSwipe && Math.max(Math.abs(dx), Math.abs(dy)) >= 50) slV._vSwipe(dx, dy); return; }
     /* só troca de slide com arrasto claramente horizontal; rolar para cima/baixo nunca troca */
     if (multi || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) { x0 = null; return; }
     if (Math.abs(dx) > 50) { if (!q(".zm").hidden) zmIr(zmI + (dx < 0 ? 1 : -1)); else ir(cur + (dx < 0 ? 1 : -1)); } x0 = null; });
@@ -580,6 +701,7 @@ export function abrir(i, unitId, perfil, opts = {}) {
   ZF = i.k === "v" ? i.v.fotos || [] : (i.x && i.x.fotos) || [];
   EL.querySelectorAll(".sl").forEach((s) => s.remove());
   EL.querySelector(".stage").insertAdjacentHTML("beforeend", slides(i, atual.unitId, perfil).join(""));
+  EL.querySelectorAll("[data-vistas]").forEach(initVistas);
   EL.querySelector(".tt").textContent = atual.titulo;
   const sec = EL.querySelector(".sec");
   sec.innerHTML = [...EL.querySelectorAll(".sl")].map((s, k) => s.dataset.sec ? `<button class="b" type="button" data-go="${k}">${esc(s.dataset.sec)}</button>` : "").join("");
