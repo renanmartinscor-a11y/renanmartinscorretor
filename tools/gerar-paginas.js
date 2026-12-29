@@ -349,6 +349,19 @@ const VENDA = [];
   try { cat = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "cleverson.json"), "utf8")); } catch (e) {}
   // Valor claramente inválido para venda (ex.: R$ 1.200) vira "valor a consultar"
   if (cat && cat.imoveis) for (const it of cat.imoveis) if (!(Number(it.preco) >= 10000)) it.preco = 0;
+  /* Correção Cais do Porto (29/12/2026): o item apartamento-terreo (Residencial
+     Cais do Porto, ref. 186 da Cleverson) vem da fonte só com o número ("619")
+     e com o bairro preenchido com o nome do residencial ("Cais do Porto").
+     Com isso, o mapa da apresentação buscava "619, Cais do Porto, Itapoá" e
+     caía no restaurante homônimo (Av. André Rodrigues de Freitas, Itapema do
+     Norte), e os pontos próximos estavam calculados de âncora errada.
+     Endereço real confirmado nos anúncios do mesmo imóvel (Imovelweb ids
+     3025019729 e 3022740199; VivaReal/ZAP id 2823284622): Rua Leônidas
+     Antônio Costa, nº 619, Centro (Balneário Itapoá), Itapoá/SC — o número
+     619 é o da própria fonte. Corrige aqui, ponto que a sincronização do
+     Wix não apaga (mesmo padrão da correção do Babitonga); os pontos
+     próximos recalculados dessa âncora estão em tools/pois-all.json. */
+  if (cat && cat.imoveis) for (const it of cat.imoveis) if (it.id === "apartamento-terreo") { it.endereco = "Rua Leônidas Antônio Costa, 619"; it.bairro = "Centro"; }
   /* Imóveis novos ainda não vindos na sincronização (tools/novos-venda.json,
      mesmo padrão do extra-emps/POIS): injeta no catálogo os que faltarem.
      Dedup por id E por Referência (campos) — quando a fonte passar a trazer

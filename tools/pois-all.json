@@ -4294,27 +4294,27 @@
  },
  "apartamento-terreo": {
   "nome": "Residencial Cais do Porto",
-  "praia_m": 950,
+  "praia_m": 760,
   "pois": [
    {
-    "catLabel": "S",
+    "catLabel": "Serviços",
     "nome": "Igreja de Nossa Senhora do Perpétuo Socorro",
-    "m": 410
+    "m": 650
    },
    {
-    "catLabel": "S",
-    "nome": "Igreja Nossa Senhora do Perpétuo Socorro",
-    "m": 600
+    "catLabel": "Serviços",
+    "nome": "Biblioteca Pública Municipal de Itapoá",
+    "m": 840
    },
    {
-    "catLabel": "E",
+    "catLabel": "Escola",
     "nome": "Escola Municipal de Educação Infantil Gente Feliz",
-    "m": 1090
+    "m": 1380
    },
    {
-    "catLabel": "E",
+    "catLabel": "Escola",
     "nome": "Escola Municipal Frei Valentim",
-    "m": 1120
+    "m": 1410
    }
   ]
  },
