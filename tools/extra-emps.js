@@ -500,7 +500,13 @@ EMPS.push({
   ],
   condicoes: ['Valores da tabela do investidor (Nexus)', 'Correção pelo CUB-SC até as chaves', 'INPC + 0,8% (price) após a posse', 'Condições de pagamento sob consulta com o corretor']
 });
+const PL_BALI = {
+  '201': 'https://drive.google.com/thumbnail?id=1aGkL-9jbGNFi5zFW80GVOe2J0gJUtA7q&sz=w1600',
+  '202': 'https://drive.google.com/thumbnail?id=1aGkL-9jbGNFi5zFW80GVOe2J0gJUtA7q&sz=w1600',
+  '402': 'https://drive.google.com/thumbnail?id=1aGkL-9jbGNFi5zFW80GVOe2J0gJUtA7q&sz=w1600'
+};
 [['201', 1003248.53, '2º', 97.83], ['202', 1050319.64, '2º', 101.28], ['402', 1286567.37, '4º', 101.28]].forEach(([k, v, and, area]) =>
   UNITS.push({ emp: 'bali', un: k, key: k, q: 3, quartos: '3 quartos (1 suíte)', area: area, vaga: '1 vaga',
     pos: and + ' pavimento', destaque: k === '402', valor: v, pronto: true,
-    fluxos: [{ nome: 'Valor de tabela', linhas: [['Valor da unidade · condições de pagamento sob consulta', 1, v, '#1D4A55']] }] }));
+    fluxos: [{ nome: 'Valor de tabela', linhas: [['Valor da unidade · condições de pagamento sob consulta', 1, v, '#1D4A55']] }],
+    planta: { img: PL_BALI[k] || PL_BALI['202'], full: PL_BALI[k] || PL_BALI['202'], legenda: 'Planta humanizada · ' + (k === '201' ? 'tipo 02 · 97,15 m²' : 'tipo 01 · 103,10 m²') } }));

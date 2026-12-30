@@ -305,7 +305,7 @@ export function slides(i, unitId, perfil) {
   if (e._units.length) {
     const g = {}; e._units.forEach((z) => { (g[z.quartos] ||= []).push(z); });
     /* Infinity: unidades listadas uma a uma, com o valor de cada uma (tabela dez/2026). */
-    const linhas = e.id === "infinity"
+    const linhas = (e.id === "infinity" || e.id === "bali")
       ? e._units.slice().sort((a, b) => parseInt(a.un, 10) - parseInt(b.un, 10)).map((z) => `<tr><td><b>Apto ${esc(z.un)}</b></td><td>${esc(z.pos || "")}</td><td>${z.area ? m2(z.area) + " m²" : ""}</td><td class="v">${brl(z.valor)}</td></tr>`).join("")
       : Object.keys(g).sort().map((k) => { const v = g[k].map((z) => z.valor), a = g[k].map((z) => z.area).filter(Boolean);
       return `<tr><td>${esc(k)}</td><td>${a.length ? m2(Math.min(...a)) + (Math.max(...a) > Math.min(...a) ? " a " + m2(Math.max(...a)) : "") + " m²" : ""}</td><td class="v">${g[k].length} disp.</td><td class="v">a partir de ${brl(Math.min(...v))}</td></tr>`; }).join("");
