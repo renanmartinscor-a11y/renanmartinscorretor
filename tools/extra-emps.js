@@ -202,6 +202,7 @@ EMPS.push({
     pos: k[0] + 'º pavimento · bloco ' + k.slice(-1) + ' · ' + tipo, destaque: tipo === 'Diferenciado', valor: v, pronto: true,
     fluxos: [{ nome: 'Condição da tabela', linhas: [['Entrada', 1, entrada, '#1D4A55'], ['Saldo dividido em 50 parcelas (total)', 1, saldo, '#C29A4E']] }] }));
 //--IMGS--
+IMGS['bali'] = ["https://drive.google.com/thumbnail?id=1d8eMPaQ8qE4KlXd6gNA7go5B0IimAAJV&sz=w1600", "https://drive.google.com/thumbnail?id=1gAQI0u2xx1Mz0l9rLHWPfN3BE1C2DJpq&sz=w1600", "https://drive.google.com/thumbnail?id=1Sv-mhkgCL9Vu_3vecPlPRdDKapfy-8H1&sz=w1600", "https://drive.google.com/thumbnail?id=1oxgibWUGgYbtz_Qo7XnSXm__5wupB1dc&sz=w1600"];
 IMGS['lithos'] = ["https://static.wixstatic.com/media/ad50e8_224084c973a64e42b77f3d83f346361c~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/foto.jpg", "https://static.wixstatic.com/media/ad50e8_956137e042d34135a5d46128b07ccf6a~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/foto.jpg", "https://static.wixstatic.com/media/ad50e8_a89bab1c171e48db92304bfb87c280a5~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/foto.jpg", "https://static.wixstatic.com/media/ad50e8_b4fd2f7fd9fe46df81d589de4690ea9c~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/foto.jpg", "https://static.wixstatic.com/media/ad50e8_9416b7a2f94b4b4e9bd52921eeec4a81~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/foto.jpg", "https://static.wixstatic.com/media/ad50e8_6f78e55938df4daf9b4fa135eb052bb2~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/foto.jpg", "https://static.wixstatic.com/media/ad50e8_43ef05603fd04768a751ce1bd16774e0~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/foto.jpg", "https://static.wixstatic.com/media/ad50e8_2c7773fba29c4413886dffe04a4aa629~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/foto.jpg", "https://static.wixstatic.com/media/ad50e8_b7d6f943b7c1410fa6842b9598e8f2f4~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/foto.jpg", "https://static.wixstatic.com/media/ad50e8_c5e416adb5804aeda0d3deefcab4b075~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/foto.jpg", "https://static.wixstatic.com/media/ad50e8_5989a81580dd45d3a37c13c1acd00900~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/foto.jpg", "https://static.wixstatic.com/media/ad50e8_9c2a27bb4cdd49b187c40122d7ad6f03~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/planta.jpg", "https://static.wixstatic.com/media/ad50e8_19e47dcd254b4487964bbe63c0604f0a~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/planta.jpg", "https://static.wixstatic.com/media/ad50e8_ebd3f5c3817643acbe707de673a7627c~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/planta.jpg", "https://static.wixstatic.com/media/ad50e8_c2fa21d7619d434c82801666e01a616c~mv2.jpg/v1/fit/w_1200,h_1600,q_85,enc_auto/planta.jpg"];
 MAPQ_EXTRA['lithos'] = 'Rua Lindóia, 280, Itapema do Norte, Itapoá - SC';
 IMGS['miramont'] = ['/fotos/miramont/capa.jpg', '/fotos/miramont/01.jpg', '/fotos/miramont/05.jpg', '/fotos/miramont/08.jpg', '/fotos/miramont/09.jpg', '/fotos/miramont/10.jpg', '/fotos/miramont/11.jpg', '/fotos/miramont/12.jpg'];
@@ -474,3 +475,29 @@ for (const eid of Object.keys(EMPS_ROGGA_FIX)) {
   const e = EMPS.find((x) => x.id === "infinity");
   if (e) e.tabela = "Tabela dezembro/2026 · Inovace";
 }
+
+/* ===== Bali Residence · Nexus Incorporadora · tabela do Drive da Nexus (Tabela Bali, atualizada em 25/08/2026) =====
+   Prédio entregue (matrícula 15.058, RI R-5-15.058). Disponíveis na tabela: 201, 202 e 402.
+   101, 102, 301, 302, 401 e 502 vendidos. Fotos reais e plantas humanizadas do Drive oficial do empreendimento. */
+EMPS.push({
+  id: 'bali', nome: 'Bali Residence', incorp: 'Nexus Incorporadora', cidade: 'Itapoá', bairro: 'Continental',
+  endereco: 'Rua 1800, 1010 · Continental (Balneário Mariluz) · quadra do mar', status: 'Pronto para morar', entrega: null, pronto: true,
+  tabela: 'Tabela Nexus · atualizada em 25/08/2026', correcao: 'Correção das parcelas pelo CUB-SC até a entrega das chaves e por INPC + 0,8% (price) após a posse.', aviso: 'Valores e disponibilidade podem mudar sem aviso prévio.',
+  cor: ['#2E3A34', '#C29A4E'],
+  resumo: 'Edifício de alto padrão da Nexus Incorporadora no Continental, na quadra do mar, já entregue. Apenas 8 apartamentos: unidades de 1 suíte + 2 quartos, de 96,92 a 104,44 m² privativos e 1 vaga, e a cobertura 502 com 3 suítes, 175,78 m² e 2 vagas. Restam 3 unidades: 201, 202 e 402.',
+  ficha: [['Apartamentos', '1 suíte + 2 quartos · 96,92 a 104,44 m² privativos · 1 vaga'], ['Cobertura', '502 · 3 suítes · 175,78 m² privativos · 2 vagas (vendida)'],
+    ['Unidades', '8 no total (101, 102, 201, 202, 301, 302, 401, 402 e 502)'], ['Disponíveis', '201 (97,83 m²), 202 (101,28 m²) e 402 (101,28 m²) · tabela de 25/08/2026'],
+    ['Vendidas', '101, 102, 301, 302, 401 e 502'], ['Posição', 'Quadra do mar no Continental (Balneário Mariluz)'],
+    ['Registro', 'Incorporação R-5-15.058 · CRI de Itapoá · matrícula 15.058']],
+  lazer: ['Rooftop com terraço e ofurô', 'Salão de festas', 'Espaço gourmet'],
+  dif: ['Pronto para morar', 'Quadra do mar', 'Vista para o mar', 'Sacada com churrasqueira', 'Apenas 8 apartamentos', 'Elevador'],
+  plantas: [
+    ['https://drive.google.com/thumbnail?id=1aGkL-9jbGNFi5zFW80GVOe2J0gJUtA7q&sz=w1600', 'Plantas humanizadas · pavimentos tipo 1 e 2'],
+    ['https://drive.google.com/thumbnail?id=1oRSwbH91qnjF2hf0ZnxbW6OC-60U-kdC&sz=w1600', 'Plantas humanizadas · pavimentos tipo 3 e 4']
+  ],
+  condicoes: ['Valores da tabela do investidor (Nexus)', 'Correção pelo CUB-SC até as chaves', 'INPC + 0,8% (price) após a posse', 'Condições de pagamento sob consulta com o corretor']
+});
+[['201', 1003248.53, '2º', 97.83], ['202', 1050319.64, '2º', 101.28], ['402', 1286567.37, '4º', 101.28]].forEach(([k, v, and, area]) =>
+  UNITS.push({ emp: 'bali', un: k, key: k, q: 3, quartos: '3 quartos (1 suíte)', area: area, vaga: '1 vaga',
+    pos: and + ' pavimento', destaque: k === '402', valor: v, pronto: true,
+    fluxos: [{ nome: 'Valor de tabela', linhas: [['Valor da unidade · condições de pagamento sob consulta', 1, v, '#1D4A55']] }] }));
