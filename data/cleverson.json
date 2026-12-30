@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizado": "2026-12-29T13:27:26.175Z",
+ "atualizado": "2026-12-30T17:16:47.718Z",
  "fonte": "https://cleversonimoveis.com.br",
  "imoveis": [
   {
@@ -7613,10 +7613,10 @@
    "capa": "/fotos/lunico/capa.jpg"
   },
   {
-   "slug": "london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo",
-   "id": "london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo",
-   "nome": "London Tower – Apartamento 404 com garden de 64 m² e pé-direito duplo",
-   "descricao": "London Tower – Apartamento 404\n \nApartamento 404 com 85 m² de apartamento + 64 m² de garden com pé-direito duplo (149 m² no total).\n \nValor de venda: R$ 1.550.000,00\n \nEntrada: R$ 464.479,53\n \nSaldo com a construtora: R$ 1.085.520,47\n \nFluxo de pagamento:\n \n• 15 mensais de R$ 3.437,51 (jan/2027 a mar/2028)\n \n• 3 intermediárias de R$ 26.354,29 (fev/2027, ago/2027 e fev/2028)\n \n• 21 mensais de R$ 6.875,03 (abr/2028 a dez/2029)\n \n• 3 intermediárias de R$ 38.958,51 (ago/2028, fev/2029 e ago/2029)\n \n• Chaves: R$ 693.643,69 em 31/12/2029\n \nParcelas corrigidas pelo CUB-SC.\n \nNas fotos: fachada principal, térreo comercial, vista aérea, área de convívio, brinquedoteca, playground, espaço pet, hall principal, salão de festas e academia.",
+   "slug": "london-tower-apartamento-404-com-garden-de-64-m",
+   "id": "london-tower-apartamento-404-com-garden-de-64-m",
+   "nome": "London Tower – Apartamento 404 com garden de 64 m²",
+   "descricao": "London Tower – Apartamento 404\n \nApartamento 404 com 85 m² de apartamento + 64 m² de garden (149 m² no total).\n \nValor de venda: R$ 1.550.000,00\n \nEntrada: R$ 464.479,53\n \nSaldo com a construtora: R$ 1.085.520,47\n \nFluxo de pagamento:\n \n• 15 mensais de R$ 3.437,51 (jan/2027 a mar/2028)\n \n• 3 intermediárias de R$ 26.354,29 (fev/2027, ago/2027 e fev/2028)\n \n• 21 mensais de R$ 6.875,03 (abr/2028 a dez/2029)\n \n• 3 intermediárias de R$ 38.958,51 (ago/2028, fev/2029 e ago/2029)\n \n• Chaves: R$ 693.643,69 em 31/12/2029\n \nParcelas corrigidas pelo CUB-SC.\n \nNas fotos: fachada principal, térreo comercial, vista aérea, área de convívio, brinquedoteca, playground, espaço pet, hall principal, salão de festas e academia.",
    "preco": 1550000,
    "quartos": 0,
    "banheiros": 0,
@@ -7632,7 +7632,7 @@
     "Área Total": "149 m²",
     "Área Privada": "149 m²",
     "Área Útil": "85 m²",
-    "Última atualização do imóvel": "28/12/2026 15:44:58",
+    "Última atualização do imóvel": "30/12/2026 12:00:53",
     "Endereço": "London Tower",
     "Estado": ", Brasil"
    },
@@ -7656,25 +7656,25 @@
     "https://img.apresenta.me/M7UtVksvyNJLSTIwT0k0Sk00Mk4yiy9OTU-MzdS3NDM2NTI30k-Py0zJySxNss1UszQwN7VNBgA.jpg"
    ],
    "fotos": [
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/01.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/02.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/03.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/04.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/05.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/06.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/07.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/08.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/09.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/10.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/11.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/12.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/13.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/14.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/15.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/16.jpg",
-    "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/17.jpg"
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/01.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/02.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/03.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/04.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/05.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/06.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/07.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/08.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/09.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/10.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/11.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/12.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/13.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/14.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/15.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/16.jpg",
+    "/fotos/london-tower-apartamento-404-com-garden-de-64-m/17.jpg"
    ],
-   "capa": "/fotos/london-tower-apartamento-404-com-garden-de-64-m-e-pe-direito-duplo/capa.jpg"
+   "capa": "/fotos/london-tower-apartamento-404-com-garden-de-64-m/capa.jpg"
   },
   {
    "slug": "blue-one-home-club",
