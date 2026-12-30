@@ -93,6 +93,7 @@ const MAPQ_APRES = {
   "di-trevi": "Rua 620 João Luiz Armacollo, 254, Itapema do Norte, Itapoá - SC",
   "dona-alzira": "Rua 1050 Abrahão Bittencourt Neto, 404, Paese, Itapoá - SC",
   "ouro-preto": "Rua Raquel de Queiroz, 196, Itapoá - SC",
+  bali: "Rua 1800, 1010, Continental, Itapoá - SC",
 };
 const endValido = (end) => !!end && !/a confirmar/i.test(end);
 function queryMapaEmp(e) {
