@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizado": "2026-12-30T17:16:47.718Z",
+ "atualizado": "2026-12-31T17:29:34.971Z",
  "fonte": "https://cleversonimoveis.com.br",
  "imoveis": [
   {
@@ -1147,7 +1147,9 @@
     "https://img.apresenta.me/BcFJDoAgDADA3-QoWIHKoW8xsoTUGCSg4fvORG4TrOFnAvKA0q4lnXEz5CwaDO7IQ3rr_a1Zkfb7SqhKlXTLF1jAa7Icfw.jpg",
     "https://img.apresenta.me/M7QtVksvyNJLSUw2NjE3MzUyMUoyi08tziwqKEotyUvVNzewtDA0N9JPz8tMycksTbLNVLM0MDe1TQYA.jpg",
     "https://img.apresenta.me/M7AtVksvyNJLSUw2NjE3MzUyMUoyi08tziwqKEotyUvVNzewtDA0N9JPz8tMycksTbLNVLM0MDe1TQYA.jpg",
-    "https://img.apresenta.me/M7UtVksvyNIzTzJKMjU3MzUyMUoyiy9OTU-MzdQ3N7C0MDQ30k-Py0zJySxNss1UszQwN7VNBgA.jpg"
+    "https://img.apresenta.me/M7UtVksvyNIzTzJKMjU3MzUyMUoyiy9OTU-MzdQ3N7C0MDQ30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVktPLcjSszC3sDAwMUk1MTVOMosvTk1PzM3UNzewtDA0N9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
+    "https://img.apresenta.me/M7UtVktPLcjSSzG2NDQyMUk1MTVOMosvTk1PzM3UNzewtDA0N9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg"
    ],
    "fotos": [
     "/fotos/veneto/01.jpg",
@@ -1157,7 +1159,9 @@
     "/fotos/veneto/05.jpg",
     "/fotos/veneto/06.jpg",
     "/fotos/veneto/07.jpg",
-    "/fotos/veneto/08.jpg"
+    "/fotos/veneto/08.jpg",
+    "/fotos/veneto/09.jpg",
+    "/fotos/veneto/10.jpg"
    ],
    "capa": "/fotos/veneto/capa.jpg"
   },
@@ -4547,7 +4551,7 @@
     "Data de Entrega": "Outubro/2028",
     "Apartamentos por Andar": "4",
     "Quantidade de Torres/Blocos": "1",
-    "Última atualização do imóvel": "20/12/2026 10:48:50",
+    "Última atualização do imóvel": "31/12/2026 14:14:22",
     "Endereço": "Rua 2521 Pajurá , N°: 209 , Residencial Vila da Glória",
     "Cidade": "Itapoá",
     "Estado": "Santa Catarina, Brasil"
@@ -4561,7 +4565,10 @@
     "https://img.apresenta.me/M7QtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
     "https://img.apresenta.me/M7AtVksvyNIzSE4zMkgzN01MNEwyi89JLMhMzsssKtA3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
     "https://img.apresenta.me/M7UtVksvyNJLMU4zSUoxTbJMNEwyiy9OTU-MzdQ3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
-    "https://img.apresenta.me/M7UtVksvyNIzNDc1MEwzN01MNEwyiy9OTU-MzdQ3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg"
+    "https://img.apresenta.me/M7UtVksvyNIzNDc1MEwzN01MNEwyiy9OTU-MzdQ3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzMTQ1NUwzS7EwM04yiy9OTU-MzdQ3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLMjAzME0zS7EwM04yiy9OTU-MzdQ3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLM08zt0gzS7EwM04yiy9OTU-MzdQ3NDI1NTUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg"
    ],
    "fotos": [
     "/fotos/residencial-vila-da-gloria/01.jpg",
@@ -4572,7 +4579,10 @@
     "/fotos/residencial-vila-da-gloria/06.jpg",
     "/fotos/residencial-vila-da-gloria/07.jpg",
     "/fotos/residencial-vila-da-gloria/08.jpg",
-    "/fotos/residencial-vila-da-gloria/09.jpg"
+    "/fotos/residencial-vila-da-gloria/09.jpg",
+    "/fotos/residencial-vila-da-gloria/10.jpg",
+    "/fotos/residencial-vila-da-gloria/11.jpg",
+    "/fotos/residencial-vila-da-gloria/12.jpg"
    ],
    "capa": "/fotos/residencial-vila-da-gloria/capa.jpg"
   },
@@ -4605,19 +4615,20 @@
     "Ano de Construção": "2025",
     "Quantidade de Torres/Blocos": "2",
     "Área Útil": "108 m²",
-    "Última atualização do imóvel": "17/12/2026 16:38:30",
+    "Última atualização do imóvel": "31/12/2026 14:13:28",
     "Endereço": "Rua 2490 São Francisco , N°: 119 , Ilha da Paz",
     "Cidade": "Itapoá",
     "Estado": "Santa Catarina, Brasil"
    },
    "fotosOrigem": [
-    "https://img.apresenta.me/M7UtVktPLcjSszBLNU81NbawMDVIMosvTk1PzM3UNzM1szA1M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
-    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpqQVZehZmqeappsYWFqYGSWbxxanpibmZ_mamZhamZkb66XmZKTmZpUm2mWqWBuamtskA.jpeg",
-    "https://img.apresenta.me/M7EtVktPLcjSszBLNU81NbawMDVIMosvTk1PzM3UNzM1szA1M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
-    "https://img.apresenta.me/M7YtVktPLcjSszBLNU81NbawMDVIMosvTk1PzM3UNzM1szA1M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
-    "https://img.apresenta.me/BcHbCoAgDADQv9ljirW5HvYtkTbGoosg4e93TpU2ABd5ByTpYNrOiUmz4syMsdDW1fbbAyExUgr2_HH5V8RhjRml-g.jpeg",
-    "https://img.apresenta.me/M7QtVktPLcjSszBLNU81NbawMDVIMosvTk1PzM3UNzM1szA1M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg",
-    "https://img.apresenta.me/M7AtVktPLcjSszBLNU81NbawMDVIMosvTk1PzM3UNzM1szA1M9JPz8tMycksTbLNVLM0MDe1TQYA.jpeg"
+    "https://img.apresenta.me/M7UtVksvyNIzSzMwSrQwTrEwM04yi89JLMhMzsssKtA3MzWzMDUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl6ZmkGRokWxikWZsZJZvE5iQWZyXmZRQX6ZqZmFqZmRvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
+    "https://img.apresenta.me/M7EtVksvyNIzSzMwSrQwTrEwM04yi89JLMhMzsssKtA3MzWzMDUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7YtVksvyNIzSzMwSrQwTrEwM04yi89JLMhMzsssKtA3MzWzMDUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/BcFRCoAgDADQ2_wzRduyj50ldJIsxEYRXr-3hG0CrnxPCPxCs2uh04ecYk0UCx09m8rQxxwhJaTg2tDa9SussPsNWX4.jpg",
+    "https://img.apresenta.me/M7QtVksvyNIzSzMwSrQwTrEwM04yi89JLMhMzsssKtA3MzWzMDUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7AtVksvyNIzSzMwSrQwTrEwM04yi89JLMhMzsssKtA3MzWzMDUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLTjVMTrYwTrEwM04yiy9OTU-MzdQ3MzWzMDUz0k-Py0zJySxNss1UszQwN7VNBgA.jpg"
    ],
    "fotos": [
     "/fotos/ilha-da-paz/01.jpg",
@@ -4626,7 +4637,8 @@
     "/fotos/ilha-da-paz/04.jpg",
     "/fotos/ilha-da-paz/05.jpg",
     "/fotos/ilha-da-paz/06.jpg",
-    "/fotos/ilha-da-paz/07.jpg"
+    "/fotos/ilha-da-paz/07.jpg",
+    "/fotos/ilha-da-paz/08.jpg"
    ],
    "capa": "/fotos/ilha-da-paz/capa.jpg"
   },
