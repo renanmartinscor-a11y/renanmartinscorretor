@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizado": "2026-12-31T17:29:34.971Z",
+ "atualizado": "2027-01-01T17:41:42.175Z",
  "fonte": "https://cleversonimoveis.com.br",
  "imoveis": [
   {
@@ -553,8 +553,8 @@
    "slug": "apartamento-terreo",
    "id": "apartamento-terreo",
    "nome": "Apartamento Térreo",
-   "descricao": "APARTAMENTO TÉRREO – RESIDENCIAL CAIS DO PORTO | ITAPOÁ/SC \n \nExcelente oportunidade para quem busca conforto, praticidade e uma ótima localização no litoral!\nO apartamento possui ambientes bem distribuídos e a comodidade de estar no térreo, ideal para quem prefere facilidade de acesso e praticidade no dia a dia.\nCaracterísticas do imóvel:\n\nÁrea total: 85,38 m²- Área útil: 76,73 m²\n\nApto: 202 429.900,00\nApto: 101 370.000,00 promocional -  somente á vista\nApto: 102 420.000,00\n \n550 metros de distância da praiaUma excelente opção para moradia, veraneio ou investimento em Itapoá!",
-   "preco": 370000,
+   "descricao": "APARTAMENTO TÉRREO – RESIDENCIAL CAIS DO PORTO | ITAPOÁ/SC \n \nExcelente oportunidade para quem busca conforto, praticidade e uma ótima localização no litoral!\nO apartamento possui ambientes bem distribuídos e a comodidade de estar no térreo, ideal para quem prefere facilidade de acesso e praticidade no dia a dia.\nCaracterísticas do imóvel:\n\nÁrea total: 85,38 m²- Área útil: 76,73 m²\n\nApto: 202 429.900,00\nApto: 101 399.000,00 promocional -  somente á vista\nApto: 102 420.000,00\n \n550 metros de distância da praiaUma excelente opção para moradia, veraneio ou investimento em Itapoá!",
+   "preco": 399000,
    "quartos": 2,
    "banheiros": 1,
    "endereco": "619",
@@ -575,7 +575,7 @@
     "Quantidade de Torres/Blocos": "1",
     "Área Total": "85 m²",
     "Área Útil": "77 m²",
-    "Última atualização do imóvel": "25/11/2026 08:19:39",
+    "Última atualização do imóvel": "01/01/2027 12:56:17",
     "Endereço": "N°: 619 , Cais do Porto",
     "Cidade": "Itapoá",
     "Estado": "Santa Catarina, Brasil"
@@ -2074,7 +2074,7 @@
     "Quantidade de Torres/Blocos": "2",
     "Área Total": "90 m²",
     "Área Útil": "50 m²",
-    "Última atualização do imóvel": "07/11/2026 15:50:10",
+    "Última atualização do imóvel": "01/01/2027 09:13:34",
     "Endereço": "Rua 1330 Carlos Afonso Frings , N°: 347 , Itapoá Beach Club , Riviera Santa Maria",
     "Bairro": "CENTRO",
     "Cidade": "Itapoá",
@@ -4996,6 +4996,81 @@
     "/fotos/pedra-poa-404-ap-vista-mar/27.jpg"
    ],
    "capa": "/fotos/pedra-poa-404-ap-vista-mar/capa.jpg"
+  },
+  {
+   "slug": "perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa",
+   "id": "perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa",
+   "nome": "Pérola Poá – Apartamento 102 mobiliado com 3 quartos em Itapoá",
+   "descricao": "Apartamento 102 no Pérola Poá, da Construtora Elos, em Itapoá/SC.\n \nLocalização: Rua Juscelino Kubitschek, 124, bairro Itapema do Norte, Itapoá/SC, CEP 89249-000.\n \nSão 106 m² de área total, com 1 suíte e mais 2 quartos, totalizando 3 quartos.\n \nO imóvel conta com banheiro social, somando 2 banheiros no total.\n \nA área social reúne sala e cozinha, além de uma sacada ampla com churrasqueira.\n \nO apartamento é mobiliado, com móveis simples e aconchegantes.\n \nConta ainda com hobby box e 1 vaga de garagem.\n \nValor: R$ 1.290.000.\n \nPara mais informações ou para agendar uma visita, fale com João Vitor Pscheidt pelo WhatsApp (47) 98869-9070.",
+   "preco": 1290000,
+   "quartos": 3,
+   "banheiros": 2,
+   "endereco": "Rua Juscelino Kubitschek 124",
+   "cidade": "Itapoá",
+   "bairro": "Itapema do Norte",
+   "geo": {
+    "lat": -26.0787815,
+    "lng": -48.6050581
+   },
+   "comodidades": [
+    "Garagem"
+   ],
+   "publicado": "2027-01-01T13:17:27-03:00",
+   "campos": {
+    "Referência": "228",
+    "Tipo de Imóvel": "Residencial » Apartamento",
+    "Quartos": "3 (sendo 1 suíte)",
+    "Sala": "1",
+    "Banheiros": "2",
+    "Vaga": "1",
+    "Construtora": "Construtora Elos",
+    "Mobílias": "Mobiliado",
+    "Área Total": "106 m²",
+    "Última atualização do imóvel": "01/01/2027 13:20:47",
+    "Endereço": "Rua Juscelino Kubitschek , N°: 124 , Apartamento 102 , Pérola Poá",
+    "Bairro": "Itapema do Norte",
+    "Cidade": "Itapoá",
+    "Estado": "Santa Catarina, Brasil"
+   },
+   "fotosOrigem": [
+    "https://img.apresenta.me/M7UtVksvyNIzt0hNNDO3NEwxN04yi89JLMhMzsssKtA3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/S7YtKFczNbHNB5K2xWrpBVl65hapiWbmloYp5sZJZvE5iQWZyXmZRQX6pqaGFkbmRvrpeZkpOZmlSbaZapYG5qa2yQA.jpg",
+    "https://img.apresenta.me/M7EtVksvyNIzt0hNNDO3NEwxN04yi89JLMhMzsssKtA3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7YtVksvyNIzt0hNNDO3NEwxN04yi89JLMhMzsssKtA3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/BcFJDoAgDADA3-QogpbCoW8xLIbUEGw0hu87U1gn4M73BMcvNL0WCmfyFG2lLfujJ5Uy5FGDaIMjZ9qQ2uXLLBBXQi4-.jpg",
+    "https://img.apresenta.me/M7QtVksvyNIzt0hNNDO3NEwxN04yi89JLMhMzsssKtA3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7AtVksvyNIzt0hNNDO3NEwxN04yi89JLMhMzsssKtA3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLNUtJMTe3NEwxN04yiy9OTU-MzdQ3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNKzSDO3sDC3NEwxN04yiy9OTU-MzdQ3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzM7I0sjS3NEwxN04yiy9OTU-MzdQ3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNJLMjCwtDS3NEwxN04yiy9OTU-MzdQ3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzTU4xNzJIMUoxN04yiy9OTU-MzdQ3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNKzNE1OMzZIMUoxN04yiy9OTU-MzdQ3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIztUwyNTFIMUoxN04yiy9OTU-MzdQ3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzS0lONDFIMUoxN04yiy9OTU-MzdQ3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzSDUzNzVIMUoxN04yiy9OTU-MzdQ3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg",
+    "https://img.apresenta.me/M7UtVksvyNIzS0lJMzVIMUoxN04yiy9OTU-MzdQ3NTW0MDI30k-Py0zJySxNss1UszQwN7VNBgA.jpg"
+   ],
+   "fotos": [
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/01.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/02.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/03.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/04.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/05.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/06.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/07.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/08.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/09.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/10.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/11.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/12.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/13.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/14.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/15.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/16.jpg",
+    "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/17.jpg"
+   ],
+   "capa": "/fotos/perola-poa-apartamento-102-mobiliado-com-3-quartos-em-itapoa/capa.jpg"
   },
   {
    "slug": "sobrado-com-piscina-aquecida-a-poucos-passos-da-praia",
